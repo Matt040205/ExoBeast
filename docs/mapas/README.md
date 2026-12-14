@@ -1,32 +1,17 @@
-# Mapas
+# Mapas do ExoBeast
 
-Status: ativo.
+O mapa de jogo é [Solana, distrito da Ponte](Ponte.md). A cena [CenaMapaNOVO](../../Assets/Cenas/CenaMapaNOVO.unity) continua na lista de build e recebe a partida de defesa da Prefeitura. O nome interno foi mantido por compatibilidade com a seleção de equipe e o carregamento em rede.
 
-## Cenas Ativas
-
-- `Assets/aaPasta/Cenas/CenaMapaNOVO.unity`: mapa principal atual.
-- `Assets/aaPasta/Cenas/Rastros.unity`: cena auxiliar.
-- `Assets/aaPasta/Cenas/playground.unity`: cena de teste, nao deve entrar em build final sem revisao.
-
-## Mapas Em Assets
-
-- `Assets/aaPasta/Mapas/Ponte`
-- `Assets/aaPasta/Mapas/Futuro`
-
-## Docs Por Mapa
-
-| Mapa | Documento |
+| Conteúdo | Onde editar |
 | --- | --- |
-| Ponte / CenaMapaNOVO | [Ponte.md](Ponte.md) |
+| Terreno, pistas, cenário herdado e prefabs | [Ponte](../../Assets/Mapas/Ponte) e raiz `Mapa` na cena |
+| Quarteirões, materiais, iluminação e trilhas | [Solana](../../Assets/Mapas/Solana) e raiz `Solana` |
+| Vidros de edifícios e veículos | [Reflexos, marcação de faces e desempenho](VidrosSolana.md) |
+| Relva, arbustos e margens | [Plantio e manutenção](Ponte.md#distribuição-e-manutenção) em `Solana > Vegetação` e [gerador no Editor](../../Assets/Editor/Solana/PlantarSolana.cs) |
+| Coqueiros de rua, parque e margem | [Manutenção dos coqueiros](Ponte.md#manutenção-dos-coqueiros), [plantio](../../Assets/Mapas/Solana/Coqueiros.solanapalmas) e [importador](../../Assets/Editor/Solana/SolanaPalmas.cs) |
+| Copas, troncos e espécies do parque | [Manutenção das copas](Ponte.md#manutenção-das-copas), [plantio](../../Assets/Mapas/Solana/Bosque.solanacopas) e [exportador do Blender](../../Tools/Blender/ExportarBosque.py) |
+| Arquitetura e vegetação em Blender | [Solana.blend](../../Tools/Blender/Solana.blend) |
+| Referências de navegação | [Dados de navegação](../../Assets/Cenas/CenaMapaNOVO) e `HordaManager` na cena |
+| Fluxos de partida | [Estado do multiplayer](../../Assets/CoreScripts/Docs/Estado_Atual_Multiplayer.md) |
 
-## O Que Precisa Estar Documentado
-
-- Cena Unity canonica.
-- Prefab ou raiz visual do mapa.
-- NavMesh e arquivos gerados.
-- Spawn points de jogadores.
-- Rotas e spawn points de inimigos.
-- Slots de torre e armadilhas.
-- Objetivo/base.
-- Iluminacao, skybox e render settings.
-- Checklist de teste singleplayer e multiplayer.
+A pasta `Assets/Mapas/Futuro` segue separada. `Assets/Cenas/Rastros.unity` continua desativada na lista de build.

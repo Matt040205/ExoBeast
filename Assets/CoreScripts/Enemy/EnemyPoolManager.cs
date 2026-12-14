@@ -183,7 +183,8 @@ public class EnemyPoolManager : MonoBehaviour
 
         enemy.SetActive(false);
 
-        if (IsNGOServer || !hasNetworkObject)
+        // After Despawn, NGO rejects parenting. The queue already owns the inactive object.
+        if (!hasNetworkObject)
             enemy.transform.SetParent(transform);
 
         if (!pool.Contains(enemy))

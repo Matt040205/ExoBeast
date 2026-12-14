@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana · Percurso urbano | ExoBeast</title>
+<style>
+:root{color-scheme:dark;--ink:#15162b;--paper:#fff3d9;--sun:#ffbc64;--mint:#7ce9d6;--line:#393953;--soft:#c0bfd3;--rose:#ff846e}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--ink);color:var(--paper);font:16px/1.5 "Segoe UI",sans-serif;max-width:1580px;padding:0 clamp(16px,3vw,53px)}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{font:inherit;background:none;border:none;color:inherit;cursor:pointer;border-radius:6px}
+button:hover,select:hover{background:#34344d}a:hover{color:white}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+header,.brand,.top,.switch,.modes,.links,footer,.tabs,.brand div{display:flex;align-items:center}
+header,footer,.top,.switch{justify-content:space-between}
+header{padding:18px 0 17px;border-bottom:1px solid var(--line);gap:16px}
+.brand{gap:16px}.brand div{gap:15px}
+.brand strong{font:italic 1000 29px/1 "Arial Black",sans-serif;letter-spacing:.035em}
+.brand small,.micro,.kind,.tag,footer b{font:700 11.5px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.brand small{border-left:1px solid var(--line);padding-left:16px;color:var(--soft)}
+.links{gap:20px;flex-wrap:wrap;font-size:14px}
+main{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(21px,2.75vw,48px);padding:25px 0 32px}
+aside{min-width:0}.micro{color:var(--soft)}aside>.micro{padding:0 10px;margin:0 0 13px}
+nav button{display:flex;align-items:baseline;justify-content:space-between;text-align:left;width:100%;padding:10px;font-size:15px;font-weight:550;line-height:1.4}
+nav button span{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true]{background:var(--mint);color:var(--ink);font-weight:750}
+nav button[aria-pressed=true] span{color:var(--ink)}
+nav button:nth-child(8){border-top:1px solid var(--line);margin-top:12px;padding-top:13px}
+aside p{color:var(--soft);margin:26px 10px;font-size:13px;max-width:30ch}
+aside select{display:none}
+section{min-width:0}
+.top{gap:12px;margin:0 0 14px}
+.kind{color:var(--sun);margin:0 0 4px}
+h1{letter-spacing:-.035em;line-height:1.1;font-size:clamp(23px,2.5vw,37px);margin:0;font-weight:700}
+.tabs{gap:7px}
+.tabs button{width:42px;height:42px;font-size:23px;border:1px solid #525269;display:grid;align-content:center;padding:0 0 4px}
+#page{min-width:65px;text-align:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.stage{background:#0a0b18;position:relative;--cut:35%;border-radius:10px;overflow:hidden;isolation:isolate;aspect-ratio:16/9;max-height:68vh}
+.stage img,.stage input{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+#pre{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.stage input{z-index:4;opacity:0;cursor:ew-resize;appearance:none;margin:0;touch-action:pan-y}
+.stage:has(input:focus-visible){outline:3px solid #fc9c70;outline-offset:4px}
+#bar{position:absolute;background:white;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-1px);box-shadow:0 0 3px #0006}
+#bar:after{content:'↔';position:absolute;top:50%;left:50%;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:white;color:var(--ink);width:42px;height:42px;font:bold 24px/1 Arial;box-shadow:0 2px 12px #0005}
+.tag{position:absolute;top:14px;left:14px;background:#18172cdd;color:white;padding:5px 11px;border-radius:4px;font-size:11px;letter-spacing:.095em}
+#postTag{left:auto;right:14px;color:var(--mint)}
+.switch{margin-top:15px;gap:15px;flex-wrap:wrap}
+.modes{background:#21223c;padding:4px;border-radius:8px}
+.modes button{padding:6px 14px;color:var(--soft);font-size:14px;font-weight:600}
+.modes [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#caption{max-width:88ch;line-height:1.58;margin:14px 0;color:#ece3da}
+#places{max-width:100%;border:1px solid #515069;background:#212239;padding:7px 12px;font-size:14px;min-width:min(100%,265px)}
+footer{gap:14px;flex-wrap:wrap;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer b{color:var(--rose);margin-right:10px}
+@media(max-width:1040px){
+ main{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
+ nav,aside p,aside>.micro{display:none}
+ aside select{display:block;width:100%;padding:10px 9px;background:#25273f;color:var(--mint);font-weight:700}
+ .stage{max-height:none}.brand div{flex-direction:column;gap:4px;align-items:start}.brand small{padding:0;border:none;font-size:10px}
+}
+@media(max-width:640px){
+ .brand{gap:9px}.brand strong{font-size:23px}.brand small{font-size:9px;letter-spacing:.065em}header .links a:last-child{display:none}
+ .links{gap:12px;font-size:13px}.tag{font-size:9px;top:8px;left:8px;padding:3px 5px}#postTag{right:8px}
+ .kind{font-size:10px;letter-spacing:.075em}.tabs{gap:4px}.tabs button{width:34px;height:38px;font-size:20px}
+ #bar:after{width:31px;height:31px;font-size:18px}#page{min-width:48px;font-size:12px}.top{align-items:end}
+ .modes button{padding:6px 10px}.switch{gap:10px}.brand svg{width:35px}#places{width:100%}
+}
+</style>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 52 52" width="46" height="46" aria-hidden="true">
+   <path fill="#ffbd66" d="M3 26a23 23 0 0 1 46 0Z"/>
+   <path stroke="#15162b" stroke-width="2" d="M3 18h46M2 23h48"/>
+   <path fill="none" stroke="#ff846e" stroke-width="4" d="M3 31q9-5 22 0t24 0M7 38q7-5 18 0t20 0"/>
+   <path stroke="#7ce9d6" stroke-width="4" fill="none" d="M14 44q6-2 11 0t13 1"/>
+  </svg>
+  <div><strong>SOLANA</strong><small>ExoBeast · CenaMapaNOVO</small></div>
+ </div>
+ <div class="links"><a href="img/plano.jpg" target="_blank">Planta geral ↗</a><a href="validacao.txt" target="_blank">Validação ↗</a></div>
+</header>
+<main>
+ <aside>
+  <h2 class="micro">Percurso urbano</h2>
+  <nav id="areas" aria-label="Setores"></nav>
+  <select id="choose" aria-label="Setor"></select>
+  <p>Escolha Comparar e arraste a divisão. Use as setas do teclado para mudar de vista e a lista abaixo da imagem para escolher um local.</p>
+ </aside>
+ <section aria-label="Inspeção visual">
+  <div class="top">
+   <div aria-live="polite"><div class="kind" id="kind"></div><h1 id="title"></h1></div>
+   <div class="tabs"><button id="back" aria-label="Vista anterior">←</button><span id="page"></span><button id="next" aria-label="Próxima vista">→</button></div>
+  </div>
+  <div class="stage" id="stage">
+   <img id="post" alt=""><img id="pre" alt="">
+   <div id="bar"></div><span class="tag" id="preTag">Antes</span><span class="tag" id="postTag">Depois</span>
+   <input type="range" step="1" min="0" max="100" id="drag" aria-label="Porcentagem da imagem anterior">
+  </div>
+  <div class="switch">
+   <div class="modes" id="modes"><button id="before">Antes</button><button id="compare">Comparar</button><button id="after">Depois</button></div>
+   <div class="links"><a id="original" target="_blank">Antes ↗</a><a id="full" target="_blank">Depois ↗</a></div>
+  </div>
+  <p id="caption"></p>
+  <select id="places" aria-label="Local no setor"></select>
+ </section>
+</main>
+<footer>
+ <div><b>13 dez 2026</b> 33 comparações · 26 vistas adicionais</div>
+ <div class="links"><a href="percursos.csv" download>64 trajetos em CSV</a><a href="validacao.txt" target="_blank">Registro do Unity ↗</a></div>
+</footer>
+<script>
+const rows = [
+  ["Cafés e lojas","cafe","Soda 99","A vitrine dava para um pátio vazio. A mesa fica sob o guarda-sol, à esquerda do acesso. O cardápio fica do outro lado, fora da linha da porta.","cafe-depois","cafe-antes"],
+  ["Cafés e lojas","cafe2","Passagem do Soda","O beco largo não tinha destino. Duas mesas junto à parede deixam o centro livre para atravessar a quadra.","cafe2-depois","cafe2-antes"],
+  ["Cafés e lojas","comida","Palms Records e Pizza Club","A coleta ocupava a frente das lojas. A bicicleta fica junto à loja de discos e as mesas sob o toldo da pizzaria.","comida-depois","comida-antes"],
+  ["Cafés e lojas","diner","Stardust","A floreira e o coqueiro coincidiam com a curva final da Ponte. O coqueiro recuou, as mesas ficaram junto à fachada e a passagem acompanha a avenida.","diner-depois","diner-antes"],
+  ["Cafés e lojas","prato","Mesa do Pizza Club","O prato, os copos e o cardápio identificam a pizzaria. A segunda mesa fica disponível para outro grupo.","prato"],
+  ["Cafés e lojas","mesa","Mesa do diner","Condimentos e copos distinguem a mesa do Stardust das mesas vizinhas.","mesa"],
+  ["Cafés e lojas","jardim","Jardim do Tapes","O banco entrava na vegetação. Banco e lixeira agora ficam no piso, ao lado da passagem que conduz à vitrine.","jardim-depois","jardim-antes"],
+  ["Posto e pátios","octane","Octane e Mini Mart","A placa e a floreira apertavam a aproximação. O asfalto contorna a ilha, o carro aponta para a saída e a loja mantém o próprio passeio.","octane-depois","octane-antes"],
+  ["Posto e pátios","pista","Faixa de saída","A floreira fechava a faixa sul. O novo piso liga a volta das bombas à rua, com a seta no sentido da saída.","pista-depois","pista-antes"],
+  ["Posto e pátios","mirage","Pátio Mirage","O mastro avançava sobre a aproximação. A flâmula foi para a borda do lote e o carro vindo do Riviera ocupa uma vaga na fileira sul.","mirage-depois","mirage-antes"],
+  ["Posto e pátios","esquina","Esquina do Mirage","O hidrante atravessava a base do poste. Os dois agora têm apoios separados e deixam livre o acesso ao comércio.","esquina-depois","esquina-antes"],
+  ["Posto e pátios","riviera","Riviera e Video 99","Um carro limitava o giro para a fileira lateral. A transferência para o Mirage abriu espaço para manobra e para o caminho até a loja.","riviera-depois","riviera-antes"],
+  ["Moradia","passarela","Garagem da casa 719","Duas floreiras, a caixa de correio e o poste cortavam o acesso ao portão. A soleira agora se prolonga até a rua.","passarela-depois","passarela-antes"],
+  ["Moradia","mariposa","Rua Mariposa","O poste e a correspondência passaram para as laterais da garagem. O acesso menor conduz à varanda.","mariposa-depois","mariposa-antes"],
+  ["Moradia","esquina-atual","Esquina da Mariposa","O semáforo fica ao lado da faixa e o acesso à varanda começa entre a caixa de correio e o poste.","esquina-atual"],
+  ["Moradia","garagem","Sunset Court","O recuo da caminhonete terminava no passeio. O piso acompanha o acesso e o hidrante fica de lado.","garagem-depois","garagem-antes"],
+  ["Moradia","sinal","Alameda","A bicicleta marca o acesso residencial. O mobiliário acompanha a fachada, mantendo livre a faixa até a esquina.","sinal-depois","sinal-antes"],
+  ["Transporte","arcade","Star Arcade","As ilhas estreitavam a ligação com o ponto. Uma floreira lateral, o banco e a bicicleta organizam a espera e deixam o eixo central aberto.","arcade-depois","arcade-antes"],
+  ["Transporte","parada","Embarque na linha 06","O banco acompanha o abrigo. A lixeira fica na extremidade, fora da frente de embarque.","parada-depois","parada-antes"],
+  ["Transporte","parada2","River Drive","Na margem oeste, reposicionei o assento e a lixeira em relação ao abrigo e à travessia.","parada2-depois","parada2-antes"],
+  ["Transporte","pavilhao","Horários e assentos","Os bancos se alinham sob a cobertura. A faixa de embarque segue à esquerda das máquinas de bebidas.","pavilhao"],
+  ["Centro e orla","civica","Praça da Prefeitura","A espera, a travessia e o caminho de chegada disputavam espaço. Os bancos emolduram o mosaico e o acesso ao horário e às máquinas continua aberto.","civica-depois","civica-antes"],
+  ["Centro e orla","cinema","Bilheteria do cinema","O banco agora olha para a entrada. O cavalete anuncia a sessão na lateral e a passagem central fica livre para a fila.","cinema-depois","cinema-antes"],
+  ["Centro e orla","clube","Sunset Swim Club","A placa saiu do eixo da travessia. A bicicleta fica na lateral da entrada, entre o clube e a floreira.","clube-depois","clube-antes"],
+  ["Centro e orla","praca2","Praça Blue Bay","A iluminação e os assentos ocupavam parte da curva. Os recuos recebem os bancos, com vista para o desenho de sol e ondas.","praca2-depois","praca2-antes"],
+  ["Centro e orla","cais","Curva do cais","O caminho entre o clube, os bancos e a orla mantém o contorno do jardim. Há espaço para passar à frente dos assentos.","cais-depois","cais-antes"],
+  ["Serviço e parque","parque","Pacific Park","A borda da quadra ganhou apoio para bicicleta e lixeiras junto aos acessos. A faixa paralela à grade continua aberta.","parque-depois","parque-antes"],
+  ["Serviço e parque","parquebike","Borda da quadra","A bicicleta fica no recuo junto da vegetação e a lixeira acompanha o acesso.","esporte2-depois"],
+  ["Serviço e parque","wash","Serviço do Aqua","A coleta fica junto ao trecho cego da fachada, fora da porta. A imagem mostra o estado final.","wash-depois"],
+  ["Serviço e parque","vila","Pacific Villas","A coleta saiu da frente das lojas. A correspondência acompanha as residências e o equipamento de serviço fica junto ao poste.","vila-depois","vila-antes"],
+  ["Serviço e parque","esgoto","Descida do Esgoto","O cone tombado avançava sobre a passagem. Foi assentado na margem da descida. A geometria da ponte e da rampa foi preservada.","esgoto-depois","esgoto-antes"],
+  ["Além das barreiras","sulplan","Estacionamento sul","O corredor era curto para estacionar a 90°. Quatro vagas paralelas liberam a circulação e uma travessia liga o café ao parque. A primeira imagem já inclui as mesas.","sulplan2","sulplan"],
+  ["Além das barreiras","beach","Cafe Luna","Mesas de dois lugares acompanham a fachada. A porta e a continuidade do passeio foram mantidas.","beach-depois","beach-antes"],
+  ["Além das barreiras","norte","Coffee","O recuo do café recebeu mesa e cardápio em lados diferentes da entrada, sem repetir a composição do Soda.","norte-depois","norte-antes"],
+  ["Além das barreiras","lojas","Photo Lab e Kings","Os bancos estavam voltados para o asfalto. Agora olham para as vitrines, e a bicicleta e a lixeira ficam em intervalos entre acessos.","lojas-depois","lojas-antes"],
+  ["Além das barreiras","avenida","Avenida leste","A lateral das lojas ganhou pontos de apoio entre palmeiras. Os trechos de ligação mantêm espaço livre.","avenida-depois","avenida-antes"],
+  ["Além das barreiras","serv","Escritórios","A bicicleta no recuo marca a entrada de serviço. Inspeção visual da fachada e da ligação com a rua.","serv-depois"],
+  ["Câmera em jogo","abrigo","Linha 06 e máquinas","O letreiro transversal tapava toda a imagem. Os volumes da cobertura agora aproximam a câmera antes de ela cruzar a placa. Mesma posição da Ayame, mesma direção.","play-abrigo-pos","play-abrigo-pre"],
+  ["Câmera em jogo","pizzacam","Entre a pizza e a vitrine","Uma primeira versão tinha guarda-sol sob o toldo. A pizza servida à mesa substitui a segunda cobertura e mantém a personagem visível.","play-pizza-pos","play-pizza-pre"],
+  ["Câmera em jogo","dinercam","Saída do Stardust","A cobertura da mesa escondia a personagem ao sair. A marquise e os pequenos detalhes no tampo funcionam melhor neste passeio.","play-diner-pos","play-diner-pre"],
+  ["Partida local","centro","Chegada à Prefeitura","Vista do ponto de chegada. A linha 06 fica à esquerda, o mosaico e os bancos à direita.","play-centro"],
+  ["Partida local","sodajogo","Aproximação do Soda","A porta permanece visível entre o guarda-sol e o cavalete.","play-soda"],
+  ["Partida local","ladocafe","Ao lado da mesa","A Ayame contorna o terraço do Soda. A borda da cobertura fica acima da câmera nesta aproximação.","play-lado"],
+  ["Partida local","pizzajogo","Pela calçada da pizzaria","Mesa com pizza, cardápio e acesso sob o toldo. A perspectiva é a da personagem.","play-pizza"],
+  ["Partida local","ston","Curva da avenida","O coqueiro está na borda do passeio. A passagem à esquerda acompanha a rota inimiga.","play-stardust"],
+  ["Partida local","gasjogo","Entrada do Octane","Entrada junto à loja, ilha das bombas à esquerda e retorno ao fundo.","play-octane"],
+  ["Partida local","gasvolta","Saída do Octane","Depois da volta pelas bombas, vista da rua para o PARE e o Mini Mart.","play-octane-sul"],
+  ["Partida local","video","Do pátio à loja","Aproximação pela rua em direção à Video 99. O teste seguiu pela lateral dos carros até a porta.","play-riviera"],
+  ["Partida local","portao","Residência 719","Vista da rua para o portão e a entrada de pedestres.","play-garagem"],
+  ["Partida local","arcadejogo","Do ponto ao Arcade","O abrigo à direita enquadra a passagem entre os canteiros.","play-arcade"],
+  ["Partida local","caisjogo","Chegada pelo cais","Fim do percurso contínuo desde a frente do clube, já sobre o mosaico da orla.","play-orla"],
+  ["Partida local","bancojogo","Bancos da orla","Vista lateral da praça a partir do caminho do clube.","play-praca"],
+  ["Partida local","quadra","Passeio do parque","O caminho ao longo da grade liga os acessos à quadra e à área de descanso.","play-parque"],
+  ["Partida local","build","Câmera de construção","As rotas da Ponte e do Esgoto em modo de construção. Verifiquei a transição de câmera e o retorno para a terceira pessoa.","play-build"],
+  ["Visão geral","panoramica","Solana e a Prefeitura","Vista geral da ponte, dos tanques, da torre de defesa e das fachadas no entorno.","panoramica"],
+  ["Visão geral","plano","Planta da cidade","Norte para cima. Abra a imagem em tamanho original para ampliar as ligações entre quadras e os setores externos.","plano"],
+  ["Visão geral","piloto","Do Mirage ao Octane","O primeiro trecho reuniu os pátios, o comércio, a esquina e a conexão com a praça. A imagem mostra a configuração final dos acessos.","piloto"],
+  ["Visão geral","moradias","Do clube à Mariposa","A curva da orla se liga ao passeio do clube, às casas e à travessia diante da garagem.","moradias"],
+  ["Visão geral","torre","Plataforma e travessia","O desenho da plataforma de defesa fica livre junto ao cruzamento. Conferi o centro das oito plataformas com raios verticais.","torre"]
+]
+const $ = id => document.getElementById(id)
+const groups = [...new Set(rows.map(r=>r[0]))]
+const number = n => String(n).padStart(2,'0')
+let current=0
+const buttons=groups.map(group=>{
+  const b=document.createElement('button')
+  const count=document.createElement('span')
+  count.textContent=number(rows.filter(r=>r[0]===group).length)
+  b.append(group,count)
+  b.onclick=()=>show(rows.findIndex(r=>r[0]===group))
+  $('areas').append(b)
+  $('choose').add(new Option(group,group))
+  return b
+})
+function split(v){
+  const pct=Number(v)
+  const pair=Boolean(rows[current][5])
+  $('drag').value=pct
+  $('stage').style.setProperty('--cut',pct+'%')
+  $('preTag').hidden=!pair||pct<14
+  $('postTag').hidden=pct>86
+  $('bar').hidden=!pair||pct===0||pct===100
+  $('drag').hidden=!pair
+  $('modes').hidden=!pair
+  $('before').setAttribute('aria-pressed',pct===100)
+  $('compare').setAttribute('aria-pressed',pct>0&&pct<100)
+  $('after').setAttribute('aria-pressed',pct===0)
+}
+function show(n){
+  current=(n+rows.length)%rows.length
+  const [group,key,title,caption,post,pre]=rows[current]
+  const local=rows.filter(r=>r[0]===group)
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===group))
+  $('choose').value=group
+  $('places').replaceChildren(...local.map((r,i)=>new Option(number(i+1)+'   ·   '+r[2],r[1])))
+  $('places').value=key
+  $('title').textContent=title
+  $('caption').textContent=caption
+  $('kind').textContent=group+'   /   '+(group==='Câmera em jogo'?'Teste em Play Mode':pre?'Comparação':group==='Partida local'?'Play Mode':'Vista final')
+  $('page').textContent=number(current+1)+' / '+rows.length
+  $('post').src=$('full').href='img/'+post+'.jpg'
+  $('post').alt=title+' após a revisão'
+  $('pre').hidden=$('original').hidden=!pre
+  $('postTag').textContent=pre?'Depois':group==='Partida local'?'Em jogo':'Solana'
+  $('full').textContent=pre?'Depois ↗':'Abrir imagem ↗'
+  if(pre){
+    $('pre').src=$('original').href='img/'+pre+'.jpg'
+    const intermediate=group==='Câmera em jogo'||key==='sulplan'
+    $('preTag').textContent=intermediate?'Teste anterior':'Antes'
+    $('pre').alt=title+(intermediate?' em teste intermediário':' antes da revisão')
+  }
+  split(0)
+  if(location.hash!=='#'+key)history.replaceState(null,'','#'+key)
+}
+function byKey(key){show(Math.max(0,rows.findIndex(r=>r[1]===key)))}
+$('drag').oninput=e=>split(e.target.value)
+$('before').onclick=()=>split(100)
+$('after').onclick=()=>split(0)
+$('compare').onclick=()=>split(50)
+$('back').onclick=()=>show(current-1)
+$('next').onclick=()=>show(current+1)
+$('choose').onchange=e=>show(rows.findIndex(r=>r[0]===e.target.value))
+$('places').onchange=e=>byKey(e.target.value)
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select')||e.metaKey||e.altKey||e.ctrlKey)return
+  if(e.key==='ArrowLeft')show(current-1)
+  if(e.key==='ArrowRight')show(current+1)
+})
+window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==rows[current][1])byKey(location.hash.slice(1))})
+byKey(location.hash.slice(1))
+</script>
+</html>

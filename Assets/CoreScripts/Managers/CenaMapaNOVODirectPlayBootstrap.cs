@@ -19,9 +19,7 @@ namespace ExoBeasts.Managers
 
         [Header("Direct Play")]
         [SerializeField] private bool autoBootstrapWhenNoNetworkSession = true;
-#if !UNITY_EDITOR
-        [SerializeField] private bool allowOutsideEditor = false;
-#endif
+        [SerializeField, HideInInspector] private bool allowOutsideEditor = false;
         [SerializeField] private float networkResetTimeoutSeconds = 3f;
 
         private bool _shouldBootstrap;
@@ -186,11 +184,7 @@ namespace ExoBeasts.Managers
 
         private bool CanBootstrapInCurrentBuild()
         {
-#if UNITY_EDITOR
-            return true;
-#else
-            return allowOutsideEditor;
-#endif
+            return Application.isEditor || allowOutsideEditor;
         }
     }
 }

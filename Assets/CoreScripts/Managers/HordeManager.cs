@@ -389,7 +389,7 @@ public class HordeManager : NetworkBehaviour
         PreGenerateNextWave();
 
         // 2) Monta o texto de anuncio
-        string titulo = isFirstWave ? "Fase de Preparacao" : "Proxima Onda";
+        string titulo = isFirstWave ? "Fase de preparação" : "Próxima onda";
         string listaInimigos = BuildAnnouncementText(preGeneratedWaveList);
         float prepTime = isFirstWave ? prepTimeFirstWave : prepTimeBetweenWaves;
 

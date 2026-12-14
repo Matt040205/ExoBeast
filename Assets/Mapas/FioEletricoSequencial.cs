@@ -4,72 +4,69 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class FioEletricoPorPonto : MonoBehaviour
 {
-    [Header("Pontos de Fixação")]
+    [Header("Pontos de fixaÃ§Ã£o")]
     public Transform pontoDeInicio;
     public Transform pontoDeFim;
 
-    [Header("Configurações Anime / Medium Poly")]
-    [Range(2, 30)]
-    public int resolucao = 8; // Poucos vértices para manter o estilo low poly
+    [Header("Cabo")]
+    [Range(2, 30)] public int resolucao = 8;
     public float caimento = 0.6f;
     public float larguraDoFio = 0.03f;
 
-    private LineRenderer lr;
+    private LineRenderer linha;
+    private Vector3[] pontos;
+    private Vector3 inicioAnterior, fimAnterior;
+    private float quedaAnterior, larguraAnterior;
+    private bool pronto;
 
-    void OnEnable()
+    private void OnEnable()
     {
-        lr = GetComponent<LineRenderer>();
+        linha = GetComponent<LineRenderer>();
+        pronto = false;
+        Atualizar();
     }
 
-    void Update()
+    private void OnValidate() => pronto = false;
+
+    private void LateUpdate() => Atualizar();
+
+    private void Atualizar()
     {
-        if (lr == null || pontoDeInicio == null || pontoDeFim == null)
+        if (!linha) return;
+        if (!pontoDeInicio || !pontoDeFim)
         {
-            if (lr != null) lr.positionCount = 0;
+            if (linha.positionCount != 0) linha.positionCount = 0;
+            pronto = false;
             return;
         }
 
-        // Configurações básicas
-        lr.positionCount = resolucao;
-        lr.startWidth = larguraDoFio;
-        lr.endWidth = larguraDoFio;
-        lr.useWorldSpace = true;
-
-        // --- O TRUQUE PARA NÃO SUMIR NA DISTÂNCIA ---
-        // Pega a câmera principal (em multiplayer, certifique-se de que a câmera do jogador local tem a tag "MainCamera")
-        if (Camera.main != null)
-        {
-            float distanciaCamera = Vector3.Distance(transform.position, Camera.main.transform.position);
-
-            // Se a câmera passar de 15 metros de distância, o fio começa a ficar mais grosso
-            // O valor 15f é o raio onde ele mantém o tamanho normal. Ajuste conforme necessário.
-            float multiplicador = Mathf.Max(1f, distanciaCamera / 15f);
-
-            lr.widthMultiplier = multiplicador;
-        }
-        // ---------------------------------------------
-
-        DesenharCatenaria();
-    }
-
-    void DesenharCatenaria()
-    {
         Vector3 inicio = pontoDeInicio.position;
         Vector3 fim = pontoDeFim.position;
+        int quantidade = Mathf.Clamp(resolucao, 2, 30);
+        if (pronto && inicio == inicioAnterior && fim == fimAnterior &&
+            quantidade == pontos.Length && quedaAnterior == caimento && larguraAnterior == larguraDoFio)
+            return;
 
-        for (int i = 0; i < resolucao; i++)
+        if (pontos == null || pontos.Length != quantidade)
+            pontos = new Vector3[quantidade];
+
+        for (int i = 0; i < quantidade; i++)
         {
-            float t = (float)i / (resolucao - 1);
-
-            // Interpolação linear entre os dois pontos
-            Vector3 posAtual = Vector3.Lerp(inicio, fim, t);
-
-            // Cálculo da curva (parábola) para simular o peso do fio
-            // A fórmula 4 * caimento * t * (1 - t) garante que o centro seja o ponto mais baixo
-            float curva = 4 * caimento * t * (1 - t);
-            posAtual.y -= curva;
-
-            lr.SetPosition(i, posAtual);
+            float t = (float)i / (quantidade - 1);
+            pontos[i] = Vector3.Lerp(inicio, fim, t) - Vector3.up * (4 * caimento * t * (1 - t));
         }
+
+        // A largura em unidades de mundo fica estÃ¡vel ao alternar entre as duas cÃ¢meras.
+        linha.useWorldSpace = true;
+        linha.widthMultiplier = 1f;
+        linha.startWidth = linha.endWidth = larguraDoFio;
+        linha.positionCount = quantidade;
+        linha.SetPositions(pontos);
+
+        inicioAnterior = inicio;
+        fimAnterior = fim;
+        quedaAnterior = caimento;
+        larguraAnterior = larguraDoFio;
+        pronto = true;
     }
 }

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana · Luz de fim de tarde</title>
+<style>
+:root{color-scheme:dark;--bg:#121222;--txt:#f7f5fe;--dim:#bfbcd6;--gold:#ffd194;--sea:#99ede5;--line:#39374c;--split:42%;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% -50%,#472531,transparent 60%),var(--bg);color:var(--txt);min-height:100vh}
+main{width:min(94vw,1720px);margin:auto;padding:clamp(18px,4vh,64px) 0 36px}
+header,footer,section,.controls{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{align-items:flex-end}
+.eyebrow,small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.sun{width:29px;height:19px;display:inline-block;background:linear-gradient(#ffda98,#fa8391);border-radius:24px 24px 3px 3px;mask:linear-gradient(#000 60%,transparent 60% 66%,#000 66% 80%,transparent 80% 88%,#000 88%)}
+h1{font-size:clamp(27px,3vw,48px);margin:.3rem 0 0;letter-spacing:-.045em;line-height:1.15;font-weight:640}
+h2{font-size:clamp(19px,1.5vw,25px);letter-spacing:-.025em;margin:0 0 .4rem}
+p{color:var(--dim);margin:0;line-height:1.5;max-width:72ch}
+.editions{margin:1.3rem 0 .85rem;display:flex;flex-wrap:wrap;gap:.6rem 1.45rem;border-bottom:1px solid var(--line)}.editions a{text-decoration:none;color:var(--dim);padding:0 0 .55rem;font-weight:550}.editions a[aria-current]{color:var(--sea);border-bottom:2px solid currentColor}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:.85rem 0 1rem}
+button,a{font:inherit;color:var(--txt);font-size:.92rem;cursor:pointer}
+a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+button{font-weight:530;background:#212136;border:1px solid var(--line);border-radius:7px;padding:.62rem .93rem}
+button:hover{background:#343450}
+button[aria-pressed=true]{color:#171628;background:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+figure{margin:0;position:relative;width:100%;isolation:isolate;user-select:none;line-height:0;border-radius:10px;background:#242036;overflow:hidden;cursor:ew-resize;touch-action:pan-y}
+figure img{width:100%;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;inset:0 auto 0 var(--split);width:2px;background:#fff;box-shadow:0 0 4px #20163466}
+#divider::after{content:'‹  ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;text-align:center;color:#151327;background:#fff;border-radius:100%;font:700 23px/42px system-ui;box-shadow:0 2px 18px #23193155}
+figure span{position:absolute;top:14px;font-size:.84rem;font-weight:600;line-height:1.4;background:#111123db;border-radius:5px;padding:5px 10px;pointer-events:none}
+#left{left:14px}#right{right:14px;color:var(--sea)}
+.controls{margin:14px auto 22px;flex-wrap:nowrap;gap:12px}
+input{flex:1;min-width:30px;cursor:ew-resize;accent-color:var(--gold)}
+.controls button{background:none;border-color:var(--line);padding:6px 12px}
+.controls button:hover{border-color:var(--gold)}
+section{align-items:flex-start}
+aside{display:grid;gap:.45rem;text-align:right}
+footer{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+video{display:block;width:min(100%,1150px);margin:0 auto 22px;background:#000;border-radius:10px}
+[hidden]{display:none!important}
+@media(max-width:800px){nav{gap:.3rem;margin:1rem 0}button{padding:7px 9px;font-size:.84rem}figure span{font-size:.7rem;top:6px;padding:3px 7px}#left{left:6px}#right{right:6px}#divider::after{width:28px;font-size:16px;line-height:28px}aside{text-align:left}main{width:95vw}p{font-size:.95rem}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow"><i class="sun"></i>ExoBeast &nbsp; / &nbsp; Solana</div><h1>Sombras do pôr do sol</h1></div>
+<p>Arraste a divisória ou use as setas no controle abaixo da imagem.</p>
+</header>
+<div class="editions"><a href="?oclusao=1" id="contact">Oclusão ambiente</a><a href="index.html" id="current">Sombras do pôr do sol</a><a id="archive" href="?historico=1">Primeira revisão de luz</a></div>
+<nav aria-label="Enquadramentos"></nav>
+<div id="comparison">
+<figure>
+<img id="new" alt="Depois dos ajustes">
+<img id="old" alt="Antes dos ajustes">
+<div id="divider"></div><span id="left">Antes</span><span id="right">Depois</span>
+</figure>
+<div class="controls">
+<button id="before">Antes</button><input type="range" min="0" max="100" value="42" aria-label="Porcentagem visível da captura anterior"><button id="after">Depois</button>
+</div>
+</div>
+<video controls playsinline preload="none" src="percurso.mp4" aria-label="Ayame caminha no Arcade, entra em construção e volta à rua" hidden></video>
+<section aria-live="polite">
+<div><h2></h2><p id="caption"></p></div>
+<aside><small></small><div id="links"></div></aside>
+</section>
+<footer><span>CenaMapaNOVO &nbsp; · &nbsp; Unity 6.3 LTS &nbsp; · &nbsp; URP / PC &nbsp; · &nbsp; 13 dez 2026</span><a href="README.md">Método e resultados</a></footer>
+</main>
+<script>
+const historical=new URLSearchParams(location.search).has('historico')||(/^#(civic|arcade|vagas|cinema|contraluz|jogo-arcade|jogo-aerea|cheia|percurso)$/.test(location.hash))
+const contact=!historical&&(new URLSearchParams(location.search).has('oclusao')||location.hash.startsWith('#contato/'))
+document.getElementById(contact?'contact':historical?'archive':'current').setAttribute('aria-current','page')
+if(historical)document.querySelector('h1').textContent='Luz de fim de tarde'
+if(contact)document.querySelector('h1').textContent='Oclusão nas fachadas e no piso'
+const shots=contact?[
+['contato/arco','Arco','O relevo junto à janela','Compare a faixa de parede acima do arco. O contato junto às peças permanece e os contornos repetidos desaparecem.'],
+['contato/alameda','Villa Alameda','Três janelas e uma sacada','Passe a divisória sobre a empena, os blocos sob o telhado e as jardineiras. Abra os PNGs para ver a fachada em tamanho integral.'],
+['contato/lateral','Vista lateral','A mesma fachada em perspectiva','Observe os encontros das peças com a parede ao olhar a casa de lado.'],
+['contato/mariposa','Casa Mariposa','Venezianas e beirais','A parede entre as janelas mantém a cor. A oclusão acompanha os encaixes da moldura e do peitoril.'],
+['contato/coleta','Coleta seletiva','Dois apoios no piso','A máscara anterior desenhava quatro manchas escuras na calçada sob os cestos suspensos. Confira o contato sob os dois pés do suporte.'],
+['contato/hidrante','Hidrante','Peças pequenas','Compare a base do hidrante, a conexão lateral e a borda da floreira ao fundo.']
+]:historical?[
+['civic','Civic Dr','A esquina do cinema','Compare as juntas da calçada ao sol, a marquise e a sombra do semáforo. A luz dourada ainda se destaca sobre o asfalto violeta.'],
+['arcade','Arcade','Fachadas e coberturas','Observe as bordas das sombras nos telhados e a separação entre as palmeiras e as paredes.'],
+['vagas','Estacionamento','Contato com o chão','Confira a sombra sob os pneus, a base do poste e os recuos das portas.'],
+['cinema','Cinema','O brilho dos letreiros','Compare as letras e a cor das superfícies iluminadas ao redor dos neons.'],
+['contraluz','Contraluz','Profundidade na avenida','Observe os tons quentes no horizonte e os detalhes dos objetos à frente do sol.'],
+['jogo-arcade','Terceira pessoa','Ayame no Arcade','A câmera de jogo mostra a personagem, os carros e a marquise na sombra. A animação e a vegetação podem variar entre execuções.'],
+['jogo-aerea','Construção','Ponte e Esgoto','A vista alta preserva as rotas laranja e turquesa. O passe de oclusão sai antes de a câmera alcançar a altura de construção.'],
+['cheia','Ultrawide','Civic Dr em 3440 × 1440','Abra os PNGs originais para conferir o detalhe das sombras e a leitura da cena em largura total.'],
+['percurso','▶ Percurso','Da rua ao mapa e de volta','Captura do executável local com visibilidade reduzida. A névoa volta ao descer e as trilhas ficam restritas à construção. O vídeo foi gravado com passo fixo de 24 quadros por segundo.']
+]:[
+['poente/arcade','Arcade','Sombras a média distância','Deslize sobre os telhados, perto da borda inferior. Compare o contorno das sombras diagonais e a luz entre os troncos das palmeiras.'],
+['poente/longe','Longa distância','A sombra alcança os telhados','Observe a cobertura do prédio em primeiro plano e a caixa-d’água. A projeção conserva a altura das construções mesmo além do alcance da sombra dinâmica.'],
+['poente/aerea2','Vista superior','O sol baixo da Civic Dr','Siga as sombras dos apoios da caixa-d’água até a cobertura vizinha. A projeção se orienta pelo sol baixo.'],
+['poente/civic','Civic Dr','O cruzamento visto da esquina','Compare o desenho das folhas no asfalto, as bases dos postes e as faixas de pedestres.'],
+['poente/vagas','Estacionamento','Sombras curtas de contato','A oclusão sob as carrocerias permanece junto ao piso. A sombra longa acompanha a direção do pôr do sol.'],
+['poente/aerea','Construção','Ponte e Esgoto','As sombras do bairro continuam na vista alta sem ativar a oclusão de tela sobre as rotas.']
+]
+document.title='Solana · '+document.querySelector('h1').textContent
+const q=s=>document.querySelector(s), fig=q('figure'), range=q('input'), after=q('#new'), before=q('#old'), video=q('video')
+function split(v){
+ range.value=v
+ const n=Number(range.value)
+ document.documentElement.style.setProperty('--split',n+'%')
+ q('#left').hidden=n<14
+ q('#right').hidden=n>86
+ q('#divider').hidden=n===0||n===100
+ range.setAttribute('aria-valuetext',n+'% antes, '+(100-n)+'% depois')
+}
+function slide(e){
+ const r=fig.getBoundingClientRect()
+ split((e.clientX-r.left)*100/r.width)
+}
+fig.onpointerdown=e=>{fig.setPointerCapture(e.pointerId);slide(e)}
+fig.onpointermove=e=>{if(fig.hasPointerCapture(e.pointerId))slide(e)}
+range.oninput=()=>split(range.value)
+q('#before').onclick=()=>split(100)
+q('#after').onclick=()=>split(0)
+let version=0
+async function show(i){
+ const [file,label,title,caption]=shots[i], movie=file==='percurso', seq=++version
+ Array.from(q('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ video.pause()
+ if(!movie){
+  const urls=['antes','depois'].map(k=>file+'-'+k+'.png')
+  const images=urls.map(src=>{const image=new Image();image.src=src;return image})
+  await Promise.all(images.map(img=>img.decode()))
+  if(seq!==version)return
+  before.src=urls[0];after.src=urls[1]
+  before.alt=title+' antes';after.alt=title+' depois'
+  q('small').textContent=(file.startsWith('jogo')?'Executável':'Editor')+' · '+images[0].naturalWidth+' × '+images[0].naturalHeight
+  q('#links').innerHTML='<a href="'+urls[0]+'">Antes em PNG</a> &nbsp; · &nbsp; <a href="'+urls[1]+'">Depois em PNG</a>'
+ }else{
+  q('small').textContent='Executável · 1920 × 1080'
+  q('#links').innerHTML='<a href="percurso.mp4">Abrir vídeo em MP4</a>'
+ }
+ video.hidden=!movie;q('#comparison').hidden=movie
+ q('h2').textContent=title;q('#caption').textContent=caption
+}
+shots.forEach((s,i)=>{
+ const b=document.createElement('button')
+ b.textContent=s[1]
+ b.onclick=()=>{show(i);history.replaceState(null,'','#'+s[0])}
+ q('nav').appendChild(b)
+})
+split(42);show(Math.max(0,shots.findIndex(s=>s[0]===location.hash.slice(1))))
+</script>
+</html>
