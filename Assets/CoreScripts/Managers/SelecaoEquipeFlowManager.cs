@@ -1310,8 +1310,19 @@ public class SelecaoEquipeFlowManager : MonoBehaviour
             ? "EscolherCaminho"
             : estagioConfirmacao.nomeDaCenaEscolherCaminho;
 
+        // Confirmar a equipe começa uma run nova: o caminho volta ao primeiro nó.
+        // Sem isso, na 3ª partida da mesma sessão nenhum nó da EscolherCaminho ficava clicável.
+        if (GameDataManager.Instance != null)
+            GameDataManager.Instance.nivelAtualCaminho = 0;
+
         Debug.Log($"[SelecaoEquipeFlowManager] Equipe salva. Indo para: {cenaDestino}");
-        SceneManager.LoadScene(cenaDestino);
+
+        // Fora de sessão de rede, usa o mesmo carregamento do menu: resolve por build index e
+        // tem fallback para Build Profile sem lista de cenas (MPPM / Library de outra máquina).
+        if (!GameModeManager.IsNetworkSession)
+            GameModeManager.LoadSceneSafe(cenaDestino);
+        else
+            SceneManager.LoadScene(cenaDestino);
     }
 
     private IEnumerator IniciarPartidaSingleplayer()

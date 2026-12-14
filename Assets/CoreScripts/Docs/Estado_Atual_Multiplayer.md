@@ -8,6 +8,16 @@ Nao usar como fonte de verdade: docs historicas, planos antigos e nomes removido
 Documento canonico do multiplayer atual. Leia este arquivo para entender o que existe hoje,
 o que mudou em relacao aos docs antigos e quais nomes devem ser tratados como atuais.
 
+## Ultima atualizacao: teste rapido do mapa e fluxo singleplayer ate o mapa (2026-12-14)
+
+- Novo atalho so de Editor: `Tools > ExoBeasts > Teste Rapido do Mapa...` (janela `Assets/Editor/TesteRapido/TesteRapidoMapaWindow.cs`). Escolhe comandante, ate 7 torres e a cena do mapa (padrao `CenaMapaNOVO`) e entra jogando. `Tools > ExoBeasts > Teste Rapido - Repetir Ultimo` repete a ultima escolha.
+- Como funciona: a janela troca `EditorSceneManager.playModeStartScene` para `MenuScene` so durante esse Play (o valor anterior volta assim que o Play comeca) e arma um pedido em `SessionState`. `TesteRapidoMapaRuntime` (`Assets/CoreScripts/Managers/TesteRapido/`, todo em `#if UNITY_EDITOR`) consome o pedido, faz `MultiplayerRuntimeReset.ResetToOfflineLocal()`, monta `GameDataManager.equipeSelecionada` (slot 0 = comandante, 1..7 = torres), registra o comandante no `CharacterChoiceCache`, chama `StartHost()` e carrega o mapa por `NetworkManager.SceneManager`, o mesmo caminho do `CaminhoManager`. Nenhuma cena e alterada e o save do jogador nao e gravado.
+- Motivo: o `NetworkManager` so existe na `MenuScene` e `CenaMapaNOVODirectPlayBootstrap` nao esta colocado em nenhuma cena. Play direto na `CenaMapaNOVO` continua sem rede (HordeManager em modo LOCAL, sem spawn do comandante); use o atalho para testar personagens.
+- `CaminhoManager`: o nivel do caminho volta para 0 quando passa do ultimo no da cena (antes, na 3a partida da mesma sessao de Play nenhum no ficava clicavel). Se `NetworkManager.SceneManager.LoadScene` recusar o mapa, agora loga o status, encerra o host, desfaz o nivel e tira o fade, em vez de deixar a tela preta sem erro.
+- `SelecaoEquipeFlowManager`: confirmar a equipe no singleplayer zera `nivelAtualCaminho` (run nova) e carrega `EscolherCaminho` por `GameModeManager.LoadSceneSafe` fora de sessao de rede (mesmo fallback de Build Profile/MPPM do menu).
+- `MenuManager.ChangeScene`: `EscolherPersonagem` (botoes de Win/Lose) e redirecionada para `CenaSeleçao`; a cena antiga foi renomeada para `DesUso EscolherPersonagem.unity` e nao esta no build.
+- Validacao desta rodada: os assemblies `Assembly-CSharp` e `Assembly-CSharp-Editor` compilaram fora do Editor com `0 Erro(s)` e sem avisos novos. Nao houve teste em Play Mode nesta rodada.
+
 ## Ultima atualizacao: LobbyScene sem ready gate e entrada MPPM corrigida (2026-08-07)
 
 - `LobbySceneUI` nao exige mais ready no lobby para habilitar `IniciarPartida`: o botao fica visivel e interagivel para o host quando ha lobby EOS valido e o usuario local e o host.

@@ -183,7 +183,19 @@ public class MenuManager : MonoBehaviour
         if (_sceneChangeInProgress)
             return;
 
-        StartCoroutine(ChangeSceneRoutine(nomeDaCena));
+        StartCoroutine(ChangeSceneRoutine(ResolverCenaLegada(nomeDaCena)));
+    }
+
+    /// <summary>
+    /// Botões serializados antigos ainda chamam cenas que saíram do build.
+    /// Win/Lose ("jogar de novo") chamam EscolherPersonagem, substituída pela CenaSeleçao.
+    /// </summary>
+    private static string ResolverCenaLegada(string nomeDaCena)
+    {
+        if (string.Equals(nomeDaCena, "EscolherPersonagem", System.StringComparison.OrdinalIgnoreCase))
+            return "CenaSeleçao";
+
+        return nomeDaCena;
     }
 
     private IEnumerator ChangeSceneRoutine(string nomeDaCena)

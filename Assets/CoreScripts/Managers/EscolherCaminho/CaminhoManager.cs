@@ -181,7 +181,30 @@ public class CaminhoManager : MonoBehaviour
             NivelAtualDoCaminho = GameDataManager.Instance.nivelAtualCaminho;
         }
 
+        GarantirNivelAlcancavel();
+
         NotificarNosDeProgressao();
+    }
+
+    /// <summary>
+    /// Se o nível guardado passou do último nó da cena (caminho de uma run anterior já percorrido),
+    /// nenhum nó ficaria clicável e o jogador ficaria preso aqui. Nesse caso o caminho recomeça do nível 0.
+    /// </summary>
+    private void GarantirNivelAlcancavel()
+    {
+        var nos = FindObjectsByType<PathNodeUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        if (nos.Length == 0) return;
+
+        int maiorNivel = 0;
+        foreach (var no in nos)
+            maiorNivel = Mathf.Max(maiorNivel, no.nivelDoNo);
+
+        if (NivelAtualDoCaminho >= 0 && NivelAtualDoCaminho <= maiorNivel) return;
+
+        Debug.LogWarning($"[CaminhoManager] Nível {NivelAtualDoCaminho} fora dos nós da cena (0..{maiorNivel}). Recomeçando o caminho do nível 0.");
+        NivelAtualDoCaminho = 0;
+        if (GameDataManager.Instance != null)
+            GameDataManager.Instance.nivelAtualCaminho = 0;
     }
 
     private void OnDestroy()
@@ -626,13 +649,55 @@ public class CaminhoManager : MonoBehaviour
             bool started = nm.StartHost();
             if (started)
             {
-                nm.SceneManager.LoadScene(nomeCena, UnityEngine.SceneManagement.LoadSceneMode.Single);
+                var status = nm.SceneManager.LoadScene(nomeCena, UnityEngine.SceneManagement.LoadSceneMode.Single);
+                if (status == Unity.Netcode.SceneEventProgressStatus.Started)
+                    yield break;
+
+                // Antes este retorno era ignorado: a tela ficava preta pelo fade e _carregandoCena
+                // impedia nova tentativa, sem nenhum erro no Console.
+                Debug.LogError($"[CaminhoManager] O NetworkManager recusou carregar '{nomeCena}' (status: {status}). " +
+                               "Se for InvalidSceneName, a cena não está na lista de build deste Editor: " +
+                               "rode Tools > ExoBeasts > Repair Build Scene List.");
+                nm.Shutdown();
+                yield return DesfazerEntradaNoMapa();
                 yield break;
             }
             Debug.LogWarning("[CaminhoManager] StartHost() falhou — carregando cena diretamente.");
         }
 
         SceneManager.LoadScene(nomeCena);
+    }
+
+    /// <summary>
+    /// Desfaz a entrada no mapa quando o carregamento falha: devolve o nível, tira o fade
+    /// e libera o botão Entrar para o jogador tentar de novo.
+    /// </summary>
+    private IEnumerator DesfazerEntradaNoMapa()
+    {
+        var nm = Unity.Netcode.NetworkManager.Singleton;
+        float elapsed = 0f;
+        while (nm != null && nm.IsListening && elapsed < 3f)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        ModificacaoRunState.Clear();
+
+        NivelAtualDoCaminho = Mathf.Max(0, NivelAtualDoCaminho - 1);
+        if (GameDataManager.Instance != null)
+            GameDataManager.Instance.nivelAtualCaminho = NivelAtualDoCaminho;
+        NotificarNosDeProgressao();
+
+        if (imagemFade != null)
+        {
+            Color c = imagemFade.color;
+            c.a = 0f;
+            imagemFade.color = c;
+            imagemFade.raycastTarget = false;
+        }
+
+        _carregandoCena = false;
     }
 
     /// <summary>
