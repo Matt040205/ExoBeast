@@ -15,3 +15,7 @@ Regras de manutencao:
 - Preserve contratos publicos de `LobbyManager`, `EOSAuthenticator`, `SessionManager`, `NetworkBootstrap`, `PlayerIdentityBridge`, `Networked*` e `PlayerNetworkSetup`.
 - Segredos EOS continuam fora do git: nao versionar `EOSCredentials.json`, configs gerados de EOS ou `.env`.
 - Docs antigas podem existir como historico, mas codigo atual e docs ativos vencem nomes antigos.
+
+## Arte e revisão visual na Unity 6
+
+Para direção de arte, cenários, layout, materiais, iluminação, reflexos, VFX ou desempenho de renderização, leia e aplique [UNITY_VISUAL.md](UNITY_VISUAL.md) e os módulos pertinentes antes de atuar. Mantenha as diretrizes multiagente acima.

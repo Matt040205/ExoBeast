@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes das sete • Solana</title>
+<style>
+:root{--ink:#22243e;--sea:#17605f;--paper:#f9eed9;--rule:#cebc9e;--red:#ac3e32;--bright:#ffc466;--navy:#1f213b}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 "Trebuchet MS",Arial,sans-serif}
+p,figure,h1,h2,h3,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.22em}
+img{width:100%;display:block}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #db562c;outline-offset:3px}
+small,.eyebrow,dt,.code,header nav,header b,.index{font:700 .76rem/1.4 'Consolas',monospace;text-transform:uppercase;letter-spacing:.08em}
+main,header>div,footer>div{margin:auto;width:min(1540px,94%)}
+header{background:var(--ink);color:var(--paper);border-bottom:5px solid #ef8852;box-shadow:inset 0 -3px 0 #278482}
+header>div,.bar,.intro,.meta,.navi,.spread,footer>div,.caption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header>div{padding:13px 0 16px}
+header b{display:flex;align-items:center;gap:10px;letter-spacing:.16em}
+header nav{display:flex;gap:clamp(12px,2vw,34px);flex-wrap:wrap;row-gap:0}
+header a{color:inherit;text-decoration:none;padding:8px 0}
+header a:hover{color:var(--bright)}
+.intro{margin:clamp(16px,2vw,35px) 0;align-items:end}
+.intro p{width:min(100%,555px);font-size:clamp(1rem,1.27vw,1.24rem);margin-bottom:3px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:bold;letter-spacing:-.045em;line-height:1.03}
+h1{font-size:clamp(2.75rem,5.1vw,5.6rem)}
+h2{font-size:clamp(2rem,3.2vw,3.65rem)}
+h3{font-size:1.1rem}
+em{color:var(--red);font-style:italic}
+.eyebrow{color:var(--red);display:block;margin-bottom:.5rem}
+#mapa{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(342px,1fr);border-block:2px solid var(--ink);align-items:start}
+.bar{padding:10px 0;min-height:54px;column-gap:8px}
+.bar>div{display:flex;gap:14px;align-items:center}
+.bar label{display:flex;align-items:center;gap:5px;font-size:.87rem}
+input{accent-color:var(--sea);width:17px;height:17px;margin:0}
+.map{background:#38364c;position:relative;aspect-ratio:1440/850;isolation:isolate;overflow:hidden}
+#limites,#pinos{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#pinos line{stroke:#ffefc9;stroke-width:3.5;filter:drop-shadow(0 1px 1px #141029)}
+#pinos circle{fill:#ffefc9;stroke:#242039;stroke-width:3}
+#pinos .on line{stroke:#ffb752;stroke-width:5}
+#pinos .on circle{fill:#ffb752;r:9}
+.quiet .pin,.quiet #pinos{display:none}.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(28px,3.8%,43px);aspect-ratio:1;border:2px solid var(--paper);border-radius:50%;background:#21223e;color:#fff4e2;font:bold clamp(12px,1vw,15px)/1 Consolas,monospace;box-shadow:0 2px 6px #15132788;padding:0}
+.pin:hover,.pin[aria-pressed=true]{background:var(--bright);color:var(--ink);z-index:2;outline:2px solid var(--ink);outline-offset:0}
+.pin[aria-pressed=true]{box-shadow:0 0 0 5px #fff1bd8c}
+.pin:focus-visible{outline-color:#fff;outline-width:4px}
+.zone{min-width:0;padding:0 clamp(15px,1.6vw,30px) 16px 0;border-right:1px solid var(--rule)}
+.caption{font-size:.81rem;gap:7px 12px;margin:.65rem 0;color:#554f57}
+.caption a{font-weight:bold}
+.caption div{display:flex;gap:14px;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:5px}
+.legend:before{content:'';display:inline-block;width:16px;border-top:3px solid #9a5418}
+.legend.blue:before{border-top:3px dashed #007881}
+.legend.wall:before{border-top:3px dotted var(--ink)}
+.callout{border-block:1px dashed var(--rule);padding:.85rem 0;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:1.05rem}
+.callout p{font-size:.94rem;margin-top:.36rem}
+.callout small,dt{color:var(--sea)}
+article{padding-left:clamp(14px,1.6vw,30px);min-width:0;padding-bottom:18px}
+.navi{min-height:54px;gap:6px;flex-wrap:nowrap}
+.navi button{padding:0;font-size:22px;min-width:37px;height:37px;line-height:1;background:var(--ink);color:var(--paper)}
+.navi button:hover{background:var(--sea)}
+.navi select{border:1px solid #ad9776;background:#fffaee;border-radius:0;min-width:0;flex:1;padding:7px;font-size:.9rem;font-weight:bold;height:37px}
+#janela{background:var(--navy);overflow:hidden;display:block;position:relative;aspect-ratio:16 / 9}
+#foto{height:100%;object-fit:contain}
+#foto.agua,#foto.fita{width:300%;height:200%;position:absolute;right:0;top:0}
+#foto.fita{top:-100%}
+#rotulo{display:block;font-size:.74rem;padding:6px 0;color:#665258}
+article h2{font-size:clamp(1.85rem,2.38vw,2.58rem);margin:.2rem 0 .55rem}
+article .eyebrow{margin:.45rem 0 0}
+dl{margin:0;font-size:clamp(.94rem,1.03vw,1rem);line-height:1.4}
+dt{margin:.75rem 0 .13rem}dd{margin:0}
+.meta{padding-top:.9rem;gap:5px;border-top:1px dotted #ba9f81;margin-top:1rem;font-size:.79rem}
+#vitrines,#modelos,#matrizes,#fontes{min-width:0;padding:clamp(22px,3.4vw,55px) 0;border-bottom:1px solid var(--rule)}
+.spread{align-items:flex-end;margin-bottom:1.25rem;column-gap:32px}
+.ensaio{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:.75rem 0 1.25rem}
+.ensaio button{background:var(--ink);color:#fff5df;min-height:44px;padding:10px 15px;font-weight:bold;font-size:.91rem}
+.ensaio button:hover{background:var(--sea)}
+#ritmotexto{max-width:85ch;font-size:.92rem}
+.spread p{max-width:min(100%,580px)}
+#desenho,#modelos>a{display:block;background:#f9ecd4}
+@media(max-width:650px){#desenho,#modelos>a{overflow-x:auto;overscroll-behavior-inline:contain}#desenho img{width:960px}#modelos img{width:1030px}header nav{flex-wrap:wrap;row-gap:0}#vitrines .spread:after,#modelos .spread:after{content:"Deslize para ver a prancha inteira →";font-size:.8rem;color:var(--sea)}}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.strip section{border-top:3px solid var(--sea);padding-top:12px}
+.strip h3{margin-bottom:.5rem}
+.strip p{font-size:.97rem;max-width:52ch}
+.legendrow{text-align:center;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;color:var(--paper);background:var(--ink)}
+.legendrow strong{color:var(--bright)}
+#fontes h2{margin-bottom:1.4rem}
+#fontes a{font-weight:bold}
+footer{background:var(--ink);color:var(--paper);padding:22px 0;font-size:.92rem}
+footer a{color:inherit}
+details{margin:1.5rem 0 0}summary{cursor:pointer;color:var(--sea);font-weight:bold}
+details p{max-width:86ch;margin:.65rem 0}
+@media(min-width:1700px){.intro p{width:650px}}
+@media(max-width:1190px){.intro p{max-width:50%}#mapa{grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr)}.zone{padding-right:14px}article{padding-left:14px}.bar .index{font-size:.7rem}.callout{grid-template-columns:1fr;gap:14px}.pin{width:26px}.spread p{max-width:52%}}
+@media(max-width:1000px){#mapa{grid-template-columns:1fr}.zone{padding:0;border:none}.callout{display:none}article{padding:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}article .navi,.meta{grid-column:1/-1}.meta{margin-top:3px}article .eyebrow{margin-top:0}.intro p,.spread p{max-width:none;width:100%}.pin{width:32px}dl{font-size:1rem}.navi select,.navi button{height:44px}.navi button{width:44px}.strip{gap:14px}}
+@media(max-width:730px),(max-width:1220px) and (pointer:coarse){.pin:not([aria-pressed=true]),#pinos g:not(.on){display:none}.pin{width:27px;pointer-events:none}.map .pin[aria-pressed=true]{border-width:1px}.bar>div{flex-wrap:wrap}.bar{row-gap:2px}.strip{grid-template-columns:1fr;gap:18px}.strip p{max-width:none}.legendrow{font-size:12px;gap:6px}.bar small{font-size:10px}.bar{gap:6px}.bar>div{gap:12px}.intro p{font-size:1rem}.caption{font-size:.75rem}article{display:block}article .eyebrow{margin:.75rem 0 .4rem}.meta{margin-top:12px}.navi select{font-size:16px}.bar label{min-height:32px}header>div{gap:6px}header nav{font-size:.72rem}.spread{margin-bottom:14px}.index{font-size:.74rem}}
+@media print{header nav,.bar>div,.navi button,footer{display:none}#mapa{display:block}.zone,article{padding:0;border:none}.strip,#desenho,#matrizes figure,.map{break-inside:avoid}body{print-color-adjust:exact}#vitrines{break-before:page}}
+#mesas{padding:clamp(22px,3.4vw,55px) 0;border-bottom:1px solid var(--rule)}
+#mesas .spread{margin-bottom:1.1rem}
+.modes{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;width:fit-content;max-width:100%;padding:0;margin:0 0 1.1rem;border:none}
+.modes button{background:#fffaef;color:var(--ink);padding:11px 18px;font-weight:bold;border:1px solid var(--ink);flex:1 1 auto;font-size:.94rem}
+.modes button[aria-pressed=true]{color:#fff2d4;background:var(--ink);text-decoration:underline;text-decoration-color:#ffc466;text-underline-offset:4px}
+.modes button:hover{box-shadow:inset 0 -4px 0 #ef8852}
+.tables{display:grid;grid-template-columns:5fr 2fr 2fr;gap:3px}
+.tables section{padding:15px 0 12px;min-width:0;background:#155154;color:#fff1d4}
+.tables section:nth-child(2){background:#8e403b}
+.tables section:nth-child(3){background:#3a3155}
+.tables h3{padding:0 15px 10px;line-height:1.3;font:700 1rem Georgia,serif}
+.tables .set{display:flex;justify-content:space-around;align-items:flex-start;text-align:center}
+.tables figure{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center}
+.tables figcaption{font: .78rem/1.3 Consolas,monospace;margin-top:6px;letter-spacing:.03em}
+.tables svg{display:block;max-width:160px;width:100%}
+#leitura{display:grid;grid-template-columns:5fr 2fr 2fr;gap:16px;margin:12px 0 18px}
+#leitura p{max-width:60ch;font-size:.96rem}
+#leitura b{font-size:.8rem;display:block;color:var(--sea);margin-bottom:3px;letter-spacing:.08em;text-transform:uppercase}
+#mesas .caption{max-width:100ch;margin-bottom:0}
+@media(max-width:900px){
+ .tables{grid-template-columns:1fr 1fr}
+ .tables section:first-child{grid-column:1/-1}
+ .tables section:not(:first-child) figure{max-width:42%}
+ .tables section:not(:first-child) svg{max-width:118px}
+ #leitura{grid-template-columns:1fr;gap:8px}
+ #leitura b{display:inline;letter-spacing:.02em;margin-right:5px}
+ #leitura p{max-width:unset}
+ .modes button{font-size:.86rem;padding:11px}
+}
+@media(max-width:460px){.tables h3{font-size:.91rem;padding:0 10px 5px}.tables figcaption{font-size:.67rem}
+ .modes{width:100%}.modes button{font-size:.82rem;padding:10px 6px;min-height:44px}
+ #mesas .caption{font-size:.83rem}
+}
+</style>
+</head>
+<body>
+<header><div>
+<b><svg width="49" height="27" viewBox="0 0 49 27" aria-hidden="true"><circle cx="25" cy="14" r="13" fill="#ffc466"/><path d="M0 14Q12 8 24 14T49 14V27H0" fill="#22243e"/><path d="M0 14Q12 8 24 14T49 14M0 21Q12 15 24 21T49 21" fill="none" stroke="#70c6af" stroke-width="3"/></svg>ExoBeast / Solana</b>
+<nav aria-label="Índice"><a href="#mapa">Mapa</a><a href="#vitrines">Vitrines</a><a href="#mesas">Mesas</a><a href="#modelos">Modelos</a><a href="#matrizes">Originais</a><a href="#fontes">Referências</a><a href="pacific02/index.html" style="color:var(--bright)">Pacific 02 em 3D ↗</a><a href="vizinhanca03/index.html" style="color:var(--bright)">Vizinhança 03 ↗</a></nav>
+</div></header>
+<main>
+<div class="intro">
+ <div><span class="eyebrow">Direção de arte &nbsp; / &nbsp; Estudo inicial &nbsp; • &nbsp; 16.12.26</span><h1>Antes das <em>sete</em></h1></div>
+ <p>É sexta-feira em Solana. O Aurora anuncia <i>Tides</i> às sete. Os sucos estão prontos, o fone ficou no balcão e a cidade esvaziou antes de a sessão começar.</p>
+</div>
+<section id="mapa" aria-label="Locais da proposta">
+ <div class="zone">
+  <div class="bar"><span class="index">17 pontos de leitura</span>
+  <div><label><input type="checkbox" id="spots" checked> Pontos</label><label><input type="checkbox" id="walls" checked> Paredes</label><label><input type="checkbox" id="towers"> Plataformas</label></div></div>
+  <div class="map" id="map">
+   <img src="../polimento/depois-construcao.jpg" alt="Vista de construção do distrito. O túnel e o bosque ficam a oeste, o rio no centro e as quadras comerciais a leste.">
+   <svg id="limites" viewBox="0 0 1440 850" aria-hidden="true">
+    <g id="boundary" stroke="#171632" stroke-width="7"><path id="outside" stroke="none" fill="#15152c" fill-opacity=".59" fill-rule="evenodd"/>
+    <path id="wallpath" fill="none"/>
+    <use href="#wallpath" style="stroke:#fff4cf;stroke-width:3.5;stroke-dasharray:12 6"/></g>
+    <g id="bases" visibility="hidden"></g>
+   </svg>
+   <svg id="pinos" viewBox="0 0 1440 850" aria-hidden="true"></svg>
+  </div>
+  <div class="caption">
+   <div><span class="legend">Ponte</span><span class="legend blue">Esgoto</span><span class="legend wall">Limite aproximado</span></div>
+   <a href="../polimento/depois-construcao.jpg">Ver captura limpa ↗</a>
+  </div>
+  <div class="callout">
+   <div><small>Repetição observada</small><p>Sete de nove copos estão no mesmo ponto relativo da mesa, da loja de sucos ao Stardust. <a href="#mesas">Comparar três composições</a>.</p></div>
+   <div><small>Leitura do perímetro</small><p>No sul, a parede corta a quadra. Os bancos ficam dentro e o círculo central fica fora. É no banco que a partida interrompida ganha sentido.</p></div>
+  </div>
+ </div>
+ <article aria-label="Ficha de direção de arte">
+  <div class="navi"><button id="prev" type="button" aria-label="Ponto anterior">←</button><select id="escolha" aria-label="Local do mapa"></select><button id="next" type="button" aria-label="Próximo ponto">→</button></div>
+  <figure><a id="janela" href="pacific-rev01.png"><img id="foto" alt=""></a><figcaption><a href="pacific-rev01.png" id="rotulo"></a></figcaption></figure>
+  <div aria-live="polite" aria-atomic="true"><span id="grupo" class="eyebrow"></span><h2 id="nome"></h2>
+   <dl><dt>O que já existe</dt><dd id="visto"></dd>
+   <dt>O que eu mudaria</dt><dd id="gesto"></dd>
+   <dt>Movimento e som</dt><dd id="vida"></dd>
+   <dt>Manter livre</dt><dd id="livre"></dd></dl>
+  </div>
+  <div class="meta"><a id="ref" href="../colisoes/inventario.csv"></a><a class="code" id="coords" href="#p01"></a></div>
+ </article>
+</section>
+<noscript>Para consultar os 17 pontos sem JavaScript, abra o <a href="README.md">caderno do estudo</a>.</noscript>
+<section id="vitrines">
+ <div class="spread"><div><span class="eyebrow">Quadra piloto · Pacific</span><h2>Da calçada para dentro</h2></div>
+ <p>O copo e o mural resolvem a chegada. Quando o letreiro sai de quadro, a janela precisa mostrar o que alguém fazia ali. Estas são propostas desenhadas, ainda sem aplicação em 3D.</p></div>
+ <a id="desenho" href="vitrines.svg"><img id="vitrinesimg" src="vitrines.svg" alt="Estudos da bandeja com os sucos da Água Azul, do fone com o ingresso da Side B e da fita presa na devolução da Riviera."></a>
+ <div class="ensaio"><button type="button" id="verritmo">▶ Ver movimento · 6 s</button>
+ <p id="ritmotexto" aria-live="polite">Uma brisa levanta a ponta do pedido. Depois, o ponteiro da Side B volta ao repouso. A Riviera fica imóvel.</p></div>
+ <div class="strip">
+  <section><h3>01 · Volume que orienta</h3><p>Na Água Azul, manter o copo inclinado. Embaixo dele, a cor da laranja volta em tamanho real dentro da caixa. A outra metade da frente respira.</p></section>
+  <section><h3>02 · Tinta que pertence ao lugar</h3><p>Na Side B, a fita desenhada circula a porta. Por baixo, o cabo do fone faz uma segunda curva menor. A escuta foi interrompida.</p></section>
+  <section><h3>03 · Serviço que conta a hora</h3><p>Na Riviera, preservar o prédio e deixar a mudança de VHS para DVD aparecer na caixa antiga de devolução e nos cartazes trocados.</p></section>
+ </div>
+</section>
+<section id="mesas" aria-labelledby="tmesas">
+ <div class="spread"><div><span class="eyebrow">Um detalhe do inventário · Nove mesas</span><h2 id="tmesas">Quem estava à mesa?</h2></div>
+ <p>Em três comércios, sete dos nove copos ocupam a mesma posição, à esquerda e abaixo do centro. Dá para mudar o que cada pessoa estava fazendo e deixar as mesas onde estão.</p></div>
+ <div class="modes" role="group" aria-label="Composição das mesas">
+  <button type="button" aria-pressed="true">Cena salva</button>
+  <button type="button" aria-pressed="false">Proposta</button>
+  <button type="button" aria-pressed="false">Variação</button>
+ </div>
+ <div class="tables">
+  <section><h3>Soda 99 · Água Azul</h3><div class="set"></div></section>
+  <section><h3>Pizza Club</h3><div class="set"></div></section>
+  <section><h3>Stardust</h3><div class="set"></div></section>
+ </div>
+ <div id="leitura" aria-live="polite" aria-atomic="true"></div>
+ <p class="caption">Vista superior esquemática. Cada círculo representa um tampo de 1,12 m. Os centros dos objetos na cena salva vêm do inventário em X e Z. Os desenhos omitem as coberturas e aproximam as formas. As duas alternativas são composições manuais para comparação.</p>
+</section>
+<section id="modelos">
+ <div class="spread"><div><span class="eyebrow">Estudo de volume · Três vizinhos</span><h2>O que levar para a próxima quadra</h2></div>
+ <p>O Mirage dá forma a uma lembrança de viagem. O Arcade usa os pixels dos jogos. No Octane, o letreiro carrega anos de repintura. A mesma rua pode ter três idades.</p></div>
+ <a href="fachadas.svg"><img src="fachadas.svg" alt="Elevações em escala aproximada do Mirage com placa de chaveiro, Arcade com placar interrompido e Octane com marca de repintura."></a>
+ <div class="strip">
+  <section><h3>Mirage · mudar a borda</h3><p>Usar o suporte da placa vertical. Testar a forma do chaveiro na lateral sem fechar a varanda nem avançar no passeio. Uma miniatura pendurada na recepção explica o recorte.</p></section>
+  <section><h3>Star Arcade · usar a estrutura</h3><p>As estrelas da fachada se transformam em degraus pintados. Alinhar o placar à viga ao fundo, fora da passagem. O teto e os vãos permanecem como estão.</p></section>
+  <section><h3>Octane · preservar as camadas</h3><p>Uma única troca de placa deixa um retângulo de tinta mais viva. Reaproveitar as bombas e a cobertura, com o mesmo preço nos visores. Nenhum novo totem na esquina.</p></section>
+ </div>
+</section>
+<section id="matrizes">
+ <div class="spread"><div><span class="eyebrow">Evidência · Unity · Revisão 01</span><h2>As duas fachadas de partida</h2></div>
+ <p>Recomendo testar a dupla B. A silhueta da bebida se lê na chegada e o cassete resiste à distância. Se as letras perderem contraste na sombra, a opção A da Side B é o controle.</p></div>
+ <figure>
+ <div class="legendrow"><span>Original</span><span>Estudo A</span><strong>Estudo B · sugestão</strong></div>
+ <a href="pacific-rev01.png"><img src="pacific-rev01.png" alt="Cada linha compara o prédio do mapa e as versões A e B da revisão. Acima, Água Azul. Abaixo, Side B Tapes."></a>
+ <figcaption class="caption">Capturas do laboratório de fachadas de 16/12, antes dos estudos de vitrine. As lojas dão para lados opostos da quadra. Nenhuma das versões foi aplicada por este estudo.</figcaption>
+ </figure>
+</section>
+<section id="fontes"><span class="eyebrow">Los Angeles · anos 1990 e 2000</span><h2>O que procurar nas referências</h2>
+ <div class="strip">
+  <section><h3><a href="https://12sunsets.getty.edu/">12 Sunsets · Getty ↗</a></h3><p>Comparar o mesmo trecho da Sunset em anos diferentes. Onde a pintura nova termina? Quanto sobrou da loja anterior? Aplicar essa diferença à Riviera e ao Mirage.</p></section>
+  <section><h3><a href="https://www.laconservancy.org/learn/historic-places/angel-food-donuts-sign/">L.A. Conservancy ↗</a></h3><p>Observar a escala do anúncio em forma de produto. Um único objeto rompe o telhado. Reservar o exagero para o copo, deixando os vizinhos mais baixos.</p></section>
+  <section><h3><a href="https://boardarchives.metro.net/items/2002/09_September/4_005.pdf#page=7">Metro · Los Angeles, 2002 ↗</a></h3><p>Separar a leitura do poste à distância da informação de quem espera. Manter o sistema da linha 06. A variação está no uso e no estado de cada parada.</p></section>
+ </div>
+ <details><summary>Como ler as posições e as imagens</summary>
+  <p>Os números apontam para referências do <a href="../colisoes/inventario.csv">inventário de malhas</a> na cena salva. A etiqueta pode ficar fora da linha pontilhada. O ponto final indica a âncora, em metros no plano XZ. A máscara usa as faces internas das <a href="../colisoes/volumes-em-jogo.csv">seis barreiras</a> projetadas sobre Y = 20,1 m, com os parâmetros da <a href="../polimento/cameras.csv">vista de construção</a>. O último trecho ao sul passa do fim da fotografia. A extensão escura conserva a posição da parede.</p>
+  <p>A perspectiva desloca telhados, leito e relevo. Estar dentro do perímetro não comprova acesso ou permissão para construir. Os quadrados indicam os centros das oito plataformas. As setas fazem parte da captura original. As imagens de arquivo mostram o lugar em etapas anteriores e não atestam a posição de cada objeto na cena atual.</p>
+  <p><a href="README.md">Caderno completo, câmeras e critérios do piloto</a> · <a href="../colisoes/README.md">Ensaios de colisão</a> · <a href="../polimento/index.html">Comparar o polimento</a></p>
+ </details>
+</section>
+</main>
+<footer><div>Solana · Proposta de arte em análise <a href="#mapa">Voltar ao mapa ↑</a></div></footer>
+<script src="lugares.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const scale=405/Math.tan(Math.PI/6)/(201-20.1);
+const xy=([x,z])=>[720+(x+10)*scale,405-(z+21)*scale];
+const bounds=[[-164.9,79.1697],[128.3103,79.1697],[128.3103,-88.2403],[-7.5897,-88.2403],[-7.5897,-131.8],[-164.9,-131.8]];
+const platforms=[[-37.6677,15.7159],[21.34,16.12],[105.8433,-51.01],[-27.6469,-36.7466],[-13.29,2.4161],[77.8033,39.7],[106.7433,40.21],[21.34,2.36]];
+const edge='M'+bounds.map(xy).join(' L')+'Z';
+$('outside').setAttribute('d','M0 0H1440V850H0Z '+edge);
+$('wallpath').setAttribute('d',edge);
+$('bases').innerHTML=platforms.map(xy).map(([x,y])=>'<g transform="translate('+x+','+y+')" fill="none"><rect x="-16" y="-16" width="32" height="32" stroke="#201c38" stroke-width="9"/><rect x="-16" y="-16" width="32" height="32" stroke="#fff8c9" stroke-width="4"/></g>').join('');
+$('spots').onchange=()=>$('map').classList.toggle('quiet',!$('spots').checked);
+$('walls').onchange=()=>$('boundary').setAttribute('visibility',$('walls').checked?'visible':'hidden');
+$('towers').onchange=()=>$('bases').setAttribute('visibility',$('towers').checked?'visible':'hidden');
+const nn=i=>String(i+1).padStart(2,'0');
+const pos=n=>n.toFixed(2).replace('.',',').replace('-','−');
+const pins=lugares.map((l,i)=>{
+ const [x,y]=xy([l.x,l.z]),[a,b]=l.p;
+ $('pinos').insertAdjacentHTML('beforeend','<g><line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"/><circle cx="'+x+'" cy="'+y+'" r="6"/></g>');
+ const el=document.createElement('button');
+ el.type='button';el.className='pin';el.style.setProperty('--x',100*a/1440+'%');el.style.setProperty('--y',100*b/850+'%');
+ el.textContent=nn(i);el.title=l.nome;el.setAttribute('aria-label',nn(i)+' · '+l.nome);
+ el.onclick=()=>show(i);$('map').append(el);
+ $('escolha').add(new Option(nn(i)+'   '+l.nome,i));return el;
+});
+let active=0;
+function show(i){
+ active=(i+lugares.length)%lugares.length;
+ const l=lugares[active];
+ $('escolha').value=active;
+ ['nome','grupo','visto','gesto','vida','livre'].forEach(k=>$(k).textContent=l[k]);
+ $('coords').textContent='X '+pos(l.x)+'  /  Z '+pos(l.z)+'  #'+nn(active);
+ $('coords').href='#p'+nn(active);
+ $('ref').textContent='Inventário · '+l.ref;
+ $('foto').className=l.recorte||'';
+ $('janela').href=$('rotulo').href=$('foto').src=l.foto;$('foto').alt=l.alt;
+ $('rotulo').textContent=(l.recorte?'Laboratório · Rev. 01 / B':l.foto.includes('polimento/')?'Polimento · 16/12':'Arquivo do distrito')+'   ·   Ampliar referência ↗';
+ pins.forEach((pin,j)=>{pin.setAttribute('aria-pressed',j===active);$('pinos').children[j].classList.toggle('on',j===active)});
+}
+function byHash(){
+ const number = /^#p(0[1-9]|1[0-7])$/.exec(location.hash);
+ if(!number)return;
+ show(Number(number[1])-1);
+ $('mapa').scrollIntoView();
+}
+window.addEventListener('hashchange',byHash);
+$('coords').addEventListener('click',()=>$('mapa').scrollIntoView());
+$('prev').onclick=()=>show(active-1);
+$('next').onclick=()=>show(active+1);
+$('escolha').onchange=e=>show(+e.target.value);
+show(0);
+byHash();
+// Um ensaio curto, disparado pelo leitor, sem som ou repetição automática.
+let relogio, sessao=0;
+const desenho=$('vitrinesimg'), estatico=desenho.getAttribute('src');
+function repousar(){
+ clearTimeout(relogio);
+ relogio=null;
+ desenho.src=estatico;
+ $('verritmo').textContent='▶ Rever movimento · 6 s';
+}
+$('verritmo').onclick=()=>{
+ if(relogio){repousar();return}
+ desenho.src=estatico+'?sessao='+(++sessao)+'#ritmo';
+ $('verritmo').textContent='■ Parar movimento';
+ relogio=setTimeout(repousar,6000);
+};
+// As peças da comparação usam centímetros a partir do centro de cada mesa. +Z fica para cima.
+function montarMesas(){
+ const g=(x,z,a,svg)=>'<g transform="translate('+x+' '+(-z)+') rotate('+a+')">'+svg+'</g>';
+ const copo=(x,z,a=0)=>g(x,z,a,`<circle cx="1" cy="2" r="8.3" fill="#693f3e" opacity=".28"/>
+ <circle r="8.2" fill="#bc4934"/><circle r="6.7" fill="#fff7d9"/><circle r="4.5" fill="#fd9448"/>
+ <path d="M0 0L1 -3L4 -6" fill="none" stroke="#256669" stroke-width="2" stroke-linecap="round"/>`);
+ const marca=(x,z)=>g(x,z,0,'<circle r="7.4" stroke="#8b5739" opacity=".62" stroke-dasharray="32 2 6 8" fill="none" stroke-width="2.2"/>');
+ const conta=(x,z,a)=>g(x,z,a,`<path fill="#3b2043" opacity=".25" d="M-8 -14h18v32h-18Z"/>
+ <path d="M-9 -16H9V15L5 13L1 15L-4 13L-9 15Z" fill="#fffdf0" stroke="#b38555" stroke-width=".9"/>
+ <path d="M-6 -11H6M-6 -5H1M4 -5H6M-6 -1H1M4 -1H6M-6 4H6M-1 8H6" fill="none" stroke="#8b5142" stroke-width="1.4"/>`);
+ const tampa=(x,z,a)=>g(x,z,a,'<path fill="#fff5d9" stroke="#c79761" d="M-11 -9H12V9H-11Z"/><path fill="#f2d9b6" d="M12 -9V9H-11Z"/><path stroke="#b54838" stroke-width="2" d="M-8 -9V9"/>');
+ const talheres=(x,z,a)=>g(x,z,a,'<path d="M0 12V-3M-3 -11V-4Q0 -1 3 -4V-11M0 -11V-4" fill="none" stroke="#626578" stroke-width="2.1" stroke-linecap="round"/>');
+ const condimentos=`<rect x="-14.5" y="-7.2" width="29" height="14.4" rx="3" fill="#593046"/>
+ <circle cx="-7.2" r="5.6" fill="#ec6656"/><circle cx="7.2" r="5.6" fill="#ffbf43"/>
+ <circle cx="-7.2" r="2" fill="#a73336"/><circle cx="7.2" r="2" fill="#b86b2f"/>`;
+ const pizza=(corte=0)=>g(0,0,corte,`<circle r="27.7" fill="#fff3d1" stroke="#997457" stroke-width="1"/>
+ ${Array.from({length:corte?7:8},(_,i)=>g(0,0,i*45,`<path d="M0 0L-9 -21.7A23.5 23.5 0 0 1 9 -21.7Z" fill="#ffb83c" stroke="#cc6430" stroke-width="1.4" stroke-linejoin="round"/>
+ <path d="M-8.6 -20.5A22.3 22.3 0 0 1 8.6 -20.5" stroke="#d58439" stroke-width="3" fill="none"/>
+ <circle cx="${i%2?-1:1}" cy="${-12-i%3*2}" r="3.6" fill="#b44532"/>`)).join('')}`);
+ const eixo='<circle r="4.1" fill="#845944"/><circle r="2.7" fill="#ded6bc"/>';
+ const comum=copo(-11.1,-31.4);
+ const ids=['1095','1094','1093','1103','1099','1193','1198','1214','1219'];
+ const pratos=[
+   [copo(5.7,-31.4),'',comum+copo(11.1,31.4),comum,comum,pizza()+comum,comum,comum,condimentos+comum],
+   [marca(5.7,-31.4),'',copo(-20,-20,15)+copo(10,35,-70),copo(27,8,-50)+tampa(12,-20,47),'',pizza(83)+copo(-24,-30,-38),'',marca(-11.1,-31.4),conta(-7,-13,14)+condimentos+copo(33,7,-80)],
+   [marca(5.7,-31.4)+tampa(-15,18,-15),'',copo(-20,-20,15)+copo(10,35,-70),'',copo(-23,17,95)+copo(31,-13,-20),pizza(35)+copo(40,4,35),tampa(-19,10,-31),tampa(24,4,10)+talheres(24,4,29),conta(3,-13,-17)+condimentos+copo(-22,24,-14)]
+ ];
+ const leituras=[
+  ['Na frente há um copo, uma mesa limpa e dois copos. Na lateral, as mesas M1103 e M1099 são iguais.','Uma pizza em uma das mesas. O copo aparece no mesmo lugar nas duas.','Os dois copos repetem o ponto da pizzaria. Só uma mesa tem condimentos.'],
+  ['Quem saiu levou um copo, deixando um anel no tampo. A dupla ainda tem suas bebidas. Na lateral, um pedido individual e uma mesa livre.','A primeira fatia saiu da caixa. A mesa ao lado já foi limpa.','Uma conta presa sob os condimentos. O copo da outra mesa deixou só a marca.'],
+  ['A mesa central continua limpa. O pedido da lateral passa para a outra mesa, com dois copos em lados opostos.','Falta uma fatia. Um guardanapo na outra mesa sugere que alguém levou a comida para lá.','Um garfo espera o prato. A conta continua presa na mesa vizinha.']
+ ];
+ const nomes=['Água Azul','Pizza Club','Stardust'];
+ const botoes=[...document.querySelectorAll('.modes button')];
+ const grupos=[...document.querySelectorAll('.tables .set')];
+ function desenhar(k){
+   botoes.forEach((b,j)=>b.setAttribute('aria-pressed',k===j));
+   grupos.forEach(g=>g.replaceChildren());
+   pratos[k].forEach((pecas,i)=>{
+     const grupo=i<5?0:i<7?1:2;
+     const prato='<svg viewBox="-62 -62 124 124" aria-hidden="true"><circle cy="3" r="56" fill="#211828" opacity=".5"/><circle r="56" fill="#cd9355"/><circle r="53" fill="#f6dca3"/><circle r="48" stroke="#e3b97b" stroke-width="1" fill="none"/>'+(i<3?eixo:'')+pecas+'</svg>';
+     grupos[grupo].insertAdjacentHTML('beforeend','<figure>'+prato+'<figcaption>M'+ids[i]+'</figcaption></figure>');
+   });
+   $('leitura').innerHTML=leituras[k].map((texto,i)=>'<p><b>'+nomes[i]+'</b> '+texto+'</p>').join('');
+ }
+ botoes.forEach((b,i)=>b.onclick=()=>desenhar(i));
+ desenhar(0);
+}
+montarMesas();
+</script>
+</body>
+</html>

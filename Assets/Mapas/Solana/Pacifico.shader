@@ -47,19 +47,19 @@ Shader "ExoBeast/Solana/Pacifico"
                 half poente = smoothstep(-.8,.94,frente);
 
                 // A névoa nas montanhas continua encontrando o mesmo horizonte.
-                half3 baixo = lerp(half3(.985,.747,.706),half3(1.06,.84,.613),poente);
-                half3 meio = lerp(half3(.56,.59,.851),half3(1.013,.638,.726),poente);
+                half3 baixo = lerp(half3(.770,.729,.902),half3(.974,.803,.822),poente);
+                half3 meio = lerp(half3(.781,.672,.926),half3(1.025,.742,.829),poente);
                 half3 ceu = lerp(baixo,meio,smoothstep(-.04,.345,elevacao));
-                ceu = lerp(ceu,half3(.27,.397,.703),smoothstep(.28,.93,elevacao));
-                ceu.b += .126h * smoothstep(.32,.61,elevacao)*(1-smoothstep(.61,.92,elevacao));
-                ceu = lerp(ceu,half3(.198,.302,.61),smoothstep(.97,1.52,elevacao));
+                ceu = lerp(ceu,half3(.544,.516,.828),smoothstep(.28,.93,elevacao));
+                ceu.b += .077h * smoothstep(.32,.61,elevacao)*(1-smoothstep(.61,.92,elevacao));
+                ceu = lerp(ceu,half3(.342,.337,.677),smoothstep(.97,1.52,elevacao));
                 half luz = exp2(-dist2*20);
-                ceu = lerp(ceu,half3(1.045,.79,.519),luz*.94h);
-                ceu += half3(.025,.123,.168)*exp2(-dist2*85);
+                ceu = lerp(ceu,half3(1.036,.827,.685),luz*.94h);
+                ceu += half3(.042,.073,.086)*exp2(-dist2*85);
 
                 // O volume em coordenadas do mundo é composto sobre o fundo na URP.
                 half disco = 1-smoothstep(.00086,.00099,dist2);
-                ceu += half3(1.38,1.19,.92)*disco;
+                ceu += half3(1.26,1.11,.985)*disco;
 
                 ceu += half3(.095,.075,.034)*luz + half3(.114,.079,.059)*exp2(-dist2*232);
                 ceu += half3(.118,.093,.062)*exp2(-abs(d.y-sol.y)*460)*exp2(-dist2*34);
@@ -69,4 +69,3 @@ Shader "ExoBeast/Solana/Pacifico"
         }
     }
 }
-

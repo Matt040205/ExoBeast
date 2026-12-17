@@ -2,6 +2,10 @@
 
 [Voltar aos mapas](README.md) · [Revisão de arquitetura](ArquiteturaSolana.md) · [Cena de jogo](../../Assets/Cenas/CenaMapaNOVO.unity) · [Modelo editável](../../Tools/Blender/Solana.blend)
 
+**Revisão de 16/12/2026** · [Entardecer, ruas, plantio, semáforos e limite do rio](solana/polimento/README.md) · [Comparar 11 vistas](solana/polimento/index.html)
+
+A pista de duas faixas passou de 6,24 m para 7,24 m entre guias. Para as medidas atuais, a colisão do leito urbano e a rotina de reimportação, consulte a revisão acima. As capturas e medidas anteriores neste documento registram as etapas de construção do bairro.
+
 Solana é um bairro fictício de Los Angeles na virada dos anos 1990 para os 2000. A Prefeitura é o objetivo da defesa. O cristal turquesa na torre marca a chegada das duas rotas e fica visível acima das copas. A experiência alterna entre o comandante em terceira pessoa e o planejamento de torres e armadilhas com câmera aérea.
 
 ![Entrada do bairro, com cinema e posto](solana/bairro.jpg)

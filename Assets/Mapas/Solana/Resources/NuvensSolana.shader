@@ -84,10 +84,10 @@ Shader "Hidden/ExoBeast/Solana/Nuvens"
         half3 Paleta(half t)
         {
             // Luz difusa quente até na base. A faixa fria fica restrita ao miolo.
-            half3 c = lerp(half3(.632,.567,.680),half3(.856,.682,.704),saturate(t*2.95));
-            c = lerp(c,half3(.990,.713,.656),smoothstep(.29,.49,t));
-            c = lerp(c,half3(1.025,.799,.665),smoothstep(.49,.61,t));
-            c = lerp(c,half3(1.052,.914,.784),smoothstep(.64,.79,t));
+            half3 c = lerp(half3(.564,.518,.754),half3(.812,.680,.848),saturate(t*2.95));
+            c = lerp(c,half3(.981,.755,.822),smoothstep(.29,.49,t));
+            c = lerp(c,half3(1.028,.812,.752),smoothstep(.49,.61,t));
+            c = lerp(c,half3(1.048,.92,.853),smoothstep(.64,.79,t));
             return lerp(c,half3(1.087,1.015,.918),smoothstep(.82,.98,t));
         }
 
@@ -178,8 +178,8 @@ Shader "Hidden/ExoBeast/Solana/Nuvens"
             luz = lerp(luz,(floor(degraus)+smoothstep(.38,.62,frac(degraus)))/5.4,.76);
             half3 cor = Paleta(luz);
             cor += half3(.045,.022,.002)*calor;
-            cor += half3(.36,.26,.115)*contra*(.33+borda);
-            cor = lerp(cor,half3(.998,.759,.698),(.043+.66*smoothstep(750,2560,media))*(1-.55*h));
+            cor += half3(.278,.177,.133)*contra*(.33+borda);
+            cor = lerp(cor,half3(.893,.772,.873),(.043+.66*smoothstep(750,2560,media))*(1-.55*h));
             alpha *= visivel;
             return half4(cor*alpha,alpha);
         }

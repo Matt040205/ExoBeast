@@ -55,7 +55,7 @@ half3 AcabamentoParque(float2 p,half3 piso,float d,float via,float aa)
     // Borda de terracota e filete claro acompanham a curva inteira.
     float fora=Linha(d+.16,.155,aa);
     float junta=Linha(d+.334,.036,aa);
-    float guia=Linha(via-3.78,.079,aa);
+    float guia=Linha(via-4.28,.079,aa);
     float acesso=smoothstep(15.4,21.8,p.y)*(1.-smoothstep(2.9,4.7,abs(p.x+21.06)));
     piso*=lerp(half3(1.,1.,1.),half3(.965,.872,.747),acesso);
     fora*=1.-acesso;
@@ -71,11 +71,11 @@ half3 AcabamentoParque(float2 p,half3 piso,float d,float via,float aa)
 half3 Alameda(float2 p,half3 piso,float aa)
 {
     float lateral=abs(p.y-9.215);
-    float t=lateral-3.33;
+    float t=lateral-3.83;
     float fim=max(-9.4-p.x,p.x-47.97);
     float peso=1.-smoothstep(-.1,.01,fim);
-    float vial=1.-smoothstep(6.95,7.19,t);
-    float2 q=float2(min(abs(p.x-1.83),abs(p.x-34.7)),abs(t-3.32));
+    float vial=1.-smoothstep(6.45,6.69,t);
+    float2 q=float2(min(abs(p.x-1.83),abs(p.x-34.7)),abs(t-2.82));
     float r=length(q);
     float2 f=abs(q);
     float quadrado=max(f.x,f.y);
@@ -84,7 +84,7 @@ half3 Alameda(float2 p,half3 piso,float aa)
     half3 azul=half3(.245,.485,.51), ouro=half3(.98,.732,.347);
     float fita=Linha(t-.538,.279,aa);
     float borda=max(Linha(t-.195,.043,aa),Linha(t-.88,.043,aa));
-    float filete=Linha(t-6.78,.067,aa);
+    float filete=Linha(t-6.28,.067,aa);
     float losango=abs(frac((p.x-1.83)/1.316+.5)-.5)+abs(t-.538)*1.68;
     float miolo=Linha(losango-.305,.07,aa*1.8);
     float fecho=Linha(fim+.14,.075,aa);

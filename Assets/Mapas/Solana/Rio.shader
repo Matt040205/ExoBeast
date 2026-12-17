@@ -123,6 +123,7 @@ Shader "ExoBeast/Solana/Rio"
 
             float _SolanaTotalOndas;
             float4 _SolanaPassosRio[4], _SolanaEntradasRio[4];
+            float4 _SolanaPernasRio[4], _SolanaPulsosRio[4], _SolanaContatoRio[4];
 
             // Compensar a perda de contraste no meio de cada mistura. Sem isso a
             // espuma e as pequenas ondas desapareceriam duas vezes por ciclo.
@@ -133,21 +134,24 @@ Shader "ExoBeast/Solana/Rio"
             }
 
             // xy inclina o reflexo, z representa espuma e w sedimento revolvido.
-            float4 disturbances(float2 p,float2 flow,float t,float aa)
+            float4 disturbances(float2 p,float2 flow,float t,float aa,float3 V,out float contato)
             {
                 float4 wave=0.;
+                contato=0.;
                 UNITY_LOOP for (int k=0;k<(int)_SolanaTotalOndas;k++)
                 {
                     float4 entry=_SolanaEntradasRio[k];
                     float age=entry.z;
+                    float2 estado=_SolanaContatoRio[k].xy;
+                    float impacto=estado.y;
                     float2 d=p-entry.xy-flow*(age*.44);
                     float r=length(d);
-                    float front=r-.105-1.46*age;
-                    float pulse=(1.-smoothstep(.35,1.,age))*exp2(-96.*front*front);
+                    float front=r-.105-(.86+.54*impacto)*age;
+                    float pulse=(1.-smoothstep(.35,1.,age))*exp2(-96.*front*front)*impacto;
                     wave.xy+=d/max(.01,r)*(.094*pulse*sin(37.*front));
                     wave.z+=pulse*(.36+.34*cos(39.*front));
                     float splash=smoothstep(.56,.83,ripple(d*16.+age*2.).x);
-                    wave.z+=splash*(1.-smoothstep(.1,.48,age))*
+                    wave.z+=impacto*splash*(1.-smoothstep(.1,.48,age))*
                             (1.-smoothstep(.04,.26,abs(front-.13)));
                     wave.w+=saturate(1.-r)*saturate(1.-age);
 
@@ -156,9 +160,36 @@ Shader "ExoBeast/Solana/Rio"
                     float2 forwardDir=actor.zw/max(.1,speed);
                     float2 offset=p-actor.xy;
                     float behind=-dot(offset,forwardDir);
+                    // Seguir o trecho do raio de visão entre a superfície e as botas.
+                    // Assim a transparência fica restrita ao contato mesmo em ângulo baixo.
+                    UNITY_BRANCH if (dot(offset,offset)<5. && estado.x>0.)
+                    {
+                        float4 feet=_SolanaPernasRio[k];
+                        float2 path=V.xz*min(.36,estado.x)/max(.21,V.y);
+                        float inv=rcp(max(.001,dot(path,path)));
+                        float2 a=p-feet.xy, b=p-feet.zw;
+                        float2 da=a-path*saturate(dot(a,path)*inv);
+                        float2 db=b-path*saturate(dot(b,path)*inv);
+                        float faixa=sqrt(min(dot(da,da),dot(db,db)));
+                        float tornozelo=sqrt(min(dot(a,a),dot(b,b)));
+                        float umido=smoothstep(.015,.12,estado.x);
+                        contato=max(contato,umido*(1.-smoothstep(.075,.28,faixa)));
+                        float ruido=ripple(p*10.+float2(.42,-.92)*t).x;
+                        float borda=abs(tornozelo-.105-.043*ruido);
+                        float orla=1.-smoothstep(.004,.039+aa,borda);
+                        wave.z+=orla*(.17+.62*ruido)*umido;
+                        wave.xy+=float2(sin(36.*p.y-5.*t),cos(31.*p.x+4.*t))*orla*.047;
+                        float4 stepData=_SolanaPulsosRio[k];
+                        float2 rad=p-stepData.xy;
+                        float len=length(rad);
+                        float ring=len-.08-stepData.z*.46;
+                        float footwave=exp2(-490.*ring*ring)*(1.-stepData.z)*stepData.w;
+                        wave.z+=footwave*(.25+.6*ruido);
+                        wave.xy+=rad/max(.03,len)*footwave*.087;
+                    }
                     float2 rightDir=float2(-forwardDir.y,forwardDir.x);
                     float side=dot(offset,rightDir);
-                    float tail=saturate(speed*.32)*smoothstep(-.24,.12,behind)*
+                    float tail=smoothstep(.12,7.8,speed)*smoothstep(-.24,.12,behind)*
                                (1.-smoothstep(.12,.7+.27*speed,behind));
                     float v=abs(side)-.14-.32*behind;
                     float wake=tail*(1.-smoothstep(.02,.099+aa,abs(v)));
@@ -284,9 +315,11 @@ Shader "ExoBeast/Solana/Rio"
                 float2 chop=micro.yz*float2(.031,.034)*detail+crest.yz*float2(.024,.022)*small;
                 float2 slope=broad.yz*.018+shortWave.yz*.026+chop*(1.+.58*lee);
                 float4 action=0.;
+                float contato=0.;
                 UNITY_BRANCH if(_SolanaTotalOndas>.5 && dist<44.)
                 {
-                    action=disturbances(p,flow*_Current,t,min(.12,footprint));
+                    action=disturbances(p,flow*_Current,t,min(.12,footprint),V,contato);
+                    contato*=1.-smoothstep(18.,31.,dist);
                     action*=smoothstep(.005,.09,depth)*(1.-smoothstep(29.,44.,dist));
                     slope+=action.xy;
                 }
@@ -299,9 +332,9 @@ Shader "ExoBeast/Solana/Rio"
                 float facing=saturate(dot(-V,L));
                 float2 axis=normalize(L.xz+float2(0,.00001));
                 float front=dot(R.xz,axis);
-                float3 sky=lerp(float3(.884,.709,.701),float3(.598,.661,.869),smoothstep(.04,.72,R.y));
-                sky=lerp(sky,float3(1.08,.766,.49),smoothstep(.28,.92,front));
-                sky+=float3(.398,.232,.134)*pow(saturate(dot(L,R)),8.);
+                float3 sky=lerp(float3(.821,.748,.866),float3(.632,.606,.874),smoothstep(.04,.72,R.y));
+                sky=lerp(sky,float3(1.03,.791,.717),smoothstep(.28,.92,front));
+                sky+=float3(.329,.211,.166)*pow(saturate(dot(L,R)),8.);
                 // Os detalhes pequenos espalham a luz. As formas grandes do
                 // viaduto e das margens ainda se leem entre as ondulações.
                 float3 flatRay=float3(-V.x,V.y,-V.z);
@@ -402,7 +435,10 @@ Shader "ExoBeast/Solana/Rio"
                 float flecks=smoothstep(.42,.71,crest.x*.63+micro.x*.37);
                 float filament=smoothstep(.693,.857,thread)*smoothstep(.41,.72,drift)*(.13+.87*flecks);
                 foam+=filament*(.41+.41*nearBank+.38*inlet)*_Streaks;
-                foam+=action.z*(.32+1.04*micro.x);
+                // Dissolver a linha rígida na rampa, entre pedras e na terra molhada.
+                float margem=(1.-smoothstep(.014,.265,depth+.028*(micro.x-.5)))*dentro*detail;
+                foam+=margem*smoothstep(.36,.74,lace+.14*drift)*.52;
+                foam+=action.z*(.44+1.13*micro.x);
                 float3 ivory=lerp(float3(.612,.57,.52),float3(.978,.888,.732),shade);
                 col=lerp(col,ivory,saturate(foam*_Lace)*(.072+.928*detail));
 
@@ -411,10 +447,14 @@ Shader "ExoBeast/Solana/Rio"
 
                 float aerial=smoothstep(77.,158.,_WorldSpaceCameraPos.y);
                 float haze=(1.-exp2(-max(0.,dist-21.)*.0059))*(1.-aerial);
-                col=lerp(col,lerp(float3(.67,.58,.675),float3(1.,.514,.28),facing),haze);
+                col=lerp(col,ArSolana(dist,facing),haze);
                 float clearEdge=(1.-smoothstep(.02,.42,depth))*saturate(view*1.55)*
                                 (1.-saturate(foam+inlet*.6))*(1.-aerial)*dentro;
-                return half4(col*(1.-.1*aerial),1.-.255*clearEdge);
+                float clareza=max(.38*clearEdge,.76*margem*(1.-saturate(foam)));
+                float brilho=saturate(foam*.66);
+                float janela=contato*(.50+.12*shortWave.x)*(1.-brilho);
+                col=lerp(col,lerp(water,float3(.23,.46,.48),.46),contato*.32*(1.-brilho));
+                return half4(col*(1.-.1*aerial),1.-max(clareza,janela));
             }
             ENDHLSL
         }

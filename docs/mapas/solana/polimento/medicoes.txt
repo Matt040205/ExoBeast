@@ -1,0 +1,118 @@
+Solana · 16/12/2026 · Unity 6000.3.10f1
+Trechos selecionados dos registros de validação. Métodos e limites em README.md.
+
+Cena e superfícies
+shaders= brokenMaterials=0
+meshes=31 referenced=31
+mesh colliders without shape=
+tower LocalTorre -37.668,20.090,15.716 valid=9 blocked=0
+tower LocalTorre (2) 21.340,20.020,16.120 valid=9 blocked=0
+tower LocalTorre (8) 21.340,19.880,2.360 valid=9 blocked=0
+tower LocalTorre (3) 105.843,20.090,-51.010 valid=9 blocked=0
+tower LocalTorre (6) 77.803,20.090,39.700 valid=9 blocked=0
+tower LocalTorre (7) 106.743,20.090,40.210 valid=9 blocked=0
+tower LocalTorre (4) -27.647,20.090,-36.747 valid=9 blocked=0
+tower LocalTorre (5) -13.290,20.090,2.416 valid=9 blocked=0
+Ponte paths=12/12 length=399,7779 points=2007 blocked=0 trees=0 noFloor=0
+Esgoto paths=16/16 length=417,7746 points=2097 blocked=0 trees=0 noFloor=0
+road Civic samples=3388 gaps=0
+road Sunset samples=1400 gaps=0
+road Aurora samples=1820 gaps=0
+road onibus samples=1148 gaps=0
+road Mirage samples=1344 gaps=0
+road Arcade samples=770 gaps=0
+road Ponte samples=3108 gaps=0
+road Parque samples=2814 gaps=0
+road Esgoto samples=2093 gaps=0
+road River samples=1477 gaps=0
+road Sul samples=791 gaps=0
+arc -25,13,-43,46 samples=322 gaps=0
+arc -53,34,-53,22 samples=322 gaps=0
+arc -54,47,28,22 samples=322 gaps=0
+arc -44,71,14,1 samples=322 gaps=0
+arc 60,83,-39,89 samples=322 gaps=0
+arc 66,324,14,116 samples=322 gaps=0
+arc 76,136,41,584 samples=322 gaps=0
+trees=691/691 outsideWithColliders=0
+terreno=Terrain
+chegada=RespawnPoint/Cidade
+rampa=COL Arroyo
+
+Patrulhas isoladas em Play Mode
+Iniciou
+route 0 Spawn 1 Capanga pts=12 agent=3,5 pos=-113.233,20.185,33.074
+route 1 Spawn 2 Aranha pts=16 agent=3,5 pos=-59.429,20.290,-104.747
+9,9 route 1 1/16 0A - Acesso sul pos=-58.268,20.088,-77.149 nav=PathComplete on=True
+11,2 route 0 1/12 0A - Acesso oeste pos=-80.921,20.185,33.079 nav=PathComplete on=True
+18,2 route 1 2/16 1 pos=-57.438,20.320,-49.429 nav=PathComplete on=True
+19,8 route 0 2/12 1 pos=-51.724,20.135,32.128 nav=PathComplete on=True
+24,4 route 1 3/16 1A - Rua sul pos=-37.921,20.318,-48.361 nav=PathComplete on=True
+26,4 route 0 3/12 2 pos=-48.572,20.063,11.045 nav=PathComplete on=True
+29,4 route 1 4/16 2 pos=-21.475,20.310,-47.584 nav=PathComplete on=True
+35,7 route 0 4/12 2A - River Park pos=-18.064,20.177,9.283 nav=PathComplete on=True
+45,0 route 1 5/16 2A - Travessia pos=-20.258,20.205,5.000 nav=PathComplete on=True
+47,9 route 0 5/12 2B - Viaduto pos=23.991,20.187,9.250 nav=PathComplete on=True
+52,9 route 1 6/16 3 pos=-21.048,20.640,31.014 nav=PathComplete on=True
+57,7 route 1 7/16 3A - Descida do rio pos=-7.321,19.441,36.858 nav=PathComplete on=True
+61,2 route 0 6/12 3 pos=69.714,20.313,10.250 nav=PathComplete on=True
+66,6 route 0 7/12 3A - Avenida pos=71.067,20.275,26.997 nav=PathComplete on=True
+66,9 route 1 8/16 4 pos=17.194,10.259,32.313 nav=PathComplete on=True
+71,9 route 0 8/12 4 pos=72.344,20.297,44.672 nav=PathComplete on=True
+73,7 route 1 9/16 4A - Sob o viaduto pos=18.090,10.270,10.162 nav=PathComplete on=True
+79,3 route 1 10/16 5 pos=18.032,10.258,-8.203 nav=PathComplete on=True
+83,9 route 0 9/12 5 pos=112.456,20.289,45.571 nav=PathComplete on=True
+85,3 route 1 11/16 5A - Rampa Aqua pos=35.422,15.317,-9.510 nav=PathComplete on=True
+91,4 route 1 12/16 6 pos=55.105,20.150,-9.741 nav=PathComplete on=True
+96,3 route 0 10/12 5A - Avenida pos=113.465,20.320,4.417 nav=PathComplete on=True
+101,7 route 1 13/16 7 pos=56.764,20.262,-43.506 nav=PathComplete on=True
+108,9 route 0 11/12 5B - Cruzamento pos=113.490,20.209,-38.081 nav=PathComplete on=True
+109,9 route 1 14/16 7A - Avenida pos=83.229,20.257,-44.758 nav=PathComplete on=True
+118,5 route 1 15/16 8 pos=111.604,20.148,-44.770 nav=PathComplete on=True
+119,5 route 0 12/12 6 pos=114.379,20.145,-74.316 nav=PathComplete on=True
+127,6 route 1 16/16 9 pos=112.277,20.133,-74.151 nav=PathComplete on=True
+end=2 12 16
+
+Ayame local no rio e na ponte
+owner=Samurai Variant(Clone) True movement=True cc=True Center: (97.14, 21.28, -72.59), Extents: (0.50, 1.20, 0.50) nivel=10,74 cam=(97.14, 23.08, -76.39)
+z=-80 deepX=-1,75 depth=3,510821 restored=(97.14, 21.28, -72.59) banks=-17,125/17,875
+bank 1 wet=65 max=0,598855 final=-17.250,11.341,-80.000
+bank -1 wet=65 max=0,6117411 final=18.000,11.328,-80.000
+z=-56 deepX=9,75 depth=2,177497 restored=(97.14, 21.28, -72.59) banks=0,375/18,75
+bank 1 wet=65 max=0,5990572 final=0.325,11.341,-56.000
+bank -1 wet=65 max=0,6092129 final=18.875,11.331,-56.000
+z=-26 deepX=10 depth=1,342075 restored=(97.14, 21.28, -72.59) banks=5,875/13,25
+bank 1 wet=65 max=0,5847015 final=5.825,11.355,-26.000
+bank -1 wet=65 max=0,5943623 final=13.375,11.346,-26.000
+z=-10 deepX=20,75 depth=0,7332487 restored=(97.14, 21.28, -72.59) banks=18,875/21,625
+bank 1 wet=65 max=0,6391249 final=18.150,11.331,-10.000
+bank -1 wet=58 max=0,6348419 final=20.488,11.327,-10.000
+z=30 deepX=7,125 depth=0,6818295 restored=(97.14, 21.28, -72.59) banks=6,25/16,75
+bank 1 wet=65 max=0,6396227 final=5.750,11.326,30.000
+bank -1 wet=65 max=0,6383343 final=17.175,11.319,30.000
+z=65 deepX=10 depth=2,065547 restored=(97.14, 21.28, -72.59) banks=-3,875/21,5
+bank 1 wet=65 max=0,6128855 final=-4.000,11.327,65.000
+bank -1 wet=65 max=0,6104145 final=21.625,11.330,65.000
+deep=6 recovered=6 shallows=12 submerged=0
+bridge (18.09, 21.30, 9.22) grounded=True
+
+Sonda física em Play Mode
+TOTAL Árvore n=641 cast=641 blocked=641
+TOTAL Coqueiro n=50 cast=50 blocked=50
+
+Câmera da partida antes
+CenaMapaNOVO Samurai Variant(Clone) (97.14, 21.28, -72.59) 2 0,5 (0.00, 0.00, 0.00) (1.00, 1.20, 1.00) layer=6 cam=CameraRig /Main Camera 97.140,23.076,-76.390 0.000,0.000,0.000 fov=60 timescale=1 agents=0
+120 quadros 1920x1080 mediana=12,3609 p95=13,3725 batches=5117 triangles=7212305 agentes=0
+
+Câmera da partida depois
+CenaMapaNOVO Samurai Variant(Clone) (97.14, 21.28, -72.59) 2 0,5 (0.00, 0.00, 0.00) (1.00, 1.20, 1.00) layer=6 cam=CameraRig /Main Camera 97.140,23.076,-76.390 0.000,0.000,0.000 fov=60 timescale=1 agents=0
+120 quadros 1920x1080 mediana=18,8404 p95=20,9974 batches=5130 triangles=7177049 agentes=0
+
+Medição offline na cena revisada
+Iniciou
+camera=Main Camera trees=691 1920x1080 host=False
+0 trunks=True med=16,2647 p95=17,7365 batches=5087 tri=6911471 focus=True agents=0 cam=97.140,23.076,-76.390
+1 trunks=False med=16,4064 p95=17,9325 batches=5117 tri=6863612 focus=True agents=0 cam=97.140,23.076,-76.390
+2 trunks=False med=17,5085 p95=19,7851 batches=5110 tri=6895113 focus=True agents=0 cam=97.140,23.076,-76.390
+3 trunks=True med=15,987 p95=16,867 batches=5096 tri=6892158 focus=True agents=0 cam=97.140,23.076,-76.390
+4 trunks=False med=16,7426 p95=18,9432 batches=5098 tri=6896034 focus=True agents=0 cam=97.140,23.076,-76.390
+5 trunks=True med=16,3973 p95=18,9524 batches=5069 tri=6888201 focus=True agents=0 cam=97.140,23.076,-76.390

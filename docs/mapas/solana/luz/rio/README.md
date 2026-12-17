@@ -4,7 +4,17 @@
 
 ![Água turva e reflexo do viaduto com a nova correnteza](fluxo-viaduto.png)
 
-## Água do canal em 14 de dezembro de 2026
+## Travessia e contato em 16 de dezembro de 2026
+
+Na cena `CenaMapaNOVO`, ajuste a imersão em `Mapa/Water → LimiteRioSolana → Profundidade`. O valor de 0,25 m é a distância da superfície à base da cápsula em repouso no canal. A animação desloca as botas alguns centímetros em relação a essa referência. Nas margens, o personagem acompanha o terreno e o concreto de `COL Arroyo`. A versão que devolvia o jogador à margem é histórica.
+
+O apoio é uma malha de colisão gerada uma vez por partida. Ela usa a camada `Ignore Raycast` com colisões restritas a `Player` e `PlayerEmDash`. A altura compensa a margem de contato do CharacterController local. A paisagem, o terreno, a ponte, os caminhos do NavMesh e o mapa de profundidade continuam usando o leito original. O limite inferior da câmera de exploração atua perto da superfície. A saída do Cinemachine também protege o plano de corte durante transições.
+
+`OndasRio.cs` transmite ao shader do rio os contatos dos pés, a velocidade e a intensidade de entrada na água. O rastro em V se alarga com a corrida. A espuma, a transmissão de cor perto das botas e as gotas de `Resources/RespingosRio.shader` são efeitos locais. O shader `AyameCel.shader` aplica uma pequena distorção e uma tonalidade fria só nos trechos imersos. Esses efeitos dispensam mensagens de rede.
+
+Na cópia de teste em Play Mode, a Ayame 02b atravessou a partir da rampa Aqua e correu 44 m em cada sentido sob o viaduto. O controlador da camada Enemy alcançou o fundo original, a 2,33 m da superfície no teste no canal sul. O raio com a máscara de construção atingiu o terreno sob o viaduto. Houve teste de salto, aterrissagem, ponte e câmera baixa. O ensaio foi local, sem clientes remotos e sem build.
+
+## Histórico da água do canal em 14 de dezembro de 2026
 
 A superfície de `Mapa/Water` continua turva. As ondulações maiores ficaram mais baixas e os reflexos se dividem em traços curtos. A corrente perde velocidade perto da margem e se desvia em torno de pedras e pilares. A descarga do Arroyo forma uma faixa de sedimentos que se abre rio abaixo. Na beirada rasa, a água deixa aparecer até 25,5% da cor do terreno ou da rampa já desenhados.
 

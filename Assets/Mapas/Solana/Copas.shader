@@ -118,8 +118,8 @@ Shader "ExoBeast/Solana/Copas"
             half3 overhead=lerp(rgb,i.tint+half3(.023,.045,.03),.28*(1-pattern.g));
             overhead=lerp(overhead,overhead*half3(.76,.85,1.05)+half3(.01,.012,.048),oak*(1-pattern.g));
             #endif
-            half3 air=lerp(half3(.809,.653,.763),half3(1.115,.632,.444),facing*facing);
-            half fog=1-exp2(-max(0.,dist-12)*(.0054+.0058*smoothstep(.78,.998,facing)));
+            half3 air=ArSolana(dist,facing*facing);
+            half fog=1-exp2(-max(0.,dist-12)*(.0063+.0038*smoothstep(.78,.998,facing)));
             return half4(lerp(lerp(AltasLuzesSolana(rgb),air,fog),overhead,aerial),1);
         }
         float Depth(Vary i) : SV_Target { Leaves(i.uv); return i.pos.z; }

@@ -82,6 +82,7 @@ public sealed partial class ValeSolana
         var n=directions;
         data[0].GetVertices(v);data[0].GetNormals(n);data[0].GetColors(c);data[0].GetIndices(ids,0);
         int[] count=new int[Crossings.Length];
+        var reverseFace=new bool[v.Length];
         var lights=new PecasSolana();
         var idsByLight=Crossings.Select(s=>lights.Add("Semáforo",Ground(s.to))).ToArray();
         for(int i=0;i<v.Length;i++)
@@ -100,6 +101,29 @@ public sealed partial class ValeSolana
                     q=new Vector2(q.y,-q.x);
                     n[i]=new Vector3(-n[i].y,n[i].x,n[i].z);
                 }
+                // Duas aproximações, uma caixa para cada faixa. Nos dois postes
+                // em uso, a extremidade do braço e o tirante acompanham as
+                // caixas; o pé e a placa conservam o pivô original da peça.
+                if((j==2 || j==3) && v[i].z>24)
+                {
+                    bool civic=j==3;
+                    float alcance=-(civic?q.x:q.y);
+                    if(alcance>3.38f)
+                    {
+                        bool perto=alcance<5.05f;
+                        float eixo=civic?113.49f:46.49f;
+                        float lateral=(civic?row.to.x:row.to.y)-eixo+(perto?-1.81f:1.81f);
+                        float deslocamento=(perto?3.90f:6.20f)-lateral;
+                        float frente=civic?-q.y:q.x;
+                        // A lente e a viseira do verso eram um segundo verde
+                        // voltado à contramão. Conservar a carcaça e o suporte.
+                        bool lente=c[i].r==0x51 || c[i].r==0xaa || c[i].r==0xb1;
+                        bool viseira=c[i].r==0x30 && Abs(frente)>.30f;
+                        reverseFace[i]=(lente || viseira) && (perto?frente<0:frente>0);
+                        if(civic)q.x+=deslocamento;
+                        else q.y+=deslocamento;
+                    }
+                }
                 p=row.to+q;
                 v[i]=new Vector3(p.x,-p.y,v[i].z);
                 break;
@@ -108,7 +132,13 @@ public sealed partial class ValeSolana
         if(!count.SequenceEqual(new[]{1600,1674,1680,1642}))
             throw new InvalidDataException("Ilhas dos semáforos: "+string.Join(",",count));
         var mesh=new Mesh{name=Signals};
-        mesh.SetVertices(v);mesh.SetNormals(n);mesh.SetColors(c);mesh.SetIndices(ids,MeshTopology.Triangles,0);
+        var faces=new System.Collections.Generic.List<int>(ids.Length);
+        for(int i=0;i<ids.Length;i+=3)
+        {
+            if(reverseFace[ids[i]] || reverseFace[ids[i+1]] || reverseFace[ids[i+2]])continue;
+            faces.Add(ids[i]);faces.Add(ids[i+1]);faces.Add(ids[i+2]);
+        }
+        mesh.SetVertices(v);mesh.SetNormals(n);mesh.SetColors(c);mesh.SetIndices(faces,MeshTopology.Triangles,0);
         // As grelhas da avenida compartilham o lote dos semáforos no FBX.
         foreach(float x in new[]{109.53f,117.56f})
         foreach(float z in new[]{-67,-58,-51,-39,-26,-12,5,18,32})

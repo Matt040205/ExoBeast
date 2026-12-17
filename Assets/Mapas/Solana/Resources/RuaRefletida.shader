@@ -23,8 +23,8 @@ Shader "Hidden/ExoBeast/Solana/RuaRefletida"
             float distancia=max(.001,length(raio));
             float frente=saturate(dot(raio,_VidroSol.xyz)/distancia);
             float oeste=exp2((frente-1)*8.5);
-            half3 ar=lerp(half3(.75,.63,.79),half3(1.115,.632,.444),saturate(.49*frente+.85*oeste));
-            float nevoa=1-exp2(-max(0,distancia-12)*(.0043+.0048*oeste));
+            half3 ar=ArSolana(distancia,saturate(.49*frente+.85*oeste));
+            float nevoa=1-exp2(-max(0,distancia-12)*(.0055+.0036*oeste));
             return lerp(cor,ar,nevoa);
         }
         half4 RuaDistante(half3 cor,float4 caminho,float corte)

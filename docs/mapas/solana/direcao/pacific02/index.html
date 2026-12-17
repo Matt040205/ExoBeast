@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana · Pacific 02</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2039;--teal:#006c68;--hot:#bd3d24;--paper:#faf4e4;--muted:#525267;--line:#bdb9aa;--s:clamp(16px,2vw,34px);--g:clamp(14px,2.25vw,42px);--film:clamp(107px,12vw,166px);color-scheme:light}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 "Segoe UI",Arial,sans-serif}
+body>main,footer{width:min(calc(100% - var(--s)*2),max(1030px,calc(174vh - 243px)),1900px);margin:auto}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+a{color:var(--teal);text-underline-offset:.18em}button{background:none;border:0;padding:0;cursor:pointer}button:hover{color:var(--hot)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0b8b94;outline-offset:2px}
+.mini,small,summary{font:700 12px/1.32 "Courier New",monospace;text-transform:uppercase;letter-spacing:.09em}
+header,.brand,nav,.tools,.modes,.more,.arrows,.striphead,.num,footer,.viewerhead{display:flex;align-items:center}
+header{justify-content:space-between;gap:14px;min-height:82px;margin-bottom:var(--s);border-bottom:2px solid}
+.brand{gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1}
+.brand b{font:italic 900 36px/.97 Georgia,serif;letter-spacing:-2.2px}
+.brand small{display:block;font-size:10px;letter-spacing:.165em;margin:3px 0 0 2px;color:var(--teal)}
+nav{gap:clamp(18px,2.3vw,40px);align-self:stretch;overflow-x:auto;scrollbar-width:none}
+nav button{display:flex;align-items:center;align-self:stretch;position:relative;font-size:16px;font-weight:650;white-space:nowrap}
+nav button[aria-pressed=true]{color:var(--hot)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;left:0;bottom:0;right:0;height:5px;background:#e95833}
+#play{border:1.5px solid var(--ink);padding:10px 14px;display:flex;gap:9px;align-items:center;font-weight:700;white-space:nowrap}
+#play:hover{color:var(--paper);background:var(--ink)}
+#play svg{height:11px}#play span{font:normal 13px "Courier New"}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23%,405px);gap:var(--g)}
+figure{min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center}
+.screen{aspect-ratio:16/9;position:relative;isolation:isolate;background:#262039;overflow:hidden;--mark:50%}
+.screen img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.screen.gray img{filter:grayscale(1)}
+#left{clip-path:inset(0 calc(100% - var(--mark)) 0 0)}
+#mark{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--mark);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 3px #0007}
+#mark svg{background:var(--paper);color:var(--ink);width:42px;height:42px;padding:9px;border-radius:50%;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);box-shadow:0 1px 6px #0004}
+#range{opacity:.001;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+#range:focus-visible+#mark svg{outline:4px solid var(--teal)}
+.tags{display:flex;position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between;pointer-events:none}
+.tags span{background:var(--ink);color:var(--paper);padding:5px 8px;font-size:11px}
+.tools{margin-top:13px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modes{border:1px solid var(--ink)}.modes button,.more button{display:inline-flex;align-items:center;justify-content:center;height:35px;font-size:14px;font-weight:600;padding-inline:clamp(9px,1.23vw,24px)}
+.modes button+button{border-left:1px solid var(--ink)}
+.modes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.more{gap:clamp(12px,2vw,32px)}
+.more button{padding:0;gap:7px}.more svg,.arrows svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7}
+#mono[aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -2px currentColor}
+aside{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.num{justify-content:space-between;color:var(--teal);padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:700}
+.num span+span{color:var(--muted);font-variant-numeric:tabular-nums}
+h1{font:700 clamp(34px,3.27vw,62px)/1.02 Georgia,serif;letter-spacing:-.047em;margin:clamp(15px,2.2vh,34px) 0 .35em;text-wrap:balance}
+#note{font-size:clamp(16px,1.22vw,21px);line-height:1.5;margin:0;text-wrap:pretty;color:#39394c}
+#craft{font-weight:660;line-height:1.45;color:var(--teal);font-size:clamp(14px,1.07vw,19px);margin:1em 0 .7em}
+#craft:before{content:"";display:inline-block;width:.62em;height:.62em;transform:rotate(45deg);margin-right:9px;margin-left:2px;background:#ea5933}
+.arrows{gap:10px;margin-top:auto;padding-top:22px}
+.arrows button{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid;height:42px;min-width:51px;font-size:15px;font-weight:650}
+#next{flex:1}.arrows button:hover{background:var(--teal);border-color:var(--teal);color:white}
+.striphead{margin:clamp(16px,2.5vh,36px) 0 10px;justify-content:space-between;gap:10px}
+.striphead .mini{color:var(--muted);font-size:11px;letter-spacing:.06em}
+.striphead:after{content:"";height:1px;background:var(--line);flex:1;order:1}
+.striphead span:last-of-type{order:2;color:var(--muted);font-size:13px}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(var(--film),1fr);gap:clamp(8px,1vw,18px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity}
+.thumb{text-align:left;scroll-snap-align:start;position:relative;min-width:0}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.86}
+.thumb b{display:block;font-size:14px;padding-top:6px;line-height:1.3;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.thumb:hover img,.thumb[aria-pressed=true] img{opacity:1}
+.thumb[aria-pressed=true] img{outline:3px solid #e05333;outline-offset:-3px}
+.thumb[aria-pressed=true] b{color:var(--hot)}
+.thumb:focus-visible{outline-offset:0}
+footer{align-items:baseline;gap:20px;justify-content:space-between;margin:16px auto 22px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px}
+footer details{max-width:850px}summary{color:var(--teal);cursor:pointer}footer>small{letter-spacing:.06em;text-align:right;font-size:11px}
+dialog{padding:0;background:#15142a;color:#fff8e7;border:0;max-width:min(97vw,165vh);width:100%;max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#080614ed}video{width:100%;display:block;max-height:75dvh;background:#000}
+.viewerhead{justify-content:space-between;gap:10px;padding:14px 18px}
+.viewerhead button{font-weight:700}.viewerhead a{color:white}
+body.zoom{overflow:hidden}.zoom figure{z-index:3;position:fixed;inset:0;background:#13122b;align-items:center;color:var(--paper);padding:15px}
+.zoom .screen,.zoom .tools{width:min(calc(100vw - 30px),calc((100dvh - 100px)*16/9))}
+.zoom .modes,.zoom .modes button{border-color:var(--paper)}
+.zoom .modes [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.zoom #mono[aria-pressed=true],.zoom button:hover{color:#ff996f}
+@media(min-width:1111px) and (max-height:849px){
+:root{--s:18px;--g:24px;--film:133px}header{min-height:68px}h1{font-size:clamp(35px,3vw,42px)}#note{font-size:16px}.striphead{margin:13px 0 6px}#strip{grid-auto-columns:minmax(var(--film),min(19%,200px))}#strip:not(:has(.thumb:nth-child(6))){justify-content:space-between}
+}
+@media(max-width:1110px){:root{--film:133px}.stage{grid-template-columns:minmax(0,1fr) 248px;gap:19px}.brand b{font-size:31px}.brand svg{width:53px}nav{gap:20px}nav button{font-size:15px}.arrows{padding-top:12px}#note{font-size:15px}#play{padding:8px 10px}.more span{display:none}.more button{width:29px}.more{gap:11px}}
+@media(max-width:900px){
+header{flex-wrap:wrap;min-height:0;gap:6px 12px;padding-top:12px;margin-bottom:14px}
+nav{order:3;width:100%;gap:26px}nav button{height:41px;padding-bottom:5px}
+.stage{display:flex;flex-direction:column;gap:18px}
+aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 17px}
+.num{border:0;padding-bottom:0;align-self:center}
+.arrows{grid-area:1/2;padding:0;margin:0;gap:7px}.arrows button{height:34px;min-width:40px}#next{padding-inline:12px}
+h1,#craft,#note{grid-column:1/-1;margin:0}h1{font-size:clamp(29px,5.4vw,40px)}#craft{margin:0}
+.more span{display:inline}.more button{width:auto}.striphead{margin-top:20px}
+footer{flex-wrap:wrap;gap:10px}.zoom .tools{justify-content:center}
+}
+@media(max-width:575px){
+:root{--s:12px;--film:122px}header{padding-top:8px}.brand{gap:6px}.brand svg{width:46px;height:36px}.brand small{font-size:9px}.brand b{font-size:28px}
+#play{font-size:13px;gap:7px}#play span{font-size:11px}
+nav{gap:15px;justify-content:space-between}nav button{font-size:14px;height:39px}nav button[aria-pressed=true]:after{height:3px}
+.more span,.striphead span:last-of-type,.arrows #next span{display:none}.more button{width:32px}
+.modes button{padding:0 10px;height:34px;font-size:13px}.stage{gap:15px}.tools{margin-top:10px;gap:7px}.more{gap:5px}
+#next{padding:0}.num{font-size:11px}.tags{bottom:7px;left:7px;right:7px}.tags span{font-size:9px}
+#mark svg{width:36px;height:36px}.thumb b{font-size:13px}.viewerhead{font-size:12px;padding:12px}
+.zoom .tools{width:100%;justify-content:space-between}.zoom figure{padding:8px}
+}
+@media(max-width:395px){.modes button{padding-inline:7px}.more{gap:2px}.more button{width:30px}nav{gap:11px}nav button{font-size:13px}#play span{display:none}}
+@media(max-height:485px){.zoom .tools{width:100%;justify-content:center}.zoom .more span{display:none}.zoom .more button{width:32px}.zoom .screen{width:min(calc(100vw - 18px),calc((100dvh - 65px)*16/9))}.zoom figure{padding:5px}.zoom .tools{margin-top:6px}}
+
+@media(max-width:470px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}nav button{justify-content:center;padding:0;height:32px;font-size:14px}nav button[aria-pressed=true]:after{height:2px;bottom:1px}header{padding-bottom:4px}}
+@media(max-width:360px){header>a.mini{font-size:10px;letter-spacing:.03em}#striptitle{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="brand" href="#principal"><svg viewBox="0 0 72 54" width="62" height="47" role="img" aria-label="Sol sobre o Pacífico"><path fill="#e75836" d="M9 28a27 27 0 0 1 54 0Z"/><path d="M7 15H65M7 22H65" stroke="var(--paper)" stroke-width="3"/><path d="M2 33q8 -5 17 0t17 0t17 0t17 0M2 41q8 -5 17 0t17 0t17 0t17 0M19 49q8 5 17 0t17 0" fill="none" stroke="#007773" stroke-width="4.5"/></svg><span><b>Solana</b><small>Pacific · 02</small></span></a>
+ <nav aria-label="Seções"></nav>
+ 
+ <a class="mini" href="../index.html">Mapa de Solana ↗</a>
+</header>
+<div class="stage">
+ <figure aria-label="Comparação de imagens da Unity">
+  <div class="screen">
+   <img id="right" alt=""><img id="left" alt="" hidden>
+   <input id="range" hidden type="range" min="0" max="100" step="0.5" value="50" aria-label="Proporção da imagem de origem à esquerda">
+   <span id="mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7M16 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" fill="none"/></svg></span>
+   <div class="tags mini" hidden><span>Antes</span><span>Depois</span></div>
+  </div>
+  <div class="tools">
+   <div class="modes" role="group" aria-label="Versão">
+    <button data-m="0">Antes</button><button data-m="1">Comparar</button><button data-m="2">Depois</button><button data-m="3" hidden>Outra</button>
+   </div>
+   <div class="more">
+    <button id="mono" aria-label="Sem cor" title="Ver as formas sem a influência da cor" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg><span>Sem cor</span></button>
+    <button id="zoom" aria-label="Ampliar" title="Ampliar ou voltar (F)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="expand" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><path id="close" d="M3 3 17 17M3 17 17 3" style="display:none"/></svg><span>Ampliar</span></button>
+   </div>
+  </div>
+ </figure>
+ <aside>
+  <div class="num mini"><span id="sec"></span><span id="idx"></span></div>
+  <h1 aria-live="polite"></h1>
+  <p id="note"></p>
+  <p id="craft" hidden></p>
+  <div class="arrows">
+   <button id="prev" title="Foto anterior" aria-label="Foto anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H1M9 2 1 10l8 8"/></svg></button>
+   <button id="next" title="Próxima foto" aria-label="Próxima foto"><span>Próxima</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10H19M11 2l8 8-8 8"/></svg></button>
+  </div>
+ </aside>
+</div>
+<div class="striphead"><span class="mini" id="striptitle"></span><span>Use ← → para passar as fotos</span></div>
+<div id="strip" role="group" aria-label="Fotos desta seção"></div>
+</main>
+<footer>
+ <details>
+  <summary>Sobre a comparação</summary>
+  <p>Os dois lados usam a mesma câmera e a mesma luz. Em Pacific, a base é a revisão 01 com as fachadas B de Água Azul e Side B. A seção Avenida parte dos cinco modelos de Solana. A seleção reúne 57 comparações entre os 157 pares registrados no Unity 6.</p>
+  <p>Em <b>Entorno</b>, as cenas combinam as 387 peças de um recorte do inventário com as vias do estúdio. A câmera fica a cerca de 1,55 m do piso. Compare as fachadas do mapa e o estudo no mesmo contexto. Em três fotos do Arcade, compare dois espaçamentos da nova marca. A vegetação e os postes mantêm suas posições. É uma reconstrução parcial do bairro.</p>
+  <p>Arraste a linha em <b>Comparar</b>. Ative <b>Sem cor</b> para conferir a forma das palavras. Na última vista das mesas, <b>Outra</b> exibe uma segunda distribuição de objetos. Use <b>F</b> para ampliar e <b>Esc</b> para voltar.</p>
+  <p>Em Pacific, os volumes físicos preservaram as nove passagens testadas. A versão para Windows registrou de duas a nove chamadas de desenho a mais por vista. Falta testar a leitura em movimento e o custo no mapa completo.</p>
+  <p><a href="../pacific02.md">Ficha técnica do estudo</a></p>
+ </details>
+ <small>ExoBeast · Antes das sete &nbsp; / &nbsp; Unity 6 &nbsp; · &nbsp; 16 dez 2026</small>
+</footer>
+
+<noscript>Ative JavaScript para comparar as imagens.</noscript>
+<script>
+'use strict'
+const items=[
+ [
+  "principal",
+  "A curva da Riviera",
+  "A locadora ocupou um prédio mais antigo. O letreiro do telhado ainda dá nome à esquina. Abaixo dele, o 99 aponta para a geração de videocassetes.",
+  "Na rua",
+  "Riviera"
+ ],
+ [
+  "outro_lado",
+  "O outro lado da quadra",
+  "A Side B abre para esta calçada. A placa da VIDEO 99 reaparece sobre um estoque diferente e uma persiana quase fechada.",
+  "Na rua",
+  "Frente leste"
+ ],
+ [
+  "agua_volta",
+  "O copo sobre os toldos",
+  "O copo e a letra inclinada da Água Azul B já funcionavam de longe. Mantive os dois e levei as cores da fruta até a altura do balcão.",
+  "Na rua",
+  "Água Azul"
+ ],
+ [
+  "fita_meio",
+  "O mural continua até a porta",
+  "O relevo de tinta da versão B segue as juntas da parede. Dentro das molduras, cada janela assumiu uma função própria.",
+  "Na rua",
+  "Side B"
+ ],
+ [
+  "aerea",
+  "A quadra vista de cima",
+  "O copo, o reservatório e o teto da locadora ajudam a orientar o jogador. O trabalho novo se concentra nos térreos e nas placas existentes.",
+  "Na rua",
+  "Do alto"
+ ],
+ [
+  "video",
+  "VIDEO 99",
+  "Letras largas que lembram um estojo de VHS. Os noves parecem dois carretéis. As setas dão direção à placa, e a sombra vermelha imita uma segunda impressão.",
+  "Letreiros",
+  "Locadora",
+  "Desenho próprio · itálica larga"
+ ],
+ [
+  "riviera",
+  "Riviera",
+  "O nome do edifício é anterior à locadora. As hastes têm espessuras diferentes e os filetes finos aproveitam o suporte verde.",
+  "Letreiros",
+  "Edifício",
+  "Desenho próprio · art déco"
+ ],
+ [
+  "arcade",
+  "Star Arcade",
+  "A matriz de cinco por sete dá ao nome o ritmo de um placar. Desenhei os caracteres em degraus e reservei o ciano para o serviço.",
+  "Letreiros",
+  "Arcade",
+  "Alfabeto próprio · 5 × 7"
+ ],
+ [
+  "arcade_oeste",
+  "Arcade de perfil",
+  "A versão curta acompanha a esquina. O mesmo alfabeto ainda identifica o salão em outra cor e num suporte menor.",
+  "Letreiros",
+  "Arcade oeste",
+  "Mesmo alfabeto · versão curta"
+ ],
+ [
+  "mirage_alto",
+  "Mirage",
+  "As serifas macias e a inicial mais alta dão ao motel um ar de letreiro antigo. A mesma estrela aparece no topo, na lateral e na recepção.",
+  "Letreiros",
+  "Mirage",
+  "Fraunces 72pt SuperSoft"
+ ],
+ [
+  "motel_perfil",
+  "Motel, letra a letra",
+  "A leitura desce pela fachada. Esta vista técnica mostra a placa completa. Ao nível da rua, a cobertura do posto esconde parte dela em alguns ângulos.",
+  "Letreiros",
+  "Vertical",
+  "Fraunces · montagem vertical"
+ ],
+ [
+  "lobby",
+  "A entrada do Mirage",
+  "A placa menor repete a tipografia da cobertura. Quem chega à recepção encontra a mesma marca antes de distinguir as palavras.",
+  "Letreiros",
+  "Recepção",
+  "Fraunces · caixa mista"
+ ],
+ [
+  "octane_rua",
+  "Octane",
+  "As letras abertas se inclinam no ângulo das faixas de tinta da cobertura. Pela avenida, o posto ganha uma silhueta própria entre o letreiro do motel e as bombas.",
+  "Letreiros",
+  "Octane",
+  "Righteous · inclinação ajustada"
+ ],
+ [
+  "octane",
+  "O posto de lado",
+  "A inscrição de 24 horas usa a mesma família da cobertura. O horário fica em segundo plano e as barras pintadas contornam as quatro faces.",
+  "Letreiros",
+  "24 horas",
+  "Righteous · sinalização de serviço"
+ ],
+ [
+  "vizinhas",
+  "Uma parede, duas lojas",
+  "A loja de discos e a pizzaria dividem a fachada do Vista Palms. O disco de vinil e o xadrez dão pistas diferentes mesmo que o nome se perca na distância.",
+  "Avenida",
+  "Vizinhas",
+  "Letreiros da avenida · estudo 3D"
+ ],
+ [
+  "palms_perto",
+  "Palms Records",
+  "O disco de vinil abre a leitura. A letra alta de PALMS e as linhas finas de RECORDS lembram a composição gráfica de uma capa de álbum.",
+  "Avenida",
+  "Discos",
+  "Tipos desenhados para a placa"
+ ],
+ [
+  "pizza_perto",
+  "Pizza Club",
+  "Letras cheias, uma linha arqueada e duas tiras xadrez ocupam o fundo vermelho. As iniciais bastam para quebrar o ritmo de caixa alta do quarteirão.",
+  "Avenida",
+  "Pizzaria",
+  "Paytone One · arco e relevo"
+ ],
+ [
+  "vista_alto",
+  "Vista Palms",
+  "No alto do edifício, a palavra vira contorno. Uma palmeira no espaço entre os nomes faz o papel de emblema imobiliário.",
+  "Avenida",
+  "Vista Palms",
+  "Contorno duplo · leque central"
+ ],
+ [
+  "aurora",
+  "Cinema Aurora",
+  "O nome sobe pela torre em seis peças. Um pequeno nascer do sol fecha a composição. A faixa de sessões mantém as letras intercambiáveis e os horários já anunciados.",
+  "Avenida",
+  "Cinema",
+  "Alfabeto próprio · letras verticais"
+ ],
+ [
+  "stardust_rua",
+  "Stardust",
+  "O nome do diner acompanha o perfil comprido e baixo do edifício. Desenhei as ligações entre as letras para que o traço pareça pintado por uma só mão.",
+  "Avenida",
+  "Stardust",
+  "Assinatura original · traço contínuo"
+ ],
+ [
+  "diner_norte",
+  "Diner, visto da avenida",
+  "A caixa da cobertura anuncia o serviço em letras largas. Cada lado tem seu próprio sentido de leitura para quem chega de carro.",
+  "Avenida",
+  "Diner",
+  "Caráter de estrada · duas faces"
+ ],
+ [
+  "swim2",
+  "Sunset Swim Club",
+  "Os cantos cortados e as duas barras vêm da numeração de uniformes esportivos. A marca se encaixa abaixo do relógio.",
+  "Avenida",
+  "Swim Club",
+  "Alfabeto esportivo próprio"
+ ],
+ [
+  "norte",
+  "Sunset",
+  "Nas faces mais altas, o nome do clube vem primeiro. A linha de baixo e as barras usam o mesmo desenho da entrada menor.",
+  "Avenida",
+  "Clube norte",
+  "Sinalização da mesma equipe"
+ ],
+ [
+  "aqua",
+  "Aqua 06",
+  "O número faz parte de uma instalação técnica. O recorte do estêncil e as três ondas distinguem o complexo sem mudar seu código.",
+  "Avenida",
+  "Aqua 06",
+  "Estêncil industrial próprio"
+ ],
+ [
+  "rua_vizinhas",
+  "Duas lojas, uma palmeira",
+  "De frente, o tronco passa sobre o fim de Records. O disco no início da placa ainda dá a pista. Em Pizza Club, o nome aparece inteiro.",
+  "Entorno",
+  "Divisa",
+  "Duas lojas no mesmo prédio"
+ ],
+ [
+  "rua_dois",
+  "Mais perto das vitrines",
+  "Alguns passos em direção às lojas mudam a relação entre o tronco e as duas placas. O disco e o xadrez permanecem nas extremidades e identificam os serviços.",
+  "Entorno",
+  "Toldos",
+  "Fachada do Vista Palms"
+ ],
+ [
+  "rua_disco",
+  "A bicicleta ficou",
+  "Da calçada, dá para ver o nome completo, o vinil e a bicicleta deixada na entrada. O próximo detalhe deste endereço deve contar o que aconteceu com o ciclista.",
+  "Entorno",
+  "Bicicleta",
+  "Palms Records"
+ ],
+ [
+  "rua_pizza",
+  "Um pedido lá fora",
+  "Aqui a marca aparece por inteiro. A mesa e o quadro de preços já ocupam o passeio. A próxima cena cabe numa caixa meio aberta sobre a mesa.",
+  "Entorno",
+  "Pizzaria",
+  "Pizza Club"
+ ],
+ [
+  "rua_vista_norte",
+  "Vindo do norte",
+  "As duas lojas entram em perspectiva. O toldo ajuda a separar as entradas. Vindo desse lado, o disco reaparece assim que se passa pela primeira palmeira.",
+  "Entorno",
+  "Chegada"
+ ],
+ [
+  "rua_diner",
+  "O poste no letreiro",
+  "No eixo da fachada, um poste corta a assinatura. Quem chega pela avenida também encontra DINER em letras altas na cobertura. Vale guardar as duas escalas.",
+  "Entorno",
+  "Poste",
+  "Stardust · de frente"
+ ],
+ [
+  "rua_diner_norte",
+  "Pelo lado norte",
+  "Na aproximação pelo norte, o poste sai da frente. A assinatura corre inteira por cima das duas mesas. O letreiro de cobertura mantém a direção da rua.",
+  "Entorno",
+  "Stardust",
+  "Stardust · vista oblíqua"
+ ],
+ [
+  "rua_arco",
+  "O placar e o tronco",
+  "O tronco esconde o fim de STAR. A parada 06 ocupa o primeiro plano e as máquinas aparecem na sombra. Na próxima foto, as mesmas palavras mudam de lugar.",
+  "Entorno",
+  "Arcade",
+  "Star Arcade · placa norte"
+ ],
+ [
+  "arcade_frente",
+  "O tronco entre as palavras",
+  "Nesta chegada, afastar as palavras em 1,20 m para cada lado libera o R. Na comparação de 60 posições, o total de vistas sem interferência de troncos passou de 9 para 16.",
+  "Entorno",
+  "Intervalo",
+  "Placar norte · dois espaçamentos"
+ ],
+ [
+  "arcade_perto",
+  "Mais perto do Arcade",
+  "Perto das lixeiras, o tronco cruza outra parte de STAR. A abertura ajuda na chegada frontal e piora um pouco este ângulo. As letras e os coqueiros continuam do mesmo tamanho.",
+  "Entorno",
+  "De perto",
+  "Placar norte · dois espaçamentos"
+ ],
+ [
+  "arcade_leste",
+  "Chegando pela lateral",
+  "Aqui os dois troncos se sobrepõem às palavras. Eu manteria ARCADE na face curta para quem chega do leste e reservaria a opção mais aberta para avaliação na corrida.",
+  "Entorno",
+  "Lateral",
+  "Placar norte · dois espaçamentos"
+ ],
+ [
+  "rua_leste",
+  "O balcão entre os jardins",
+  "Do leste, a forma da fita e o B em destaque aparecem entre as copas. A torre do outro lado serve de referência, mesmo quando o balcão fica pequeno.",
+  "Entorno",
+  "Side B"
+ ],
+ [
+  "rua_suco",
+  "Pelo mosaico",
+  "O eixo do passeio termina na porta. O copo gigante, a caligrafia sobre o toldo e a cor do balcão separam a Água Azul das lojas vizinhas.",
+  "Entorno",
+  "Água Azul"
+ ],
+ [
+  "rua_vhs",
+  "Olhando pela curva",
+  "A locadora e o balcão de sucos entram juntos no campo de visão. O copo se destaca contra o reservatório e a janela da locadora ganha a frente.",
+  "Entorno",
+  "Riviera"
+ ],
+ [
+  "rua_estacao",
+  "Posto e motel",
+  "A cobertura baixa carrega um nome inclinado e horizontal. O motel tem outro ritmo. A placa vertical desaparece em parte atrás da cobertura.",
+  "Entorno",
+  "Posto"
+ ],
+ [
+  "rua_aurora",
+  "Toda a torre",
+  "A linha da rua conduz ao nome vertical e a marquise anuncia as duas sessões. O ingresso do balcão da Side B aponta até aqui.",
+  "Entorno",
+  "Aurora"
+ ],
+ [
+  "rua_clube",
+  "Abaixo do relógio",
+  "O relógio continua sendo a primeira pista. Na aproximação, o nome esportivo e as boias marcam o vão de entrada entre as colunas.",
+  "Entorno",
+  "Piscina"
+ ],
+ [
+  "rua_aqua",
+  "Aqua e Riviera",
+  "As letras recortadas e as ondas identificam a instalação de água. À esquerda, o nome da Riviera mostra como o estêncil se distingue de uma placa comercial ao fundo.",
+  "Entorno",
+  "Aqua 06"
+ ],
+ [
+  "agua_balcao",
+  "Dois sucos por retirar",
+  "A caixa de laranjas encosta na área de preparo. Os dois copos prontos esperam na ponta oposta. A comanda ainda está presa ao balcão.",
+  "Vitrines",
+  "Preparo",
+  "Água Azul B · Pacifico"
+ ],
+ [
+  "pedido",
+  "O pedido 47",
+  "Um suco de laranja por US$ 1,75 e outro de manga por US$ 2,25. O papel se solta um pouco com o vento e descansa por alguns segundos.",
+  "Vitrines",
+  "Pedido 47",
+  "Movimento · presilha fixa"
+ ],
+ [
+  "agua_vidro",
+  "A outra janela",
+  "Duas sacolas, uma campainha e uma persiana pela metade. A área vazia do tampo ajuda a enxergar que o serviço foi interrompido.",
+  "Vitrines",
+  "Retirada"
+ ],
+ [
+  "cavalete",
+  "Manga, US$ 2,25",
+  "O cavalete anuncia em espanhol a fruta do dia. A folha tem o mesmo preço da janela e da comanda. A estrutura cabe no volume que já existia.",
+  "Vitrines",
+  "Cavalete"
+ ],
+ [
+  "fita_balcao",
+  "A última faixa",
+  "O fone ficou conectado e a fita avançou até o fim. A agulha cai, repousa e só volta a mexer no próximo ciclo do estudo.",
+  "Vitrines",
+  "Escuta",
+  "Side B · mural em Bowlby One"
+ ],
+ [
+  "fita_balcao_alto",
+  "O ingresso ficou para trás",
+  "O grampo segura a entrada de Tides, sexta às sete. O cartaz da sessão reaparece na Riviera. O cabo ainda liga o fone ao aparelho.",
+  "Vitrines",
+  "Ingresso"
+ ],
+ [
+  "discos",
+  "O lugar de uma capa",
+  "Uma capa saiu da fileira. Agora ela divide o tampo com um CD, enquanto as fitas continuam na caixa baixa. A diferença de formatos situa a virada dos anos 2000.",
+  "Vitrines",
+  "Expositor"
+ ],
+ [
+  "riviera_balcao",
+  "Uma fita parada no meio",
+  "O televisor parou no canal 03. A caixa de devolução ficou com uma fita para fora. A moldura vazia acima dela conserva os cantos de fita adesiva.",
+  "Vitrines",
+  "Devolução"
+ ],
+ [
+  "devolucao",
+  "Ainda falta rebobinar",
+  "A fita e os carretéis têm volume. A posição inclinada deixa uma parte da etiqueta visível para quem passa rente à janela.",
+  "Vitrines",
+  "VHS"
+ ],
+ [
+  "cartazes",
+  "A sessão das sete",
+  "O ingresso da Side B encontra aqui o barco de Tides. A segunda sessão, Sol 9 às dez, liga a vitrine à programação que já existia no Aurora.",
+  "Vitrines",
+  "Cartazes",
+  "Duas artes originais"
+ ],
+ [
+  "vhs",
+  "O estoque da outra frente",
+  "Neste lado da locadora, uma das venezianas quase fechou. As reservas ficam empilhadas e o espaço nas prateleiras varia conforme as retiradas.",
+  "Vitrines",
+  "Estoque"
+ ],
+ [
+  "mesas",
+  "A mesa do meio",
+  "As três mesas continuam alinhadas. Uma dupla deixou dois copos, alguém limpou a mesa central e a terceira ainda tem a marca de uma bebida.",
+  "Mesas",
+  "Conjunto"
+ ],
+ [
+  "soda",
+  "Uma dupla",
+  "Um copo com canudo e outro sem ele. O guardanapo ficou fora do centro e nenhum objeto atravessa a haste do guarda-sol.",
+  "Mesas",
+  "Dois copos"
+ ],
+ [
+  "mesa_copo",
+  "O círculo incompleto",
+  "A bebida já saiu. A linha de condensação se rompe em dois pontos e uma gota ficou para trás. É a única pista neste tampo.",
+  "Mesas",
+  "Marca"
+ ],
+ [
+  "mesa_lateral",
+  "Outra distribuição",
+  "O primeiro arranjo põe um pedido individual na mesa da direita. Na alternativa, um casal usou a outra mesa. Só mudam os objetos apoiados.",
+  "Mesas",
+  "Variação",
+  "Dois arranjos salvos",
+  "variante"
+ ]
+]
+const photos={}
+const $=x=>document.querySelector(x),all=x=>Array.from(document.querySelectorAll(x))
+const url=(key,n)=>photos[key+n]||('fotos/'+key+n+'.webp')
+const sections=[...new Set(items.map(el=>el[3]))]
+const titles=['Percurso na quadra','Marcas de Pacific','Do cinema à piscina','Entorno reconstruído · 1,55 m','Histórias de balcão','Cinco mesas, três pedidos']
+const pad=n=>String(n).padStart(2,'0')
+const setActive=(el,on)=>el.setAttribute('aria-pressed',String(on))
+let item,group,mode=2,zoom=false
+const strip=$('#strip'),screenBox=$('.screen'),range=$('#range')
+function bring(el) {
+ const row=el.parentElement,delta=el.getBoundingClientRect().left-row.getBoundingClientRect().left
+ if(delta<0||delta+el.offsetWidth>row.clientWidth)row.scrollLeft+=delta+el.offsetWidth/2-row.clientWidth/2
+}
+function go(key){
+ if(key!==item?.[0]){history.pushState(null,'','#'+key);draw()}
+}
+function move(step){go(items[(items.indexOf(item)+step+items.length)%items.length][0])}
+sections.forEach(label=>{
+ const button=document.createElement('button')
+ button.textContent=label
+ button.onclick=()=>go(items.find(el=>el[3]===label)[0])
+ $('nav').append(button)
+})
+function show(m){
+ mode=m===3&&!item[6]?2:m
+ const compare=mode===1
+ const suffix=mode===3?'outra disposição':mode===0?'antes':'depois'
+ const right=url(item[0],mode===3?2:mode===0?0:1)
+ if($('#right').getAttribute('src')!==right)$('#right').src=right
+ $('#right').alt=item[1]+', '+suffix
+ if(compare){
+  $('#left').src=url(item[0],0)
+  $('#left').alt=item[1]+', antes'
+  range.oninput()
+ }
+ for(const el of all('#range,#mark,#left,.tags')) el.hidden=!compare
+ for(const b of all('[data-m]'))setActive(b,+b.dataset.m===mode)
+}
+function draw(){
+ const last=item
+ item=items.find(row=>row[0]===location.hash.slice(1))||items[0]
+ const [id,title,note,section,short,craft,extra]=item
+ const which=sections.indexOf(section)
+ document.title=title+'  /  Solana · Pacific 02'
+ $('h1').textContent=title
+ $('#note').textContent=note
+ $('#craft').hidden=!craft
+ $('#craft').textContent=craft||''
+ const spaced=section==='Entorno'&&id.startsWith('arcade_')
+ const labels=spaced?['Juntas','Afastadas']:section==='Entorno'?['Base','Estudo']:['Antes','Depois']
+ $('[data-m="0"]').textContent=labels[0];$('[data-m="2"]').textContent=labels[1]
+ all('.tags span').forEach((b,i)=>b.textContent=labels[i])
+ $('#sec').textContent=section
+ $('#striptitle').textContent=titles[which]
+ $('.modes button:last-child').hidden=!extra
+ if(last?.[3]!==section) {
+  group=items.filter(row=>row[3]===section)
+  all('nav button').forEach((b,i)=>{setActive(b,i===which);if(i===which)bring(b)})
+  strip.replaceChildren()
+  group.forEach(([key,name,,,label])=>{
+   const t=document.createElement('button'),photo=new Image(),cap=document.createElement('b')
+   t.className='thumb';t.dataset.id=key;t.setAttribute('aria-label',name)
+   t.onclick=()=>go(key)
+   photo.alt='';photo.src=url(key,1);cap.textContent=label
+   t.append(photo,cap);strip.append(t)
+  })
+ }
+ $('#idx').textContent=pad(group.indexOf(item)+1)+' / '+pad(group.length)
+ all('.thumb').forEach(b=>{setActive(b,b.dataset.id===id);if(b.dataset.id===id)bring(b)})
+ show(mode)
+}
+range.oninput=()=>{
+ screenBox.style.setProperty('--mark',range.value+'%')
+ range.setAttribute('aria-valuetext',range.value+'% antes')
+}
+all('[data-m]').forEach(b=>b.onclick=()=>show(+b.dataset.m))
+$('#prev').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+$('#mono').onclick=e=>setActive(e.currentTarget,screenBox.classList.toggle('gray'))
+$('#zoom').onclick=()=>{
+ zoom=!zoom
+ document.body.classList.toggle('zoom',zoom)
+ for(const other of all('header,aside,.striphead,#strip,footer'))other.inert=zoom
+ const b=$('#zoom'),word=zoom?'Voltar':'Ampliar'
+ setActive(b,zoom)
+ b.querySelector('span').textContent=word
+ b.setAttribute('aria-label',word)
+ $('#expand').style.display=zoom?'none':''
+ $('#close').style.display=zoom?'':'none'
+ b.focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||$('dialog[open]'))return
+ if((e.key==='Escape'&&zoom)||e.key.toLowerCase()==='f') {e.preventDefault();$('#zoom').click();return}
+ if(e.target===range)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+})
+if($('#play')){
+ const modal=$('dialog'),film=$('video')
+ film.poster=url('principal',1)
+ $('#play').onclick=()=>{modal.showModal();film.play().catch(()=>{})}
+ $('#exit').onclick=()=>modal.close()
+ modal.onclose=()=>film.pause()
+ modal.onclick=e=>{if(e.target===modal)modal.close()}
+}
+window.addEventListener('hashchange',draw)
+window.addEventListener('popstate',draw)
+draw()
+</script>
+</body></html>

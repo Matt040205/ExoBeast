@@ -92,8 +92,8 @@ Shader "ExoBeast/Solana/Vegetacao"
             half3 cold=leaf*half3(.61,.78,.93)+half3(.017,.046,.082);
             half3 warm=leaf*half3(1.21,1.03,.79)+half3(.06,.058,.013)+half3(.157,.122,.032)*edge*(.42+facing);
             half3 rgb=lerp(cold,warm,shade)*_Luz;
-            half3 air=lerp(half3(.809,.653,.763),half3(1.115,.632,.444),facing*facing);
-            half fog=1-exp2(-max(0.,dist-12)*(.0054+.0058*smoothstep(.78,.998,facing)));
+            half3 air=ArSolana(dist,facing*facing);
+            half fog=1-exp2(-max(0.,dist-12)*(.0063+.0038*smoothstep(.78,.998,facing)));
             return half4(lerp(lerp(rgb,air,fog),plan,aerial),1);
         }
         float Depth(Leaf i) : SV_Target { Blade(i); return i.pos.z; }

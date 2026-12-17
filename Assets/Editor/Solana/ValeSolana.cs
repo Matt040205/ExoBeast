@@ -15,7 +15,7 @@ using static UnityEngine.Mathf;
 // Desenho cenográfico em metros no referencial de Solana. A planta armazenada
 // contém os pés já assentados no terreno, no prolongamento e na serra.
 // Não consulta a cena ao importar e não consome UnityEngine.Random.
-[ScriptedImporter(24,"solanavale")]
+[ScriptedImporter(25,"solanavale")]
 public sealed partial class ValeSolana : ScriptedImporter
 {
     const string Folder="Assets/Mapas/Solana/";

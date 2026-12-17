@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="722" viewBox="0 0 1500 722" role="img" aria-labelledby="name detail">
+<title id="name">Modelos a estudar • Volumes e fachadas</title>
+<desc id="detail">Três elevações conceituais justapostas na mesma escala aproximada, não contíguas na cidade. Mirage com placa vertical de chaveiro, Star Arcade com desenho em pixels e Octane com faixa repintada e visor de preço.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#99a0dc"/><stop offset=".64" stop-color="#f7afae"/><stop offset="1" stop-color="#ffd7a6"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#222747"/><stop offset="1" stop-color="#49507c"/></linearGradient>
+ <linearGradient id="cab" x2="0" y2="1"><stop stop-color="#55d4c0"/><stop offset="1" stop-color="#26657c"/></linearGradient>
+ <pattern id="rails" patternUnits="userSpaceOnUse" width="11" height="22"><rect width="2" height="22" fill="#212b4b"/></pattern>
+ <pattern id="grille" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5" fill="none" stroke="#33344e" stroke-width="2"/></pattern>
+ <pattern id="screen" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="1" fill="#251f3f" opacity=".44"/></pattern>
+ <g id="room">
+  <path d="M0 0h314v59H0Z" fill="#d37e77"/>
+  <path d="M0 0h314v15H0Z" fill="#9b5f70"/>
+  <path d="M3 9h94v47H3ZM110 9h94v47h-94ZM217 9h94v47h-94Z" fill="url(#glass)" stroke="#f5b387" stroke-width="3"/>
+  <path d="M41 11v43M151 11v43M256 11v43" stroke="#e5a687" stroke-width="3"/>
+  <path d="M8 11h25L9 47ZM164 11h17l-29 42h-17ZM223 11h24l-24 37Z" fill="#dca5b4" opacity=".25"/>
+  <path d="M0 58H314" stroke="#1f3358" stroke-width="7"/>
+ </g>
+ <g id="balcony">
+  <path d="M0 32H99V53H0ZM215 32H314V53H215Z" fill="url(#rails)"/>
+  <path d="M0 55H100V33H0ZM215 55H314V33H215Z" stroke="#292840" stroke-width="3" fill="none"/>
+  <path d="M-3 56h106m109 0h106" stroke="#523851" stroke-width="7"/>
+  <path d="M-3 54h106m109 0h106" stroke="#fab68c" stroke-width="2"/>
+ </g>
+ <g id="game">
+  <path d="M0 1h19v33H0Z" fill="#633959"/><path d="M1 2H18V7H1Z" fill="#f3867d"/>
+  <path d="M2 9h15v11H2Z" fill="#191d32"/><path d="M4 10h11v8H4Z" fill="url(#cab)"/>
+  <path d="M-1 20h21v3H-1Z" fill="#e9b577"/><path d="M4 24h10v10H4Z" fill="#382338"/>
+ </g>
+ <g id="pair"><use xlink:href="#game"/><use xlink:href="#game" x="21"/></g>
+ <g id="token">
+  <circle r="27" fill="#fc9d55" stroke="#552e53" stroke-width="4"/>
+  <circle r="21" fill="none" stroke="#ffe898" stroke-width="3"/>
+  <path d="M0-16L4-5L16-5L7 3L10 14L0 8L-10 14L-7 3L-16-5H-4Z" fill="#ffeb9e"/>
+ </g>
+ <g id="star">
+  <path d="M-2-9h4v5h2v2h5v4H4v2H2v5h-4V4h-2V2h-5v-4h5v-2h2Z"/>
+ </g>
+ <g id="pump">
+  <path d="M2 3Q-7 24-3 42T6 38M31 8Q43 13 42 39T33 41" fill="none" stroke="#222039" stroke-width="3"/>
+  <path d="M0 0H36V61H0Z" fill="#9e3458"/><path d="M0 0H36V6H0Z" fill="#ffd484"/>
+  <path d="M4 11H32V32H4Z" fill="#2d2442"/><path d="M7 13H28V20H7Z" fill="#53aaa9"/>
+  <path d="M6 25h8m3 0h5m2 0h6" stroke="#e99e70" stroke-width="2"/>
+  <path d="M7 36h20v4H7Z" fill="#fcdbb0"/><path d="M7 43h21v10H7Z" fill="url(#grille)"/>
+  <path d="M-2 59h40v3H-2Z" fill="#252541"/>
+ </g>
+ <g id="person" fill="#20253e"><circle cy="-27" r="2.75"/><path d="M-3-23h6l2 11h-2V0H1L0-10L-2 0H-4L-3-12H-5Z"/></g>
+</defs>
+<g font-family="Trebuchet MS,Arial,sans-serif" fill="#252840">
+ <rect width="1500" height="722" fill="#f7e9d1"/>
+ <rect width="1500" height="555" fill="url(#sky)"/>
+ <circle cx="1040" cy="268" r="77" fill="#ffe8ad"/>
+ <path d="M0 302L136 237 323 362 489 299 612 319 733 266 865 350 1007 311 1090 328 1242 265 1382 339 1500 289V555H0Z" fill="#b4859c"/>
+ <path d="M0 410L93 329 260 378 498 335 722 373 903 305 1044 371 1172 327 1330 361 1500 345V555H0Z" fill="#8b728f"/>
+ <path d="M0 484L184 446 390 472 632 391 903 472 1032 418 1210 464 1500 404V555H0Z" fill="#6a607d"/>
+ <text x="41" y="37" font-weight="bold" font-size="16" letter-spacing="3">SOLANA  /  DISTRITO DA PONTE</text>
+ <path d="M367 32H1128" stroke="#46405c" stroke-width="1.5" stroke-dasharray="3 7"/>
+ <text x="1456" y="37" text-anchor="end" font-size="16" font-weight="bold" letter-spacing="2">ESTUDO DE FACHADAS  •  02</text>
+
+ <g transform="translate(62 61)">
+  <rect x="49" y="35" width="13" height="80" fill="#44405e"/><rect x="289" y="35" width="13" height="80" fill="#44405e"/>
+  <path d="M30 0H323V66H30Z" fill="#28244a" stroke="#f2a677" stroke-width="4"/>
+  <text x="181" y="49" text-anchor="middle" font-size="49" letter-spacing="8" fill="#ffa278">MIRAGE</text>
+  <path d="M0 82h355v412H0Z" fill="#ed9c76"/>
+  <path d="M0 78h355v9H0ZM0 395H355V494H0Z" fill="#21536b"/>
+  <path d="M0 92H355V100H0Z" fill="#ffcc8c"/>
+  <path d="M3 92H14V494H3ZM342 92H353V494H342Z" fill="#f8c391"/>
+  <g transform="translate(20 103)">
+   <use xlink:href="#room"/><use xlink:href="#room" y="62"/><use xlink:href="#room" y="124"/><use xlink:href="#room" y="186"/><use xlink:href="#room" y="248"/>
+   <path d="M114 13H201V33H114ZM222 75H308V110H222ZM5 137H38V178H5ZM153 259H200V271H153Z" fill="#986277"/>
+   <path d="M222 75H308V110H222ZM114 13H201V33H114Z" fill="url(#grille)"/>
+   <path d="M112 198H202V239H112Z" fill="#ffbd78"/>
+   <path d="M112 198H136L126 219L132 239H112ZM201 198H172Q198 218 184 239H201Z" fill="#eb7971"/>
+   <path d="M151 196V240" stroke="#84435b" stroke-width="3"/>
+   <use xlink:href="#balcony"/><use xlink:href="#balcony" y="62"/><use xlink:href="#balcony" y="124"/><use xlink:href="#balcony" y="186"/><use xlink:href="#balcony" y="248"/>
+  </g>
+  <path d="M26 428H114V488H26ZM240 428H330V488H240ZM132 432H222V493H132Z" fill="url(#glass)" stroke="#dfab8e" stroke-width="3"/>
+  <path d="M176 430V494M70 428V488M285 428V488" stroke="#efbe90" stroke-width="3"/>
+  <path d="M122 409h109v18H122Z" fill="#bb385e"/><text x="176" y="423" fill="#ffe8af" font-weight="bold" font-size="15" text-anchor="middle">LOBBY</text>
+  <path d="M287 93V126M265 103H328M287 85V111" stroke="#2e2a46" stroke-width="8"/>
+  <path d="M260 163L299 122 338 163V346L299 386 260 346Z" fill="#643350"/>
+  <path d="M250 155L289 114 328 155V338L289 378 250 338Z" fill="#222d4c" stroke="#fab564" stroke-width="5"/>
+  <circle cx="289" cy="141" r="10" fill="#ab6373" stroke="#ffb970" stroke-width="4"/>
+  <path d="M289 141L289 108" stroke="#393252" stroke-width="6"/>
+  <text fill="#6ce4ce" font-size="37" text-anchor="middle" font-weight="bold"><tspan x="289" y="192">M</tspan><tspan x="289" dy="36">O</tspan><tspan x="289" dy="36">T</tspan><tspan x="289" dy="36">E</tspan><tspan x="289" dy="36">L</tspan></text>
+  <path d="M280 349H298" stroke="#ef8666" stroke-width="4"/>
+ </g>
+
+ <g transform="translate(491 359)">
+  <path d="M12 60H509V196H12Z" fill="#252442"/>
+  <path d="M23 68H495V196H23Z" fill="url(#glass)"/>
+  <path d="M29 88H492M29 119H492M29 142H492" stroke="#a86985" stroke-width="4"/>
+  <path d="M13 156H508V196H13Z" fill="#524363"/>
+  <path d="M13 151H508" stroke="#dd5e82" stroke-width="5"/>
+  <use xlink:href="#pair" x="24" y="162"/><use xlink:href="#pair" x="68" y="162"/><use xlink:href="#game" x="117" y="162"/>
+  <use xlink:href="#pair" x="381" y="162"/><use xlink:href="#pair" x="425" y="162"/><use xlink:href="#game" x="472" y="162"/>
+  <path d="M110 86V196M190 86V196M331 86V196M411 86V196" stroke="#1f1b37" stroke-width="11"/>
+  <path d="M110 91V195M190 91V195M331 91V195M411 91V195" stroke="#54cdc1" stroke-width="3"/>
+  <path d="M8 86V196M513 86V196" stroke="#292440" stroke-width="13"/>
+  <path d="M0 43H521V91H0Z" fill="#282344"/>
+  <path d="M0 46H521M0 88H521" stroke="#ec546e" stroke-width="4"/>
+  <path d="M0 17H521V42H0Z" fill="#4c3c63"/>
+  <path d="M14 12H370V18H14ZM392 12H509V18H392Z" fill="#866276"/>
+  <path d="M12 17H510V25H12Z" fill="#2a2546"/>
+  <path d="M4 28H517V31H4Z" fill="#ed975e"/>
+  <path d="M0 35H521V39H0Z" fill="#52c2ae"/>
+  <text x="273" y="78" font-weight="bold" font-size="34" letter-spacing="5" text-anchor="middle" fill="#ffe7b0">STAR ARCADE</text>
+  <g fill="#f37388"><use xlink:href="#star" x="52" y="66"/><use xlink:href="#star" x="493" y="66"/></g>
+  <g fill="#6fe3ce"><use xlink:href="#star" x="85" y="66"/><use xlink:href="#star" x="458" y="66"/></g>
+  <path d="M7 78H26V57H46V42H68V25H88V16H112M468 81h-12v-9h-18v-11h-19v-11h-12" fill="none" stroke="#ffb863" stroke-width="7"/>
+  <path d="M228 114h63v23h-63Z" fill="#22203a"/>
+  <text x="260" y="131" font-size="17" font-weight="bold" text-anchor="middle" fill="#feac76" letter-spacing="2">AL_</text>
+ </g>
+ <g transform="translate(1110 357)">
+  <rect x="25" y="83" width="270" height="115" fill="#8e3351"/>
+  <path d="M34 111h253v83H34Z" fill="url(#glass)"/><path d="M34 186H289" stroke="#c55863" stroke-width="10"/>
+  <path d="M104 113h83v83h-83Zm40 0V196M70 113V188M223 113V188M251 113V188" fill="none" stroke="#b67b81" stroke-width="4"/>
+  <text x="155" y="105" text-anchor="middle" font-size="9" textLength="49" lengthAdjust="spacingAndGlyphs" font-weight="bold" fill="#ffdd90" letter-spacing="3">MINI MART</text>
+  <path d="M122 82V198M188 82V198" stroke="#432643" stroke-width="12"/>
+  <path d="M0 49H317V86H0Z" fill="#2a2447"/>
+  <path d="M0 18H317V65H0Z" fill="#ae3f55"/>
+  <path d="M0 24H317" stroke="#d47466" stroke-width="4"/>
+  <path d="M0 31H317M0 56H317" stroke="#eea85d" stroke-width="5"/>
+  <path d="M0 67H317" stroke="#ffdb87" stroke-width="4"/>
+  <path d="M22 78h70m30 0h60m34 0h73" stroke="#fff0c6" stroke-width="4"/>
+  <path d="M20 14H199L184 66H5Z" fill="#903753"/>
+  <path d="M24 11H203L188 63H9Z" fill="#ed644e"/>
+  <text x="106" y="50" font-size="34" font-weight="900" font-style="italic" text-anchor="middle" letter-spacing="1" fill="#fff1bb">OCTANE</text>
+  <path d="M213 15L200 60M222 15L209 60" stroke="#fdc16e" stroke-width="5"/>
+  <rect x="242" y="27" width="63" height="34" fill="#26263f" stroke="#f1af7c" stroke-width="2"/>
+  <text x="273" y="51" fill="#ffd6a0" font-family="monospace" font-weight="bold" font-size="22" text-anchor="middle">1.79</text>
+  <use xlink:href="#pump" x="48" y="136"/><use xlink:href="#pump" x="139" y="136"/><use xlink:href="#pump" x="209" y="136"/>
+  <path d="M216 175L230 175L233 194L222 192Z" fill="#ffe5ad"/>
+ </g>
+ <g>
+  <path d="M390 217H450L482 144M671 210H706V472H731M1321 261H1381V383" fill="none" stroke="#44365b" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="390" cy="217" r="5" fill="#ffe6aa"/><circle cx="731" cy="472" r="5" fill="#ffe6aa"/><circle cx="1381" cy="383" r="5" fill="#ffe6aa"/>
+  <g transform="translate(495 74)">
+   <text y="18" font-size="16" font-weight="bold" letter-spacing="2">01  /  SILHUETA</text>
+   <text y="51" font-family="Georgia,serif" font-weight="bold" font-size="30">A chave do quarto</text>
+   <text y="79" font-size="18">A placa vertical vira um chaveiro antigo.</text>
+   <text y="103" font-size="18">O mesmo recorte cabe na palma da mão.</text>
+   <g transform="translate(413 6) rotate(19)">
+    <path d="M-24 27L0 3 24 27V90L0 115 -24 90Z" fill="#b24c56" stroke="#ffcc7b" stroke-width="4"/>
+    <circle cy="23" r="6" fill="#9a9acf" stroke="#ffd397" stroke-width="3"/>
+    <path d="M0 24Q-23 4-4-8Q21-18 19 8" fill="none" stroke="#38354c" stroke-width="4"/>
+    <text y="69" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffebbe">214</text>
+   </g>
+  </g>
+  <g transform="translate(495 199)">
+   <rect width="178" height="77" fill="#252444" stroke="#cf597b" stroke-width="5"/>
+   <text x="89" y="25" font-family="monospace" text-anchor="middle" font-size="16" font-weight="bold" letter-spacing="2" fill="#64cfcc">HIGH SCORE</text>
+   <text x="89" y="57" font-size="28" font-weight="bold" font-family="monospace" text-anchor="middle" fill="#ffce7f">AL_  9870</text>
+   <rect width="178" height="77" fill="url(#screen)"/>
+   <text x="266" y="22" font-size="16" font-weight="bold" letter-spacing="2">02  /  PINTURA</text>
+   <text x="266" y="55" font-family="Georgia,serif" font-weight="bold" font-size="29">A inicial que falta</text>
+   <text x="266" y="85" font-size="18">O desenho sobe em degraus.</text>
+   <text x="266" y="109" font-size="18">O placar espera a terceira letra.</text>
+  </g>
+  <g transform="translate(1100 74)">
+   <text y="18" font-size="16" font-weight="bold" letter-spacing="2">03  /  REPARO</text>
+   <text y="51" font-family="Georgia,serif" font-weight="bold" font-size="29">A faixa repintada</text>
+   <text y="79" font-size="18">Atrás do visor, ainda se vê</text><text y="103" font-size="18">a marca da placa anterior.</text>
+   <path d="M21 139H221V207H21Z" fill="#bc5949"/>
+   <path d="M26 149H215V201H26Z" fill="#ea9d6b"/><path d="M55 123H248V188H55Z" fill="#443150"/>
+   <text x="147" y="174" text-anchor="middle" font-size="52" font-weight="bold" font-family="monospace" fill="#ffe7ac">1.79</text>
+   <path d="M93 131V180M159 131V180M193 131V180" stroke="#68536a" stroke-width="2"/>
+   <circle cx="37" cy="190" r="4" fill="#80516a"/><circle cx="210" cy="194" r="4" fill="#80516a"/>
+  </g>
+ </g>
+ <path d="M0 555H1500" stroke="#211f39" stroke-width="4"/>
+ <use xlink:href="#person" x="448" y="555"/><use xlink:href="#person" x="1054" y="555"/>
+ <g font-size="29" font-weight="bold"><text x="62" y="599">Mirage Motel</text><text x="491" y="599">Star Arcade</text><text x="1110" y="599">Octane</text></g>
+ <g font-size="19">
+  <text x="62" y="629">19,72 × 27,46 m  ·  M0021</text><text x="491" y="629">28,94 × 10,90 m  ·  M0022</text><text x="1110" y="629">17,61 × 11,00 m  ·  M1031</text>
+ </g>
+ <path d="M42 656H1458" stroke="#ac856e" stroke-width="1.5"/>
+ <text x="42" y="690" font-size="17">Largura em X × altura em Y das malhas de referência. Elevações esquemáticas alinhadas para comparar escala, sem reproduzir a posição na rua.</text>
+ <path d="M1344 687H1434M1344 679V690M1434 679V690" stroke="#282541" stroke-width="3"/>
+ <text x="1389" y="677" font-size="15" font-weight="bold" text-anchor="middle">5 m</text>
+</g>
+</svg>

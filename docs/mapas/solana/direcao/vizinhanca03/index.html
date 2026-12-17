@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana · Vizinhança 03</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2039;--teal:#006c68;--hot:#bd3d24;--paper:#faf4e4;--muted:#525267;--line:#bdb9aa;--s:clamp(16px,2vw,34px);--g:clamp(14px,2.25vw,42px);--film:clamp(107px,12vw,166px);color-scheme:light}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 "Segoe UI",Arial,sans-serif}
+body>main,footer{width:min(calc(100% - var(--s)*2),max(1030px,calc(174vh - 243px)),1900px);margin:auto}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+a{color:var(--teal);text-underline-offset:.18em}button{background:none;border:0;padding:0;cursor:pointer}button:hover{color:var(--hot)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0b8b94;outline-offset:2px}
+.mini,small,summary{font:700 12px/1.32 "Courier New",monospace;text-transform:uppercase;letter-spacing:.09em}
+header,.brand,nav,.tools,.modes,.more,.arrows,.striphead,.num,footer,.viewerhead{display:flex;align-items:center}
+header{justify-content:space-between;gap:14px;min-height:82px;margin-bottom:var(--s);border-bottom:2px solid}
+.brand{gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1}
+.brand b{font:italic 900 36px/.97 Georgia,serif;letter-spacing:-2.2px}
+.brand small{display:block;font-size:10px;letter-spacing:.165em;margin:3px 0 0 2px;color:var(--teal)}
+nav{gap:clamp(17px,2.1vw,36px);align-self:stretch;overflow-x:auto;scrollbar-width:none}
+nav button{display:flex;align-items:center;align-self:stretch;position:relative;font-size:16px;font-weight:650;white-space:nowrap}
+nav button[aria-pressed=true]{color:var(--hot)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;left:0;bottom:0;right:0;height:5px;background:#e95833}
+#play{border:1.5px solid var(--ink);padding:10px 14px;display:flex;gap:9px;align-items:center;font-weight:700;white-space:nowrap}
+#play:hover{color:var(--paper);background:var(--ink)}
+#play svg{height:11px}#play span{font:normal 13px "Courier New"}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23%,405px);gap:var(--g)}
+figure{min-width:0;margin:0;display:flex;flex-direction:column;justify-content:center}
+.screen{aspect-ratio:16/9;position:relative;isolation:isolate;background:#262039;overflow:hidden;--mark:50%}
+.screen img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.screen.gray img{filter:grayscale(1)}
+#left{clip-path:inset(0 calc(100% - var(--mark)) 0 0)}
+#mark{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--mark);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 3px #0007}
+#mark svg{background:var(--paper);color:var(--ink);width:42px;height:42px;padding:9px;border-radius:50%;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);box-shadow:0 1px 6px #0004}
+#range{opacity:.001;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+#range:focus-visible+#mark svg{outline:4px solid var(--teal)}
+.tags{display:flex;position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between;pointer-events:none}
+.tags span{background:var(--ink);color:var(--paper);padding:5px 8px;font-size:11px}
+.tools{margin-top:13px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modes{border:1px solid var(--ink)}.modes button,.more button{display:inline-flex;align-items:center;justify-content:center;height:35px;font-size:14px;font-weight:600;padding-inline:clamp(9px,1.14vw,18px)}
+.modes button+button{border-left:1px solid var(--ink)}
+.modes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.more{gap:clamp(12px,2vw,32px)}
+.more button{padding:0;gap:7px}.more svg,.arrows svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7}
+#mono[aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -2px currentColor}
+aside{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.num{justify-content:space-between;color:var(--teal);padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:700}
+.num span+span{color:var(--muted);font-variant-numeric:tabular-nums}
+h1{font:700 clamp(34px,3.27vw,62px)/1.02 Georgia,serif;letter-spacing:-.047em;margin:clamp(15px,2.2vh,34px) 0 .35em;text-wrap:balance}
+#note{font-size:clamp(16px,1.22vw,21px);line-height:1.5;margin:0;text-wrap:pretty;color:#39394c}
+#craft{font-weight:660;line-height:1.45;color:var(--teal);font-size:clamp(14px,1.07vw,19px);margin:1em 0 .7em}
+#craft:before{content:"";display:inline-block;width:.62em;height:.62em;transform:rotate(45deg);margin-right:9px;margin-left:2px;background:#ea5933}
+.arrows{gap:10px;margin-top:auto;padding-top:15px}
+.arrows button{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid;height:42px;min-width:51px;font-size:15px;font-weight:650}
+#next{flex:1}.arrows button:hover{background:var(--teal);border-color:var(--teal);color:white}
+.striphead{margin:clamp(16px,2.5vh,36px) 0 10px;justify-content:space-between;gap:10px}
+.striphead .mini{color:var(--muted);font-size:11px;letter-spacing:.06em}
+.striphead:after{content:"";height:1px;background:var(--line);flex:1;order:1}
+.striphead span:last-of-type{order:2;color:var(--muted);font-size:13px}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(var(--film),1fr);gap:clamp(8px,1vw,18px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity}
+.thumb{text-align:left;scroll-snap-align:start;position:relative;min-width:0}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.86}
+.thumb b{display:block;font-size:14px;padding-top:6px;line-height:1.3;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.thumb:hover img,.thumb[aria-pressed=true] img{opacity:1}
+.thumb[aria-pressed=true] img{outline:3px solid #e05333;outline-offset:-3px}
+.thumb[aria-pressed=true] b{color:var(--hot)}
+.thumb:focus-visible{outline-offset:0}
+footer{align-items:baseline;gap:20px;justify-content:space-between;margin:16px auto 22px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px}
+footer details{max-width:850px}summary{color:var(--teal);cursor:pointer}footer>small{letter-spacing:.06em;text-align:right;font-size:11px}
+dialog{padding:0;background:#15142a;color:#fff8e7;border:0;max-width:min(97vw,165vh);width:100%;max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#080614ed}video{width:100%;display:block;max-height:75dvh;background:#000}
+.viewerhead{justify-content:space-between;gap:10px;padding:14px 18px}
+.viewerhead button{font-weight:700}.viewerhead a{color:white}
+body.zoom{overflow:hidden}.zoom figure{z-index:3;position:fixed;inset:0;background:#13122b;align-items:center;color:var(--paper);padding:15px}
+.zoom .screen,.zoom .tools{width:min(calc(100vw - 30px),calc((100dvh - 100px)*16/9))}
+.zoom .modes,.zoom .modes button{border-color:var(--paper)}
+.zoom .modes [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.zoom #mono[aria-pressed=true],.zoom button:hover{color:#ff996f}
+@media(min-width:1111px) and (max-height:849px){
+:root{--s:18px;--g:24px;--film:133px}header{min-height:68px}h1{font-size:clamp(35px,3vw,42px)}#note{font-size:16px}.striphead{margin:13px 0 6px}#strip{grid-auto-columns:minmax(var(--film),min(19%,200px))}#strip:not(:has(.thumb:nth-child(6))){justify-content:space-between}
+}
+@media(max-width:1110px){:root{--film:133px}.stage{grid-template-columns:minmax(0,1fr) 248px;gap:19px}.brand b{font-size:31px}.brand svg{width:53px}nav{gap:20px}nav button{font-size:15px}.arrows{padding-top:12px}#note{font-size:15px}#play{padding:8px 10px}.more span{display:none}.more button{width:29px}.more{gap:11px}}
+@media(max-width:900px){
+header{flex-wrap:wrap;min-height:0;gap:6px 12px;padding-top:12px;margin-bottom:14px}
+nav{order:3;width:100%;gap:26px}nav button{height:41px;padding-bottom:5px}
+.stage{display:flex;flex-direction:column;gap:18px}
+aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 17px}
+.num{border:0;padding-bottom:0;align-self:center}
+.arrows{grid-area:1/2;padding:0;margin:0;gap:7px}.arrows button{height:34px;min-width:40px}#next{padding-inline:12px}
+h1,#craft,#note{grid-column:1/-1;margin:0}h1{font-size:clamp(29px,5.4vw,40px)}#craft{margin:0}
+.more span{display:inline}.more button{width:auto}.striphead{margin-top:20px}
+footer{flex-wrap:wrap;gap:10px}.zoom .tools{justify-content:center}
+}
+@media(max-width:575px){
+:root{--s:12px;--film:122px}header{padding-top:8px}.brand{gap:6px}.brand svg{width:46px;height:36px}.brand small{font-size:9px}.brand b{font-size:28px}
+#play{font-size:13px;gap:7px}#play span{font-size:11px}
+nav{gap:15px;justify-content:space-between}nav button{font-size:14px;height:39px}nav button[aria-pressed=true]:after{height:3px}
+.more span,.striphead span:last-of-type,.arrows #next span{display:none}.more button{width:32px}
+.modes button{padding:0 10px;height:34px;font-size:13px}.stage{gap:15px}.tools{margin-top:10px;gap:7px}.more{gap:5px}
+#next{padding:0}.num{font-size:11px}.tags{bottom:7px;left:7px;right:7px}.tags span{font-size:9px}
+#mark svg{width:36px;height:36px}.thumb b{font-size:13px}.viewerhead{font-size:12px;padding:12px}
+.zoom .tools{width:100%;justify-content:space-between}.zoom figure{padding:8px}
+}
+@media(max-width:395px){.modes button{padding-inline:7px}.more{gap:2px}.more button{width:30px}nav{gap:11px}nav button{font-size:13px}#play span{display:none}}
+@media(max-height:485px){.zoom .tools{width:100%;justify-content:center}.zoom .more span{display:none}.zoom .more button{width:32px}.zoom .screen{width:min(calc(100vw - 18px),calc((100dvh - 65px)*16/9))}.zoom figure{padding:5px}.zoom .tools{margin-top:6px}}
+
+@media(max-width:470px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}nav button{justify-content:center;padding:0;height:32px;font-size:14px}nav button[aria-pressed=true]:after{height:2px;bottom:1px}header{padding-bottom:4px}}
+@media(max-width:360px){header>a.mini{font-size:10px;letter-spacing:.03em}#striptitle{font-size:10px}}
+
+.atalhos,.atalhos button,#divide,.contexto,.maptop,#locais button{display:flex;align-items:center}
+.atalhos{gap:16px}
+#verMapa{gap:6px;font-weight:650;line-height:1.3}#verMapa svg{width:21px;height:21px}
+.rotulo{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+#divide{gap:6px}#divide svg{width:17px;height:17px}#divide[aria-pressed=true]{background:var(--teal);color:white}
+.contexto{font-size:13.5px;gap:8px;justify-content:space-between;color:var(--muted);padding-top:9px;margin-top:auto}
+.contexto select{border:0;background:transparent;font:inherit;font-weight:660;color:var(--ink);text-align:right;max-width:100%;padding:4px 0 4px 4px;cursor:pointer}
+.contexto select:hover{color:var(--teal)}
+.arrows{margin-top:0}#craft{margin-top:.82em;margin-bottom:.45em}
+dialog#mapa{background:var(--paper);color:var(--ink);width:min(920px,96vw,calc(62dvh + 336px));border:0;overflow-y:auto;overscroll-behavior:contain}
+dialog#mapa::backdrop{background:rgb(16 13 36 / .77)}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(321px,37%);align-items:stretch}
+#planta{position:relative;aspect-ratio:3/4;width:100%;align-self:center;background:#191729}#topo{width:100%;height:auto;display:block}
+#planta svg,#pontos{position:absolute;inset:0;width:100%;height:100%}
+#pontos button{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:var(--ink);color:white;box-shadow:0 1px 5px #140e2d88;width:clamp(26px,3.9vh,35px);height:clamp(26px,3.9vh,35px);border-radius:50%;font:700 14px/1.1 "Segoe UI",sans-serif;padding-bottom:2px}
+#pontos button.destaque,#pontos button[aria-current=true],#pontos button:hover,#pontos button:focus-visible{color:white;background:#bc3818;z-index:1}
+.roteiro{padding:clamp(17px,2.2vw,28px);display:flex;flex-direction:column}
+.maptop{justify-content:space-between;gap:15px}
+h2{font:bold 35px/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}
+#sairMapa{font-size:27px;width:36px;height:36px;line-height:1;padding-bottom:5px;border:1px solid var(--line)}
+.roteiro p{font-size:14px;line-height:1.45;margin:.9em 0 1.2em;color:var(--muted)}
+#locais{flex:1;display:grid;grid-auto-rows:minmax(32px,1fr)}
+#locais button{width:100%;border-top:1px solid var(--line);font-size:15px;text-align:left;font-weight:600;gap:11px}
+#locais button b{width:22px;flex:none;color:var(--teal);font-size:13px;font-variant-numeric:tabular-nums}
+#locais button::after{content:"↗";font-size:14px;margin-left:auto}
+#locais button.current,#locais button.destaque,#locais button:hover,#locais button:focus-visible{color:var(--hot)}
+#locais :is(button.current,button.destaque,button:hover,button:focus-visible) b{color:inherit}
+@media(min-width:901px) and (max-width:1200px){
+ nav{gap:16px}.atalhos{gap:12px}#verMapa{font-size:14px}#play{padding:8px 9px}
+ h1{font-size:clamp(31px,3vw,39px)}#note{font-size:15px;line-height:1.39}#craft{font-size:14px}
+}
+@media(max-width:1000px) and (min-width:901px){.atalhos{gap:9px}nav{gap:12px}#play span{display:none}nav button{font-size:14px}}
+@media(max-width:900px){
+ .contexto{grid-column:1/-1;margin:0;min-height:28px;padding-top:0;justify-content:flex-start}#craft{margin:0}
+ .atalhos{gap:12px}#verMapa{font-size:15px}
+ .atlas{grid-template-columns:1fr 303px}
+}
+@media(max-width:670px){
+ #mapa .atlas{display:flex;flex-direction:column-reverse}#planta{max-width:413px;width:min(100%,63dvh);margin:0 auto 16px}
+ dialog#mapa{width:min(94vw,465px)}
+ .roteiro{padding:15px 16px 7px}.roteiro p{font-size:13px;margin:7px 0 6px}
+ #locais{display:none}h2{font-size:27px}.maptop{gap:5px}
+ #pontos button{font-size:12px;min-height:26px;width:clamp(23px,7.8vw,29px);height:clamp(23px,7.8vw,29px)}
+ .tools .more span{display:none}
+}
+@media(max-width:575px){
+ #verMapa{font-size:13px;gap:3px}#verMapa svg{width:17px;height:17px}
+ .modes button{height:34px;font-size:13px;padding-inline:9px}#divide svg{width:13px;height:13px}
+ .more{gap:4px}.more button{width:29px;height:34px}
+ .rotulo{font-size:12px}
+}
+@media(max-width:395px){
+ .modes button{padding-inline:7px;font-size:13px}.more button{width:26px}#divide svg{display:none}
+ .atalhos{gap:8px}
+}
+@media(max-width:355px){
+ .modes button{padding-inline:5px;font-size:12px}.more button{width:22px}
+ .brand svg{width:36px}.brand{gap:3px}.brand b{font-size:25px}.brand small{letter-spacing:.08em}
+}
+@media(max-height:590px) and (min-width:671px){
+ #mapa .atlas{grid-template-columns:minmax(0,1fr) 277px}.roteiro{padding:14px}
+ .roteiro p{margin:.6em 0}#locais{grid-auto-rows:minmax(27px,1fr)}
+ #locais button{font-size:14px}#sairMapa{height:30px}h2{font-size:27px}
+}
+
+@media(max-width:670px){
+ #mapa .atlas{display:grid;grid-template-columns:1fr;grid-template-areas:"head" "intro" "map" "links";align-items:start}
+ .roteiro{display:contents}.maptop{grid-area:head;padding:10px 14px 5px;background:var(--paper);position:sticky;top:0;z-index:3}
+ .roteiro p{grid-area:intro;margin:0 14px 10px}
+ #planta{grid-area:map;margin-bottom:5px;width:min(100%,56dvh);max-width:none}
+ #locais{grid-area:links;display:grid;grid-template-columns:1fr 1fr;column-gap:11px;margin:5px 12px 12px;grid-auto-rows:minmax(33px,1fr)}
+ #locais button{font-size:12px;gap:5px;line-height:1.16;padding:4px 0}
+ #locais button b{font-size:11px;width:15px}#locais button:after{display:none}
+ #locais button.current{font-weight:750}
+}
+@media(max-width:670px) and (max-height:540px){#planta{width:min(100%,337px)}}
+@media(max-width:480px){#pontos button{width:27px;height:27px;min-height:0}}
+#pontos button[aria-current=true]{outline:2px solid #ffd380;outline-offset:1px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="brand" href="#sun_carro"><svg viewBox="0 0 72 54" width="62" height="47" role="img" aria-label="Sol sobre o Pacífico"><path fill="#e75836" d="M9 28a27 27 0 0 1 54 0Z"/><path d="M7 15H65M7 22H65" stroke="var(--paper)" stroke-width="3"/><path d="M2 33q8 -5 17 0t17 0t17 0t17 0M2 41q8 -5 17 0t17 0t17 0t17 0M19 49q8 5 17 0t17 0" fill="none" stroke="#007773" stroke-width="4.5"/></svg><span><b>Solana</b><small>Vizinhança · 03</small></span></a>
+ <nav aria-label="Seções"></nav>
+ <div class="atalhos">
+ <button id="verMapa" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Mapa</button>
+ 
+ <a class="rotulo" href="../index.html">Direção ↗</a>
+ </div>
+</header>
+<div class="stage">
+ <figure aria-label="Comparação de imagens da Unity">
+  <div class="screen">
+   <img id="right" alt=""><img id="left" alt="" hidden>
+   <input id="range" hidden type="range" min="0" max="100" step="0.5" value="50" aria-label="Proporção da imagem de origem à esquerda">
+   <span id="mark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7M16 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" fill="none"/></svg></span>
+   <div class="tags mini" hidden><span>Antes</span><span>Depois</span></div>
+  </div>
+  <div class="tools">
+   <div class="modes" role="group" aria-label="Versão">
+    <button data-m="0" title="Ver o bairro sem os objetos desta revisão">Antes</button><button data-m="1" title="Ver a composição com a carga completa">Estudo</button><button data-m="2" title="Ver a montagem preparada para as passagens">Rua</button>
+    <button id="divide" title="Dividir entre o antes e a versão selecionada (C)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2v14h6z" fill="currentColor"/><path d="M12 4h6v12h-6M10 0v20" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>Comparar</button>
+   </div>
+   <div class="more">
+    <button id="mono" aria-label="Sem cor" title="Ver as formas sem a influência da cor" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg><span>Sem cor</span></button>
+    <button id="zoom" aria-label="Ampliar" title="Ampliar ou voltar (F)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="expand" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><path id="close" d="M3 3 17 17M3 17 17 3" style="display:none"/></svg><span>Ampliar</span></button>
+   </div>
+  </div>
+ </figure>
+ <aside>
+  <div class="num mini"><span id="sec"></span><span id="idx"></span></div>
+  <h1 aria-live="polite"></h1>
+  <p id="note"></p>
+  <p id="craft" hidden></p>
+  <label class="contexto">Fachadas
+   <select id="base" title="Use os letreiros anteriores ou os do mapa de origem"><option value="0">Revisão 02</option><option value="1">Mapa original</option></select>
+  </label>
+  <div class="arrows">
+   <button id="prev" title="Foto anterior" aria-label="Foto anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H1M9 2 1 10l8 8"/></svg></button>
+   <button id="next" title="Próxima foto" aria-label="Próxima foto"><span>Próxima</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10H19M11 2l8 8-8 8"/></svg></button>
+  </div>
+ </aside>
+</div>
+<div class="striphead"><span class="mini" id="striptitle"></span><span>← → para mudar de foto</span></div>
+<div id="strip" role="group" aria-label="Fotos desta seção"></div>
+</main>
+<footer>
+ <details>
+  <summary>Como comparar as montagens</summary>
+  <p>Estas 60 vistas foram capturadas na Unity 6, em um recorte de Solana. A câmera, o terreno e a luz são os mesmos para cada trio. Cada fotografia responde ao seletor <b>Fachadas</b>. Escolha entre os letreiros do mapa e os estudos de Pacific e da avenida.</p>
+  <p><b>Antes</b> mostra o endereço sem os objetos desta revisão. <b>Estudo</b> mostra o instante da saída, com as quatro picapes carregadas. <b>Rua</b> preserva os lugares de apoio da personagem. As caixas altas dão lugar a marcas, embalagens abertas e acessórios. As sacolas e o rádio passam para baixo dos bancos.</p>
+  <p>Selecione Estudo ou Rua e ative <b>Comparar</b> para arrastar a divisória. Use as setas para continuar, <b>C</b> para comparar, <b>F</b> para ampliar e <b>Esc</b> para voltar. O controle Sem cor ajuda a conferir silhuetas e letreiros.</p>
+  <p>Na versão Rua, as 99 passagens livres entre as 126 sondagens mantiveram o resultado anterior. Houve apoio sem conflito nas 32 posições testadas sobre picapes. A validação em partida no mapa completo continua pendente.</p>
+  <p><a href="../vizinhanca03.md">Abrir a ficha técnica</a> · <a href="../pacific02/index.html">Ver os estudos de fachadas</a></p>
+ </details>
+ <small>ExoBeast · Antes das sete &nbsp; / &nbsp; Unity 6 &nbsp; · &nbsp; 16 dez 2026</small>
+</footer>
+<dialog id="mapa" aria-labelledby="tituloMapa">
+ <div class="atlas">
+  <div id="planta">
+   <img id="topo" alt="Vista vertical da parte leste de Solana. As casas ficam no alto e a prefeitura embaixo.">
+   <svg viewBox="0 0 144 192" aria-hidden="true"><path d="M0 0H144V192H0V180.24H128.31V12.83H0Z" fill="#16132ca8"/><path fill="none" stroke="#fff6be" stroke-width=".65" stroke-dasharray="2.3 1.2" d="M0 12.83H128.31V180.24H0"/></svg>
+   <div id="pontos"></div>
+  </div>
+  <div class="roteiro">
+   <div class="maptop"><h2 id="tituloMapa">Pelo bairro</h2><button id="sairMapa" aria-label="Fechar mapa" title="Fechar (Esc)">×</button></div>
+   <p>A linha tracejada indica os limites norte, leste e sul do trecho urbano. A área jogável continua a oeste.</p>
+   <div id="locais"></div>
+  </div>
+ </div>
+</dialog>
+
+<noscript>Ative JavaScript para comparar as imagens.</noscript>
+<script>
+'use strict'
+const items=[
+ [
+  "sun_carro",
+  "Na véspera da venda",
+  "A venda de garagem estava marcada para sábado. Na sexta, alguém carregou a cozinha na picape e saiu antes de fechar a última caixa.",
+  "Casas",
+  "Mudança",
+  "Sunset Court · O abajur ainda tem a cúpula.",
+  "A caçamba está livre para subir. Visto de cima, ainda dá para ler a etiqueta de um quarto.",
+  "O último carregamento"
+ ],
+ [
+  "sun_janela",
+  "Nada antes das oito",
+  "Fita nas duas pontas, uma seta e a cortina puxada para o lado. Vem gente de manhã para a venda de garagem.",
+  "Casas",
+  "Cartaz",
+  "O cartaz ocupa só um vidro. A porta continua fácil de encontrar.",
+  ""
+ ],
+ [
+  "sun_tras",
+  "Primeiro a cozinha",
+  "No alto da pilha, a cúpula ainda está presa ao abajur. A caixa ao lado continua aberta, com a louça dentro.",
+  "Casas",
+  "Cozinha",
+  "A etiqueta da cozinha foi escrita à mão sobre a fita.",
+  "A caixa já saiu. Dá para ver a etiqueta do quarto sobre o papelão solto.",
+  "Depois da mudança"
+ ],
+ [
+  "girassol",
+  "O que coube na última viagem",
+  "A fita chegou ao fim antes de fecharem todas as caixas. O abajur, o tapete e as abas abertas dão três alturas à carga.",
+  "Casas",
+  "Caçamba",
+  "Em Rua, procure o círculo que o pé do abajur deixou na lata.",
+  "A caixa do quarto 2 foi desmontada. A marca redonda sobrou junto à cabeceira.",
+  "O papelão do quarto 2"
+ ],
+ [
+  "mariposa",
+  "Dois andares, dois ritmos",
+  "Na Mariposa, a veneziana de cima ficou torta e a luz ainda escapa por baixo do portão. O jornal chegou à 719.",
+  "Casas",
+  "Mariposa",
+  "O portão e as persianas têm graus de abertura diferentes.",
+  ""
+ ],
+ [
+  "mar_jornal",
+  "A edição de sexta",
+  "O Pacific Post ficou preso na abertura. A manchete sobre os ônibus de verão faz sentido quando se chega ao abrigo da linha 06.",
+  "Casas",
+  "Jornal",
+  "A manchete estreita divide a página com o nome do jornal em serifa.",
+  "O papel desce junto à caixa. A dobra deixa o nome do jornal à vista.",
+  "A edição de sexta"
+ ],
+ [
+  "mar_persiana",
+  "Puxaram de um lado só",
+  "Uma das cordas ficou mais curta. As últimas lâminas perderam a linha e uma faixa de luz atravessa o quarto.",
+  "Casas",
+  "Persiana",
+  "A cortina ao lado foi amarrada perto da cintura.",
+  ""
+ ],
+ [
+  "garag_frente",
+  "Luz sob o portão",
+  "Falta pouco para o portão encostar no chão. A fresta mais larga ilumina o canto em que a borracha cedeu.",
+  "Casas",
+  "Garagem",
+  "A alça gasta e a tinta do conserto ficam na altura das mãos.",
+  ""
+ ],
+ [
+  "alameda",
+  "O número da casa e o da camisa",
+  "A 715 da Villa Alameda tem uma bicicleta de um lado e uma luz acesa do outro. A porta fica entre os dois sinais.",
+  "Casas",
+  "Alameda",
+  "De longe, a luz da janela distingue a casa das vizinhas.",
+  ""
+ ],
+ [
+  "ala_bike",
+  "Fim do treino",
+  "A camisa 16 está dobrada no guidão. A garrafinha voltou no suporte e o dono da bicicleta entrou sem levar nenhuma das duas.",
+  "Casas",
+  "Bicicleta",
+  "A cor da equipe volta nas venezianas do sobrado.",
+  ""
+ ],
+ [
+  "ala_sala",
+  "Uma luz na 715",
+  "O abajur aceso e os livros inclinados ocupam só o canto da mesa que se vê da calçada.",
+  "Casas",
+  "Janela",
+  "O interior ocupa só o plano da janela. A casa mantém o mesmo volume.",
+  ""
+ ],
+ [
+  "vil_rua",
+  "A roupa ficou no 841",
+  "Na Pacific Villas, o movimento aparece acima da linha dos olhos. Lá embaixo sobraram as luvas da poda.",
+  "Casas",
+  "Villas",
+  "O endereço continua visível da outra calçada.",
+  ""
+ ],
+ [
+  "vil_alto",
+  "Uma peça já saiu",
+  "Dois prendedores vazios entre a toalha e as meias deixam um intervalo no varal. Só o tecido maior se mexe com a brisa.",
+  "Casas",
+  "Varal",
+  "O lençol passa alguns segundos quieto antes da próxima rajada.",
+  ""
+ ],
+ [
+  "serv_715",
+  "A torneira da 715",
+  "Quem terminou de lavar o piso enrolou a mangueira e deixou o rodo no gancho. A luz ainda entra pelo quintal.",
+  "Fundos",
+  "Quintal",
+  "Uma volta solta quebra a circunferência da mangueira.",
+  ""
+ ],
+ [
+  "ala_fundo",
+  "Outra chegada",
+  "Vindo de trás das casas, a roda do carretel sinaliza a porta de serviço. A passagem entre o jardim e a parede fica desocupada.",
+  "Fundos",
+  "Porta dos fundos",
+  "O mesmo quintal visto à distância da calçada.",
+  ""
+ ],
+ [
+  "lixo_foco",
+  "Dia de coleta",
+  "Os jornais da semana foram amarrados juntos. Alguém separou o papelão e esqueceu uma lata fora da coleta.",
+  "Fundos",
+  "Reciclagem",
+  "A cor do aro distingue este cesto do das Villas.",
+  "O pacote de jornais ficou fino. O papelão aberto está deitado junto ao saco.",
+  "Dia de coleta"
+ ],
+ [
+  "lixo_lado",
+  "O último pacote",
+  "O barbante aperta os cadernos no meio. A folha de cima faz par com a edição que ainda está na caixa da 719.",
+  "Fundos",
+  "Jornais",
+  "A luz do portão dá a direção da saída do corredor.",
+  "Sobrou só um pacote baixo de jornal e um nó de barbante.",
+  "A edição passada"
+ ],
+ [
+  "serv_719",
+  "O relógio da garagem",
+  "O conduíte sobe pelo muro lateral e muda de direção perto do beiral. A tinta antiga desenha o contorno do quadro que saiu dali.",
+  "Fundos",
+  "Medidor",
+  "Aqui o equipamento fica rente à parede para poupar espaço entre o reboco e o canteiro.",
+  ""
+ ],
+ [
+  "lixo_vilas",
+  "O corte ficou no meio",
+  "As luvas foram deixadas na tampa. As aparas cor-de-rosa vieram da mesma planta que cai sobre a varanda do 841.",
+  "Fundos",
+  "Poda",
+  "O saco com folhagem dá à coleta das Villas um perfil próprio.",
+  "O saco está fechado e o último galho caiu na calçada.",
+  "As luvas na tampa"
+ ],
+ [
+  "lixo_ramos",
+  "Um par de luvas",
+  "Uma luva ainda cobre a outra. As flores e a direção do ramo apontam para o trecho que acabaram de podar.",
+  "Fundos",
+  "Aparas",
+  "O pequeno grupo fica junto ao cesto existente.",
+  "As aparas ficaram no chão. A parte de cima do saco está livre.",
+  "A última poda"
+ ],
+ [
+  "mir_asfalto",
+  "A vaga do 208",
+  "A curva de duas marcas de pneu termina perto do número pintado no asfalto. A vaga da frente já ficou vazia.",
+  "Vagas",
+  "Mirage",
+  "A etiqueta da mala também traz o número 208.",
+  ""
+ ],
+ [
+  "mir_bag2",
+  "Big Sur na mala",
+  "A mala azul ainda tem um adesivo de Big Sur. Uma toalha de piscina ficou pendurada na lateral da caçamba.",
+  "Vagas",
+  "Bagagem",
+  "Uma das etiquetas ainda traz o número do quarto.",
+  "O mapa ficou preso sob a toalha. A parte alta da bagagem já saiu.",
+  "Ainda falta a toalha"
+ ],
+ [
+  "baixa_mir",
+  "Faltou recolher a toalha",
+  "Uma bolsa de lona atravessa a frente da mala rígida. A tira laranja que sobrou na vaga conta para onde foi a pressa.",
+  "Vagas",
+  "Caçamba",
+  "A toalha faz a ligação com a piscina.",
+  "Sob a toalha dá para ver um pedaço da estrada 101.",
+  "Pela estrada 101"
+ ],
+ [
+  "mir_mapa",
+  "O caminho pela costa",
+  "Um mapa de papel ficou aberto no capô. No para-brisa, duas ventosas seguram o protetor sanfonado contra o sol.",
+  "Vagas",
+  "Roteiro",
+  "A estrada de papel reaparece na alternativa da picape.",
+  ""
+ ],
+ [
+  "mir_rastro",
+  "A ré pela vaga ao lado",
+  "Os pneus fizeram uma curva na saída. A tinta branca delimita a vaga que agora está vazia.",
+  "Vagas",
+  "Marcas no piso",
+  "Há um intervalo entre os últimos traços no asfalto e o batente.",
+  ""
+ ],
+ [
+  "riviera",
+  "A última coleta da Riviera",
+  "A vaga de quinze minutos está livre. A picape da locadora parou ao lado, de traseira para a rua.",
+  "Vagas",
+  "Riviera",
+  "O comércio já anuncia DVD. A locadora ainda tem VHS para recolher.",
+  "A picape tem só uma devolução pendente. A vaga curta continua vazia.",
+  "Perto de fechar"
+ ],
+ [
+  "riv_asfalto",
+  "Só quinze minutos",
+  "O estêncil perdeu pedaços da tinta. Entre o batente e a vaga vizinha, uma fita escura chama a atenção de quem passa a pé.",
+  "Vagas",
+  "Vaga rápida",
+  "A indicação cabe entre as faixas originais.",
+  ""
+ ],
+ [
+  "riv_fita",
+  "Fora da caixa",
+  "A VHS escapou da capa. A fita magnética fez uma volta no asfalto, perto do batente de concreto.",
+  "Vagas",
+  "Fita solta",
+  "A capa ficou com o código de barras para cima.",
+  ""
+ ],
+ [
+  "riv_doca",
+  "Devoluções",
+  "Há fitas em pé e outras empilhadas sem ordem. No caixote roxo, a coleta já chegou perto do fim.",
+  "Vagas",
+  "Caixotes",
+  "O amarelo das etiquetas volta na palavra RETURNS.",
+  "O adesivo ficou deitado na caçamba e há uma fita perto da tampa.",
+  "Uma devolução"
+ ],
+ [
+  "baixa_riv",
+  "Ficou uma",
+  "A cópia que perdeu a capa não foi a única a sobrar. Olhe perto da borda da caçamba, onde termina a última fileira.",
+  "Vagas",
+  "Fundo da picape",
+  "Compare o mesmo ponto em Rua.",
+  "A etiqueta solta indica de onde veio a última VHS. O resto do piso está livre.",
+  "Faltou uma fita"
+ ],
+ [
+  "pre_vazio",
+  "Uma vaga até a porta",
+  "Na frente do Aurora sobrou um intervalo entre os carros. Quem chega ao cinema vê a entrada pelo espaço vazio.",
+  "Vagas",
+  "Aurora",
+  "As linhas da vaga ficam à vista mesmo com a picape carregada.",
+  ""
+ ],
+ [
+  "pre_bau",
+  "Duas cópias para a cabine",
+  "O título Tides está na lata de filme e na fachada. Entre o baú e as latas ficaram duas peças soltas da marquise.",
+  "Vagas",
+  "Bobinas",
+  "As letras móveis têm proporções próprias para encaixar nas guias.",
+  "A correia aberta, a marca circular e a letra T ficaram quando levaram as latas.",
+  "A caminho da cabine"
+ ],
+ [
+  "baixa_pre",
+  "Falta um T",
+  "Uma letra e o número 7 estão encostados no baú do mensageiro. A segunda sessão da noite seria Sol 9.",
+  "Vagas",
+  "Letra avulsa",
+  "Uma correia ainda atravessa o lado da caçamba.",
+  "A marca da lata se interrompe na correia. A letra T está virada para cima.",
+  "Uma letra solta"
+ ],
+ [
+  "pre_pipoca",
+  "Uma pessoa saiu cedo",
+  "O banco sob a palmeira ainda tem uma porção de pipoca e um ingresso sem canhoto. A bilheteria fica a poucos passos.",
+  "Vagas",
+  "Pipoca",
+  "As listras e o milho se destacam no banco laranja.",
+  "O pacote está vazio e dobrado sobre a ripa. Cinco flocos ficaram junto ao ingresso.",
+  "O pacote vazio"
+ ],
+ [
+  "pre_migalha",
+  "O fim da matinê",
+  "Quem sentou aqui usou só um canto do banco. O ingresso ficou perto da borda, virado para a rua.",
+  "Vagas",
+  "Ingresso",
+  "Uma aproximação pelo lado do ingresso.",
+  "A dobra no papel deixa a pipoca impressa à vista e preserva a superfície de apoio.",
+  "Cinco flocos"
+ ],
+ [
+  "pre_filme",
+  "Ainda dá tempo",
+  "A marquise da sessão dupla já estava pronta. Quem vem do estacionamento consegue ler os horários por cima da picape.",
+  "Vagas",
+  "Marquise",
+  "A programação amarra a rua às vitrines da Pacific.",
+  "Com a caçamba livre, aparecem as portas de vidro e os cartazes da sessão dupla.",
+  "A caminho da sessão"
+ ],
+ [
+  "bomba_entrada",
+  "Uma entre seis",
+  "O rodo e a impressão da última compra distinguem uma das bombas da ilha. As demais ainda exibem o preço do galão.",
+  "Octane",
+  "Ilha do posto",
+  "A loja e a pista dividem a mesma cobertura.",
+  "O papel ainda balança sob o visor. O encaixe do rodo está dentro da chapa.",
+  "Uma entre seis"
+ ],
+ [
+  "oct_in",
+  "O último cliente da 03",
+  "Uma única face das bombas conserva os números da venda. O rodo voltou para o lugar e o recibo continua na impressora.",
+  "Octane",
+  "Bomba 03",
+  "O valor do visor volta no papel térmico.",
+  "O rodo ficou no encaixe. A impressora passa a ocupar um rebaixo na chapa.",
+  "A bomba 03"
+ ],
+ [
+  "oct_visor",
+  "Quinze dólares",
+  "O visor verde ficou em 8,380 galões. O último cliente gastou quinze dólares e seguiu sem levar o comprovante.",
+  "Octane",
+  "Visor",
+  "Os números do visor têm largura fixa e a marca da loja se inclina para a direita.",
+  ""
+ ],
+ [
+  "oct_cupom",
+  "Sexta, 18h21",
+  "O papel traz a hora do abastecimento. Nove minutos depois passaria o ônibus extra anunciado no abrigo.",
+  "Octane",
+  "Recibo",
+  "Uma dobra muda de direção quando o vento chega à bomba.",
+  "O comprovante balança para os lados, junto à chapa.",
+  "Sexta, 18h21"
+ ],
+ [
+  "oct_mini",
+  "Volto em cinco",
+  "O aviso preso a uma ventosa tem o prazo escrito à mão. A oferta de gelo ao lado usa letras condensadas e preço grande.",
+  "Octane",
+  "Mini Mart",
+  "Dois recados na mesma vitrine, feitos por pessoas diferentes.",
+  ""
+ ],
+ [
+  "oct_gondola",
+  "Reposição pendente",
+  "Os vãos da primeira prateleira aparecem entre os rótulos. Quem olha de lado ainda enxerga o balcão de bebidas pelo vidro.",
+  "Octane",
+  "Prateleira",
+  "Só o vidro da esquina recebeu garrafas.",
+  ""
+ ],
+ [
+  "vista_aqua",
+  "Do outro lado da avenida",
+  "De longe, o exaustor cabe no caixilho que antes segurava o vidro. O movimento ajuda a distinguir a central dos comércios da rua.",
+  "Aqua 06",
+  "Fachada",
+  "Alterne as fachadas para ver o mesmo galpão com os dois letreiros.",
+  "A grade deixa as pás mais altas. A inscrição e a porta permanecem no mesmo lugar.",
+  "A central de água"
+ ],
+ [
+  "aqua",
+  "O último turno da Aqua 06",
+  "O prédio parece vazio até que uma pá laranja passa pela grade. A porta de vidro tem a ficha de quem estava de serviço.",
+  "Aqua 06",
+  "Aqua 06",
+  "Os canos, a entrega e a ronda têm lugares próprios na fachada.",
+  ""
+ ],
+ [
+  "aq_vento",
+  "Uma pá repintada",
+  "O eixo continua girando. A ponta laranja torna a volta perceptível mesmo de longe, por trás dos anéis da grade.",
+  "Aqua 06",
+  "Exaustor",
+  "São duas voltas a cada doze segundos.",
+  "O rotor ficou mais alto e ganhou três frestas de ventilação sob o aro.",
+  "Uma pá repintada"
+ ],
+ [
+  "aq_controle",
+  "A pressão está diferente",
+  "Os ponteiros dos dois relógios ficaram em leituras distintas. A tinta do volante repete a cor das abraçadeiras.",
+  "Aqua 06",
+  "Registro",
+  "A linha da tubulação termina na alvenaria.",
+  "Os instrumentos foram embutidos e a passagem junto à parede ficou mais folgada.",
+  "A pressão da rede"
+ ],
+ [
+  "aq_ficha",
+  "Faltou anotar a hora",
+  "A ficha registra duas visitas, às 16h10 e às 17h12. O tanque 03 tem um visto sem horário. A última linha ficou em branco.",
+  "Aqua 06",
+  "Prancheta",
+  "O lápis ainda está preso ao lado da folha.",
+  ""
+ ],
+ [
+  "aq_fundo",
+  "Entregas pelos fundos",
+  "A seta indica a lateral do galpão. Entre o vidro e os sacos de coleta ainda há uma mangueira enrolada.",
+  "Aqua 06",
+  "Entregas",
+  "A ponta dessa mangueira fica solta embaixo. Na Alameda há um carretel.",
+  ""
+ ],
+ [
+  "res_tres",
+  "O terceiro tanque",
+  "O número impresso atrás da escada é o mesmo da linha incompleta na prancheta. O restante da parede fica vazio.",
+  "Aqua 06",
+  "Tanque 03",
+  "A escala do número é de manutenção, para ler a poucos passos.",
+  ""
+ ],
+ [
+  "res_trabalho",
+  "Entre os reservatórios",
+  "A pessoa que fazia a ronda deixou o almoço entre os tanques. O sinal da Aqua 06 volta na lateral da lancheira.",
+  "Aqua 06",
+  "Pátio",
+  "O banco conserva a posição original.",
+  "A lancheira e o rádio ficaram abrigados sob o assento.",
+  "Entre os tanques"
+ ],
+ [
+  "res_pausa",
+  "A segunda metade",
+  "A lancheira de esmalte está aberta. Meio sanduíche repousa no guardanapo e o rádio ainda marca 96,3 FM.",
+  "Aqua 06",
+  "Intervalo",
+  "A maçã ainda está inteira. Ficaram migalhas perto do papel.",
+  "O guardanapo amassado e as migalhas marcam o lugar da pausa. Os objetos maiores estão embaixo.",
+  "O guardanapo"
+ ],
+ [
+  "res_piso",
+  "Na sombra do banco",
+  "O funcionário levou a térmica, uma maçã e um rádio de pilha. A antena aponta para a passagem entre os tanques.",
+  "Aqua 06",
+  "Rádio",
+  "Use Rua para procurar os mesmos objetos debaixo das ripas.",
+  "O banco fica livre para subir. A maçã e a faixa de sintonia ainda aparecem entre os pés.",
+  "Debaixo das ripas"
+ ],
+ [
+  "parada_2",
+  "Nove minutos para o ônibus",
+  "O aviso azul anuncia uma saída extra para a prefeitura. A manchete do Pacific Post ganha um horário e um destino.",
+  "Linha 06",
+  "Arcade",
+  "A linha 06 liga esta calçada ao terminal da prefeitura.",
+  ""
+ ],
+ [
+  "parada_bolsa",
+  "As compras ficaram",
+  "Dois pães saem da sacola. As frutas rolaram para o lado e uma ficha de latão ficou na outra metade do banco.",
+  "Linha 06",
+  "Compras",
+  "O símbolo da quitanda ocupa o lugar de mais um letreiro.",
+  "A sacola e as frutas estão embaixo do banco. Na ripa ficou um horário dobrado.",
+  "O horário no banco"
+ ],
+ [
+  "lin_sacola",
+  "Perto do pé esquerdo",
+  "As compras se concentram perto de um pé do banco e a ficha ficou longe da sacola.",
+  "Linha 06",
+  "A sacola",
+  "O papel pardo ainda está de pé.",
+  "A sacola ocupa o espaço entre o piso e o assento. Os pães aparecem junto ao pé esquerdo.",
+  "As compras"
+ ],
+ [
+  "parada_tabela",
+  "Pode pegar um",
+  "O primeiro espaço tem um folheto e o último já está vazio. O cartaz provisório divide o abrigo com a sinalização fixa da linha.",
+  "Linha 06",
+  "Horários",
+  "O número da linha permanece igual nas duas paradas.",
+  ""
+ ],
+ [
+  "term_frente",
+  "O ponto da prefeitura",
+  "A placa ordena as paradas. Nos assentos sobra espaço, e os dois pequenos sinais da última pessoa estão nas máquinas.",
+  "Linha 06",
+  "Terminal",
+  "No verso do painel há um comunicado para quem chegava pelo outro lado.",
+  ""
+ ],
+ [
+  "term_nota",
+  "Do outro lado da linha",
+  "No verso do painel da prefeitura, um comunicado datilografado confirma o ônibus extra das 18h30. As duas pontas da linha contam a mesma história.",
+  "Linha 06",
+  "Aviso municipal",
+  "O azul da rota se mantém. O papel e a letra mudam conforme a origem do aviso.",
+  ""
+ ],
+ [
+  "term_servico",
+  "Uma funciona",
+  "A máquina vermelha recebeu um aviso torto de manutenção. Na azul, uma garrafa paga ficou na bandeja de retirada.",
+  "Linha 06",
+  "Máquinas",
+  "As duas máquinas estão abastecidas. O que muda é a última ação.",
+  ""
+ ],
+ [
+  "term_lacre",
+  "Um lugar vago",
+  "No bicicletário, um arco ainda prende a barra vazia junto à bicicleta vermelha. A rua que leva ao terminal continua livre.",
+  "Linha 06",
+  "Bicicletário",
+  "A bicicleta da 715 ficou na porta de casa. Aqui, o espaço vazio é a pista.",
+  ""
+ ]
+]
+const lookup={"sun_carro0":"sun_carro0","sun_carro1":"sun_carro1","sun_carro2":"sun_carro2","sun_carro3":"sun_carro3","sun_carro4":"sun_carro4","sun_carro5":"sun_carro5","sun_janela0":"sun_janela0","sun_janela1":"sun_janela1","sun_janela2":"sun_janela2","sun_janela3":"sun_janela3","sun_janela4":"sun_janela4","sun_janela5":"sun_janela5","sun_tras0":"sun_tras0","sun_tras1":"sun_tras1","sun_tras2":"sun_tras2","sun_tras3":"sun_tras3","sun_tras4":"sun_tras4","sun_tras5":"sun_tras5","girassol0":"girassol0","girassol1":"girassol1","girassol2":"girassol2","girassol3":"girassol3","girassol4":"girassol4","girassol5":"girassol5","mariposa0":"mariposa0","mariposa1":"mariposa1","mariposa2":"mariposa2","mariposa3":"mariposa3","mariposa4":"mariposa4","mariposa5":"mariposa5","mar_jornal0":"mar_jornal0","mar_jornal1":"mar_jornal1","mar_jornal2":"mar_jornal2","mar_jornal3":"mar_jornal3","mar_jornal4":"mar_jornal4","mar_jornal5":"mar_jornal5","mar_persiana0":"mar_persiana0","mar_persiana1":"mar_persiana1","mar_persiana2":"mar_persiana2","mar_persiana3":"mar_persiana3","mar_persiana4":"mar_persiana4","mar_persiana5":"mar_persiana5","garag_frente0":"garag_frente0","garag_frente1":"garag_frente1","garag_frente2":"garag_frente2","garag_frente3":"garag_frente3","garag_frente4":"garag_frente4","garag_frente5":"garag_frente5","alameda0":"alameda0","alameda1":"alameda1","alameda2":"alameda2","alameda3":"alameda3","alameda4":"alameda4","alameda5":"alameda5","ala_bike0":"ala_bike0","ala_bike1":"ala_bike1","ala_bike2":"ala_bike2","ala_bike3":"ala_bike0","ala_bike4":"ala_bike1","ala_bike5":"ala_bike2","ala_sala0":"ala_sala0","ala_sala1":"ala_sala1","ala_sala2":"ala_sala1","ala_sala3":"ala_sala0","ala_sala4":"ala_sala1","ala_sala5":"ala_sala1","vil_rua0":"vil_rua0","vil_rua1":"vil_rua1","vil_rua2":"vil_rua2","vil_rua3":"vil_rua3","vil_rua4":"vil_rua4","vil_rua5":"vil_rua5","vil_alto0":"vil_alto0","vil_alto1":"vil_alto1","vil_alto2":"vil_alto2","vil_alto3":"vil_alto3","vil_alto4":"vil_alto4","vil_alto5":"vil_alto5","serv_7150":"serv_7150","serv_7151":"serv_7151","serv_7152":"serv_7152","serv_7153":"serv_7153","serv_7154":"serv_7154","serv_7155":"serv_7155","ala_fundo0":"ala_fundo0","ala_fundo1":"ala_fundo1","ala_fundo2":"ala_fundo2","ala_fundo3":"ala_fundo3","ala_fundo4":"ala_fundo4","ala_fundo5":"ala_fundo5","lixo_foco0":"lixo_foco0","lixo_foco1":"lixo_foco1","lixo_foco2":"lixo_foco2","lixo_foco3":"lixo_foco3","lixo_foco4":"lixo_foco4","lixo_foco5":"lixo_foco5","lixo_lado0":"lixo_lado0","lixo_lado1":"lixo_lado1","lixo_lado2":"lixo_lado2","lixo_lado3":"lixo_lado3","lixo_lado4":"lixo_lado4","lixo_lado5":"lixo_lado5","serv_7190":"serv_7190","serv_7191":"serv_7191","serv_7192":"serv_7192","serv_7193":"serv_7193","serv_7194":"serv_7194","serv_7195":"serv_7195","lixo_vilas0":"lixo_vilas0","lixo_vilas1":"lixo_vilas1","lixo_vilas2":"lixo_vilas2","lixo_vilas3":"lixo_vilas3","lixo_vilas4":"lixo_vilas4","lixo_vilas5":"lixo_vilas5","lixo_ramos0":"lixo_ramos0","lixo_ramos1":"lixo_ramos1","lixo_ramos2":"lixo_ramos2","lixo_ramos3":"lixo_ramos3","lixo_ramos4":"lixo_ramos4","lixo_ramos5":"lixo_ramos5","mir_asfalto0":"mir_asfalto0","mir_asfalto1":"mir_asfalto1","mir_asfalto2":"mir_asfalto2","mir_asfalto3":"mir_asfalto3","mir_asfalto4":"mir_asfalto4","mir_asfalto5":"mir_asfalto5","mir_bag20":"mir_bag20","mir_bag21":"mir_bag21","mir_bag22":"mir_bag22","mir_bag23":"mir_bag23","mir_bag24":"mir_bag24","mir_bag25":"mir_bag25","baixa_mir0":"baixa_mir0","baixa_mir1":"baixa_mir1","baixa_mir2":"baixa_mir2","baixa_mir3":"baixa_mir3","baixa_mir4":"baixa_mir4","baixa_mir5":"baixa_mir5","mir_mapa0":"mir_mapa0","mir_mapa1":"mir_mapa1","mir_mapa2":"mir_mapa2","mir_mapa3":"mir_mapa3","mir_mapa4":"mir_mapa4","mir_mapa5":"mir_mapa5","mir_rastro0":"mir_rastro0","mir_rastro1":"mir_rastro1","mir_rastro2":"mir_rastro2","mir_rastro3":"mir_rastro3","mir_rastro4":"mir_rastro4","mir_rastro5":"mir_rastro5","riviera0":"riviera0","riviera1":"riviera1","riviera2":"riviera2","riviera3":"riviera3","riviera4":"riviera4","riviera5":"riviera5","riv_asfalto0":"riv_asfalto0","riv_asfalto1":"riv_asfalto1","riv_asfalto2":"riv_asfalto2","riv_asfalto3":"riv_asfalto3","riv_asfalto4":"riv_asfalto4","riv_asfalto5":"riv_asfalto5","riv_fita0":"riv_fita0","riv_fita1":"riv_fita1","riv_fita2":"riv_fita1","riv_fita3":"riv_fita0","riv_fita4":"riv_fita1","riv_fita5":"riv_fita1","riv_doca0":"riv_doca0","riv_doca1":"riv_doca1","riv_doca2":"riv_doca2","riv_doca3":"riv_doca3","riv_doca4":"riv_doca4","riv_doca5":"riv_doca5","baixa_riv0":"baixa_riv0","baixa_riv1":"baixa_riv1","baixa_riv2":"baixa_riv2","baixa_riv3":"baixa_riv0","baixa_riv4":"baixa_riv1","baixa_riv5":"baixa_riv2","pre_vazio0":"pre_vazio0","pre_vazio1":"pre_vazio1","pre_vazio2":"pre_vazio2","pre_vazio3":"pre_vazio3","pre_vazio4":"pre_vazio4","pre_vazio5":"pre_vazio5","pre_bau0":"pre_bau0","pre_bau1":"pre_bau1","pre_bau2":"pre_bau2","pre_bau3":"pre_bau3","pre_bau4":"pre_bau4","pre_bau5":"pre_bau5","baixa_pre0":"baixa_pre0","baixa_pre1":"baixa_pre1","baixa_pre2":"baixa_pre2","baixa_pre3":"baixa_pre3","baixa_pre4":"baixa_pre4","baixa_pre5":"baixa_pre5","pre_pipoca0":"pre_pipoca0","pre_pipoca1":"pre_pipoca1","pre_pipoca2":"pre_pipoca2","pre_pipoca3":"pre_pipoca3","pre_pipoca4":"pre_pipoca4","pre_pipoca5":"pre_pipoca5","pre_migalha0":"pre_migalha0","pre_migalha1":"pre_migalha1","pre_migalha2":"pre_migalha2","pre_migalha3":"pre_migalha3","pre_migalha4":"pre_migalha4","pre_migalha5":"pre_migalha5","pre_filme0":"pre_filme0","pre_filme1":"pre_filme1","pre_filme2":"pre_filme2","pre_filme3":"pre_filme3","pre_filme4":"pre_filme4","pre_filme5":"pre_filme5","bomba_entrada0":"bomba_entrada0","bomba_entrada1":"bomba_entrada1","bomba_entrada2":"bomba_entrada2","bomba_entrada3":"bomba_entrada3","bomba_entrada4":"bomba_entrada4","bomba_entrada5":"bomba_entrada5","oct_in0":"oct_in0","oct_in1":"oct_in1","oct_in2":"oct_in2","oct_in3":"oct_in3","oct_in4":"oct_in4","oct_in5":"oct_in5","oct_visor0":"oct_visor0","oct_visor1":"oct_visor1","oct_visor2":"oct_visor2","oct_visor3":"oct_visor3","oct_visor4":"oct_visor4","oct_visor5":"oct_visor5","oct_cupom0":"oct_cupom0","oct_cupom1":"oct_cupom1","oct_cupom2":"oct_cupom2","oct_cupom3":"oct_cupom3","oct_cupom4":"oct_cupom4","oct_cupom5":"oct_cupom5","oct_mini0":"oct_mini0","oct_mini1":"oct_mini1","oct_mini2":"oct_mini1","oct_mini3":"oct_mini3","oct_mini4":"oct_mini4","oct_mini5":"oct_mini4","oct_gondola0":"oct_gondola0","oct_gondola1":"oct_gondola1","oct_gondola2":"oct_gondola2","oct_gondola3":"oct_gondola3","oct_gondola4":"oct_gondola4","oct_gondola5":"oct_gondola5","vista_aqua0":"vista_aqua0","vista_aqua1":"vista_aqua1","vista_aqua2":"vista_aqua2","vista_aqua3":"vista_aqua3","vista_aqua4":"vista_aqua4","vista_aqua5":"vista_aqua5","aqua0":"aqua0","aqua1":"aqua1","aqua2":"aqua2","aqua3":"aqua3","aqua4":"aqua4","aqua5":"aqua5","aq_vento0":"aq_vento0","aq_vento1":"aq_vento1","aq_vento2":"aq_vento2","aq_vento3":"aq_vento0","aq_vento4":"aq_vento1","aq_vento5":"aq_vento2","aq_controle0":"aq_controle0","aq_controle1":"aq_controle1","aq_controle2":"aq_controle2","aq_controle3":"aq_controle0","aq_controle4":"aq_controle1","aq_controle5":"aq_controle2","aq_ficha0":"aq_ficha0","aq_ficha1":"aq_ficha1","aq_ficha2":"aq_ficha1","aq_ficha3":"aq_ficha0","aq_ficha4":"aq_ficha1","aq_ficha5":"aq_ficha1","aq_fundo0":"aq_fundo0","aq_fundo1":"aq_fundo1","aq_fundo2":"aq_fundo2","aq_fundo3":"aq_fundo3","aq_fundo4":"aq_fundo4","aq_fundo5":"aq_fundo5","res_tres0":"res_tres0","res_tres1":"res_tres1","res_tres2":"res_tres1","res_tres3":"res_tres0","res_tres4":"res_tres1","res_tres5":"res_tres1","res_trabalho0":"res_trabalho0","res_trabalho1":"res_trabalho1","res_trabalho2":"res_trabalho2","res_trabalho3":"res_trabalho3","res_trabalho4":"res_trabalho4","res_trabalho5":"res_trabalho5","res_pausa0":"res_pausa0","res_pausa1":"res_pausa1","res_pausa2":"res_pausa2","res_pausa3":"res_pausa0","res_pausa4":"res_pausa1","res_pausa5":"res_pausa2","res_piso0":"res_piso0","res_piso1":"res_piso1","res_piso2":"res_piso2","res_piso3":"res_piso0","res_piso4":"res_piso1","res_piso5":"res_piso2","parada_20":"parada_20","parada_21":"parada_21","parada_22":"parada_22","parada_23":"parada_23","parada_24":"parada_24","parada_25":"parada_25","parada_bolsa0":"parada_bolsa0","parada_bolsa1":"parada_bolsa1","parada_bolsa2":"parada_bolsa2","parada_bolsa3":"parada_bolsa0","parada_bolsa4":"parada_bolsa1","parada_bolsa5":"parada_bolsa2","lin_sacola0":"lin_sacola0","lin_sacola1":"lin_sacola1","lin_sacola2":"lin_sacola2","lin_sacola3":"lin_sacola0","lin_sacola4":"lin_sacola1","lin_sacola5":"lin_sacola2","parada_tabela0":"parada_tabela0","parada_tabela1":"parada_tabela1","parada_tabela2":"parada_tabela2","parada_tabela3":"parada_tabela0","parada_tabela4":"parada_tabela1","parada_tabela5":"parada_tabela2","term_frente0":"term_frente0","term_frente1":"term_frente1","term_frente2":"term_frente2","term_frente3":"term_frente3","term_frente4":"term_frente4","term_frente5":"term_frente5","term_nota0":"term_nota0","term_nota1":"term_nota1","term_nota2":"term_nota2","term_nota3":"term_nota3","term_nota4":"term_nota4","term_nota5":"term_nota5","term_servico0":"term_servico0","term_servico1":"term_servico1","term_servico2":"term_servico2","term_servico3":"term_servico3","term_servico4":"term_servico4","term_servico5":"term_servico5","term_lacre0":"term_lacre0","term_lacre1":"term_lacre1","term_lacre2":"term_lacre2","term_lacre3":"term_lacre3","term_lacre4":"term_lacre4","term_lacre5":"term_lacre5","quadra":"quadra"}
+const photos={}
+const $=x=>document.querySelector(x),all=x=>Array.from(document.querySelectorAll(x))
+const raw=name=>photos[lookup[name]]||('fotos/'+lookup[name]+'.webp')
+const base=$('#base'),url=(id,m)=>raw(id+String(m+Number(base.value)*3))
+const sections=[...new Set(items.map(el=>el[3]))]
+const titles=['Das casas ao varal','Pelos fundos da quadra','Mirage, Riviera e Aurora','O posto e a loja','Da prancheta ao tanque','Do Arcade à prefeitura']
+const names=['Antes','Estudo','Rua']
+const pad=n=>String(n).padStart(2,'0')
+const setActive=(el,on)=>el.setAttribute('aria-pressed',String(on))
+const strip=$('#strip'),screenBox=$('.screen'),range=$('#range'),mapa=$('#mapa')
+let item,group,mode=1,target=1,divided=false,zoom=false
+const places=[
+ ['sun_carro','Sunset Court',124.98,54.47,'sun_carro sun_janela sun_tras girassol'],
+ ['mar_jornal','Casa Mariposa',103.38,53.28,'mariposa mar_jornal mar_persiana garag_frente serv_719 lixo_lado lixo_foco'],
+ ['ala_bike','Villa Alameda',76.55,54.68,'alameda ala_bike ala_sala serv_715 ala_fundo'],
+ ['vil_alto','Pacific Villas',125.56,-4.95,'vil_rua vil_alto lixo_vilas lixo_ramos'],
+ ['mir_bag2','Mirage Motel',62.66,-18.79,'mir_asfalto mir_bag2 baixa_mir mir_mapa mir_rastro'],
+ ['riv_asfalto','Riviera Video',96.97,10.46,'riviera riv_asfalto riv_fita riv_doca baixa_riv'],
+ ['pre_filme','Cinema Aurora',120.18,-62.99,'pre_vazio pre_bau baixa_pre pre_pipoca pre_migalha pre_filme'],
+ ['oct_visor','Posto Octane',103.28,-33.66,'bomba_entrada oct_in oct_visor oct_cupom oct_mini oct_gondola'],
+ ['aqua','Central Aqua 06',49.27,-32.77,'vista_aqua aqua aq_vento aq_controle aq_ficha aq_fundo'],
+ ['res_piso','Reservatórios',56.47,-53.32,'res_tres res_trabalho res_pausa res_piso'],
+ ['parada_2','Abrigo do Arcade',85.98,39.09,'parada_2 parada_bolsa lin_sacola parada_tabela'],
+ ['term_frente','Terminal da prefeitura',92.7,-63.77,'term_frente term_nota term_servico term_lacre']
+]
+function bring(el){
+ const row=el.parentElement,delta=el.getBoundingClientRect().left-row.getBoundingClientRect().left
+ if(delta<0||delta+el.offsetWidth>row.clientWidth)row.scrollLeft+=delta+el.offsetWidth/2-row.clientWidth/2
+}
+function link(key){
+ return '#'+key+(mode===2?'/rua':mode===0?'/antes':'')+(base.value==='1'?'/original':'')+(divided?'/comparar':'')
+}
+function sync(){history.replaceState(null,'',link(item[0]))}
+function go(key){
+ if(!item||key!==item[0]){
+  history.pushState(null,'',link(key))
+  draw()
+ }
+}
+function move(step){go(items[(items.indexOf(item)+step+items.length)%items.length][0])}
+sections.forEach(label=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>go(items.find(el=>el[3]===label)[0])
+ $('nav').append(b)
+})
+function updateThumbs(){
+ all('.thumb').forEach(b=>{
+  const pic=b.querySelector('img'),next=b.dataset.id+'-'+base.value+'-'+target
+  if(pic.dataset.loaded!==next){
+   pic.dataset.loaded=next;pic.src=url(b.dataset.id,target)
+   const row=group.find(e=>e[0]===b.dataset.id)
+   b.setAttribute('aria-label',target===2&&row[7]?row[7]:row[1])
+  }
+ })
+}
+function show(m=mode){
+ mode=m
+ if(mode===0)divided=false
+ else target=mode
+ const [id,full,note,,,detail,street,low]=item
+ const variant=mode===2&&Boolean(street)
+ const title=variant?low:full
+ const place=places.find(p=>p[4].split(' ').includes(id))[1]
+ $('h1').textContent=title
+ document.title=title+'  /  Solana · Vizinhança 03'
+ $('#right').src=url(id,mode)
+ $('#right').alt=title+', '+names[mode]+', '+base.selectedOptions[0].text
+ $('#note').textContent=variant?street:note
+ const text=variant?place+' · Montagem de rua':detail
+ $('#craft').hidden=!text;$('#craft').textContent=text||''
+ if(divided){
+  $('#left').src=url(id,0)
+  $('#left').alt=title+', antes'
+  $('.tags span:last-child').textContent=names[target]
+  range.oninput()
+ }
+ for(const el of all('#range,#mark,#left,.tags'))el.hidden=!divided
+ for(const b of all('[data-m]'))setActive(b,+b.dataset.m===mode)
+ setActive($('#divide'),divided)
+ updateThumbs()
+}
+function draw(){
+ const last=item
+ const [key,...params]=location.hash.slice(1).split('/')
+ item=items.find(row=>row[0]===key)||items[0]
+ mode=params.includes('rua')?2:params.includes('antes')?0:1
+ base.value=params.includes('original')?'1':'0'
+ divided=params.includes('comparar')&&mode>0
+ const [id,title,note,section,short,craft]=item
+ const which=sections.indexOf(section)
+ $('#sec').textContent=section
+ $('#striptitle').textContent=titles[which]
+ if(last?.[3]!==section) {
+  group=items.filter(row=>row[3]===section)
+  all('nav button').forEach((b,i)=>{setActive(b,i===which);if(i===which)bring(b)})
+  strip.replaceChildren()
+  group.forEach(([key,name,,,label])=>{
+   const t=document.createElement('button'),photo=new Image(),cap=document.createElement('b')
+   t.className='thumb';t.dataset.id=key;t.setAttribute('aria-label',name)
+   t.onclick=()=>go(key)
+   photo.alt='';cap.textContent=label
+   t.append(photo,cap);strip.append(t)
+  })
+ }
+ $('#idx').textContent=pad(group.indexOf(item)+1)+' / '+pad(group.length)
+ all('.thumb').forEach(b=>{setActive(b,b.dataset.id===id);if(b.dataset.id===id)bring(b)})
+ show()
+}
+range.oninput=()=>{
+ screenBox.style.setProperty('--mark',range.value+'%')
+ range.setAttribute('aria-valuetext',range.value+'% antes')
+}
+all('[data-m]').forEach(b=>b.onclick=()=>{show(+b.dataset.m);sync()})
+$('#divide').onclick=()=>{divided=!divided;show(target);sync()}
+base.onchange=()=>{show();sync()}
+$('#prev').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+$('#mono').onclick=e=>setActive(e.currentTarget,screenBox.classList.toggle('gray'))
+
+$('#zoom').onclick=()=>{
+ zoom=!zoom
+ document.body.classList.toggle('zoom',zoom)
+ for(const other of all('header,aside,.striphead,#strip,footer'))other.inert=zoom
+ const b=$('#zoom'),word=zoom?'Voltar':'Ampliar'
+ setActive(b,zoom)
+ b.querySelector('span').textContent=word
+ b.setAttribute('aria-label',word)
+ $('#expand').style.display=zoom?'none':''
+ $('#close').style.display=zoom?'':'none'
+ b.focus({preventScroll:true})
+}
+
+places.forEach(([key,name,x,z],i)=>{
+ const pin=document.createElement('button'),place=document.createElement('button')
+ pin.textContent=String(i+1)
+ pin.title=name;pin.setAttribute('aria-label',String(i+1)+' · '+name)
+ pin.style.left=(x*100/144)+'%';pin.style.top=((92-z)*100/192)+'%'
+ pin.tabIndex=-1
+ const ix=document.createElement('b');ix.textContent=pad(i+1);place.append(ix,name)
+ for(const el of [pin,place]){
+  el.onclick=()=>{mapa.close();go(key)}
+  const mark=on=>{for(const b of [pin,place])b.classList.toggle('destaque',on)}
+  el.onpointerenter=el.onfocus=()=>mark(true)
+  el.onpointerleave=el.onblur=()=>mark(false)
+ }
+ $('#pontos').append(pin);$('#locais').append(place)
+})
+$('#verMapa').onclick=()=>{
+ all('#pontos button').forEach(el=>el.tabIndex=-1)
+ if(!$('#topo').getAttribute('src'))$('#topo').src=raw('quadra')
+ const index=places.findIndex(p=>p[4].split(' ').includes(item[0]))
+ all('#pontos button').forEach((b,i)=>{b.setAttribute('aria-current',String(i===index));b.classList.remove('destaque')})
+ all('#locais button').forEach((b,i)=>{b.classList.toggle('current',i===index);b.classList.remove('destaque')})
+ mapa.showModal();mapa.scrollTop=0
+}
+mapa.onclick=e=>{if(e.target===mapa)mapa.close()}
+$('#sairMapa').onclick=()=>mapa.close()
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||$('dialog[open]')||e.target===base)return
+ if((e.key==='Escape'&&zoom)||e.key.toLowerCase()==='f'){e.preventDefault();$('#zoom').click();return}
+ if(e.key.toLowerCase()==='c'){e.preventDefault();$('#divide').click();return}
+ if(e.target===range)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+})
+if($('#play')){
+ const modal=$('#filme'),film=$('video')
+ film.poster=raw('sun_carro1')
+ $('#play').onclick=()=>{modal.showModal();film.play().catch(()=>{})}
+ $('#exit').onclick=()=>modal.close()
+ modal.onclose=()=>film.pause()
+ modal.onclick=e=>{if(e.target===modal)modal.close()}
+}
+window.addEventListener('hashchange',draw)
+window.addEventListener('popstate',draw)
+draw()
+</script>
+</body></html>

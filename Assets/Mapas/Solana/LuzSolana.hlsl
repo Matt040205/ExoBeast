@@ -1,6 +1,15 @@
 #ifndef SOLANA_LUZ_INCLUDED
 #define SOLANA_LUZ_INCLUDED
 
+// A névoa próxima recebe luz do poente. A longa distância, tanto os
+// reflexos quanto o cenário convergem para a mesma serra azul-violeta.
+half3 ArSolana(float metros, half contraluz)
+{
+    half3 perto = lerp(half3(.766,.681,.860),half3(1.02,.727,.704),contraluz);
+    half3 longe = lerp(half3(.645,.679,.846),half3(.796,.718,.848),contraluz);
+    return lerp(perto,longe,smoothstep(52.,192.,metros));
+}
+
 // Mesma transição do material das ruas. Na construção, a cor vem da planta.
 half VistaDeConstrucao()
 {

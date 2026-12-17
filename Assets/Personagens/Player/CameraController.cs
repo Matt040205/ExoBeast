@@ -23,6 +23,7 @@ public class CameraController : NetworkBehaviour
     [Header("Mouse Look")]
     public float mouseSensitivity = 2f;
     public float verticalAngleLimit = 80f;
+    [SerializeField] private float initialPitch;
 
     [Header("Camera Collision")]
     public float normalMaxDistance = 3f;
@@ -38,6 +39,10 @@ public class CameraController : NetworkBehaviour
     private CinemachineThirdPersonFollow aimFollow;
     private float cameraRotationX;
     private float cameraRotationY;
+    private float normalShoulderHeight;
+
+    // Definido apenas onde a câmera de exploração precisa ficar acima de uma superfície.
+    internal float MinimumCameraHeight { get; set; } = float.NegativeInfinity;
 
     private const int PriorityNormal = 10;
     private const int PriorityAim = 15;
@@ -72,7 +77,12 @@ public class CameraController : NetworkBehaviour
         normalFollow = normalCamera.GetComponent<CinemachineThirdPersonFollow>();
         aimFollow = aimCamera.GetComponent<CinemachineThirdPersonFollow>();
 
-        if (normalFollow != null) normalMaxDistance = normalFollow.CameraDistance;
+        cameraRotationY = initialPitch;
+        if (normalFollow != null)
+        {
+            normalMaxDistance = normalFollow.CameraDistance;
+            normalShoulderHeight = normalFollow.ShoulderOffset.y;
+        }
         if (aimFollow != null) aimMaxDistance = aimFollow.CameraDistance;
 
         normalCamera.Priority.Value = PriorityNormal;
@@ -114,7 +124,15 @@ public class CameraController : NetworkBehaviour
 
         cameraRotationX += mouseX;
         cameraRotationY += mouseY;
-        cameraRotationY = Mathf.Clamp(cameraRotationY, -verticalAngleLimit, verticalAngleLimit);
+        float minPitch = -verticalAngleLimit;
+        if (!isAiming && normalFollow != null && normalMaxDistance > 0f &&
+            MinimumCameraHeight > float.NegativeInfinity)
+        {
+            float available = transform.position.y + normalFollow.ShoulderOffset.y - MinimumCameraHeight;
+            float limit = Mathf.Asin(Mathf.Clamp(-available / normalMaxDistance, -1f, 0f)) * Mathf.Rad2Deg;
+            minPitch = Mathf.Max(minPitch, limit);
+        }
+        cameraRotationY = Mathf.Clamp(cameraRotationY, minPitch, verticalAngleLimit);
 
         transform.rotation = Quaternion.Euler(cameraRotationY, cameraRotationX, 0);
     }
@@ -147,11 +165,38 @@ public class CameraController : NetworkBehaviour
             aimTransitionSpeed * Time.deltaTime);
 
         Vector3 targetNormalOffset = normalFollow.ShoulderOffset;
-        targetNormalOffset.y = isAiming ? 1.2f : 1.8f;
+        // Preserve the default transition from 1.8 to 1.2 while respecting each prefab.
+        targetNormalOffset.y = isAiming ? normalShoulderHeight * (2f / 3f) : normalShoulderHeight;
         normalFollow.ShoulderOffset = Vector3.Lerp(
             normalFollow.ShoulderOffset,
             targetNormalOffset,
             aimTransitionSpeed * Time.deltaTime);
+    }
+
+    private RaycastHit[] obstacleHits = new RaycastHit[8];
+
+    private float ClosestObstacleFraction(Vector3 origin, Vector3 direction, float distance)
+    {
+        int count;
+        // A ordem dos impactos não é garantida. Refazer quando cheio antes
+        // de escolher o mais próximo que não pertença ao próprio jogador.
+        while ((count = Physics.SphereCastNonAlloc(origin, collisionRadius, direction,
+                    obstacleHits, distance, obstacleMask, QueryTriggerInteraction.Ignore)) == obstacleHits.Length)
+            obstacleHits = new RaycastHit[obstacleHits.Length * 2];
+
+        float closest = 1f;
+        var player = transform.root;
+        for (int i = 0; i < count; i++)
+        {
+            var hit = obstacleHits[i];
+            if (hit.collider.transform.root == player)
+                continue;
+
+            float fraction = hit.distance / distance;
+            if (fraction < closest)
+                closest = fraction;
+        }
+        return closest;
     }
 
     private void HandleCameraCollision()
@@ -174,21 +219,7 @@ public class CameraController : NetworkBehaviour
             rayDir.Normalize();
 
         float distance = targetMaxDistance;
-        RaycastHit[] hits = Physics.SphereCastAll(safePos, collisionRadius, rayDir, rayDist, obstacleMask);
-        float closestFraction = 1f;
-
-        foreach (RaycastHit hit in hits)
-        {
-            if (hit.collider.isTrigger)
-                continue;
-
-            if (hit.collider.transform.root == transform.root)
-                continue;
-
-            float fraction = hit.distance / rayDist;
-            if (fraction < closestFraction)
-                closestFraction = fraction;
-        }
+        float closestFraction = ClosestObstacleFraction(safePos, rayDir, rayDist);
 
         if (closestFraction < 1f)
         {

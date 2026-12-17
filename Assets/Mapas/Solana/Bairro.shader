@@ -229,10 +229,10 @@ Shader "ExoBeast/Solana/Bairro"
                     float west=saturate(dot(-view,sun.direction));
                     half3 stone=i.col.rgb;
                     half3 hill=lerp(stone*half3(.75,.68,.91),stone*half3(1.33,1.028,.83),smoothstep(-.53,.9,ndl));
-                    half3 mist=lerp(half3(.781,.707,.896),half3(1.19,.704,.468),west*west);
-                    float haze=saturate(.15+here*.66-elevation*.13+.21*(1-smoothstep(22.,67.,p.y)));
+                    half3 mist=ArSolana(dist,west*west);
+                    float haze=saturate(.31+here*.55-elevation*.09+.19*(1-smoothstep(22.,67.,p.y)));
                     hill=lerp(hill,mist,haze);
-                    hill+=half3(.57,.385,.18)*exp2((west-1.)*16.);
+                    hill+=half3(.185,.118,.106)*exp2((west-1.)*16.);
                     // A base da serra também recebe a planta do vale. O tom
                     // atmosférico da crista entra só além dos últimos bosques.
                     float raio=length(p.xz);
@@ -308,8 +308,8 @@ Shader "ExoBeast/Solana/Bairro"
                 float edge=1.-saturate(abs(dot(view,n)));
                 float up=saturate(.55+.45*n.y);
                 half3 bounce=half3(.059,.029,.015)*saturate(1.-abs(n.y))*saturate(1-abs(p.y-20.)*.119);
-                half3 cold=albedo*lerp(half3(.44,.36,.54),half3(.60,.62,.825),up)+half3(.045,.044,.095)+bounce;
-                half3 warm=albedo*half3(1.15,.965,.782)*(.89+.19*saturate(ndl))+half3(.054,.036,.012);
+                half3 cold=albedo*lerp(half3(.455,.388,.575),half3(.635,.637,.839),up)+half3(.045,.044,.095)+bounce;
+                half3 warm=albedo*half3(1.122,.929,.834)*(.89+.19*saturate(ndl))+half3(.052,.036,.026);
                 half3 c=lerp(cold,warm,lit);
                 float spec=saturate(dot(reflect(-view,n),sun.direction));
                 float back=smoothstep(.78,.998,facing);
@@ -320,12 +320,11 @@ Shader "ExoBeast/Solana/Bairro"
                 c*=1-contact*half3(.51,.46,.36);
                 // Profundidade atmosferica, sem lavar a vista de construcao.
                 float range=max(0.,dist-12.);
-                float haze=1-exp2(-range*(.0043+.0048*horizon));
-                half3 east=lerp(half3(.809,.653,.763),half3(.562,.602,.823),smoothstep(24.,97.,p.y));
-                half3 air=lerp(east,half3(1.115,.632,.444),saturate(.49*facing+.85*horizon));
+                float haze=1-exp2(-range*(.0055+.0036*horizon));
+                half3 air=ArSolana(dist,saturate(.49*facing+.85*horizon));
                 c=lerp(c,air,haze*(1.-aerial));
                 float scatter=(1.-exp2(-dist*.035))*(.13*horizon+.30*exp2((facing-1.)*55.)+.26*exp2((facing-1.)*261.));
-                c+=half3(1.,.694,.27)*scatter*(1.-aerial);
+                c+=half3(.77,.538,.449)*scatter*(1.-aerial);
                 return half4(lerp(c,plan,aerial),1);
             }
             ENDHLSL

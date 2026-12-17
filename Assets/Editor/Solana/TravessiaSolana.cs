@@ -13,7 +13,7 @@ using static UnityEngine.Mathf;
 
 // Recompõe as cabeceiras e as entradas de veículos. As malhas de origem
 // continuam editáveis. Não há geração de geometria durante a partida.
-[ScriptedImporter(7,"solanavia")]
+[ScriptedImporter(9,"solanavia")]
 public sealed class TravessiaSolana : ScriptedImporter
 {
     const string Folder="Assets/Mapas/Solana/", Road=Folder+"Vias.asset", City=Folder+"Solana.fbx";
@@ -35,6 +35,111 @@ public sealed class TravessiaSolana : ScriptedImporter
     const int Honey=0xe5a14f, Brass=0xba7852;
     static readonly Vector2 Paver=new Vector2(1,1), Paint=new Vector2(2,0);
 
+    // O traçado, o rebaixo e a pintura vêm de Vias. Deslocar ambos os
+    // lados 50 cm junto à guia e manter as divisas dos lotes em seu lugar.
+    // O recuo das vagas, o centro das vias e o tamanho dos edifícios não mudam.
+    const float Extra=.50f;
+    const string CityRoad="Leito urbano";
+    static readonly string[] Sectors={
+        Bridge,Solid,"Asfalto -1 0","Pista -1 0","Asfalto 0 0","Pista 0 0",
+        "Asfalto -1 -1","Pista -1 -1","Asfalto -1 -2","Pista -1 -2",
+        "Asfalto -1 -3","Pista -1 -3","Asfalto -2 0","Pista -2 0","Asfalto -3 0","Pista -3 0",
+        "Vias","Passeio 1 -1","Asfalto 1 0","Passeio 1 0","Asfalto 1 1","Passeio 1 1",
+        "Asfalto 1 -2","Passeio 1 -2","Asfalto 2 1","Passeio 2 1","Asfalto 2 -1",
+        "Passeio 2 -1","Asfalto 2 0","Passeio 2 0"
+    };
+
+    static float Shift(float d)
+    {
+        float a=Abs(d);
+        // Filetes centrais, faixa de rolamento, guia rígida e calçada.
+        return Sign(d)*Extra*InverseLerp(.16f,3.10f,a)*(1-InverseLerp(3.57f,5.83f,a));
+    }
+
+    static Vector3 Section(Vector3 p)
+    {
+        float x=p.x,z=p.z;
+        if(x>150 || z>60 || z< -104 && x>0)return p;
+        Vector3 Bend(float cx,float cz,float r)
+        {
+            var delta=new Vector3(x-cx,0,z-cz);
+            return p+delta.normalized*(Shift(delta.magnitude-r)*InverseLerp(0,1.18f,delta.magnitude));
+        }
+        // Nas curvas, deslocar radialmente em torno do centro do arco.
+        if(x<0 && z< -40)
+        {
+            if(x>=-25.13f && z<=-43.46f)return Bend(-25.13f,-43.46f,4.88f);
+            if(x<=-53.34f && z>=-53.22f)return Bend(-53.34f,-53.22f,4.88f);
+            if(x<=-53.34f)p.x+=Shift(x+58.22f);
+            else if(x>=-25.13f)p.x+=Shift(x+20.25f);
+            else p.z+=Shift(z+48.34f);
+            return p;
+        }
+        if(x< -40)
+        {
+            if(x>=-54.47f && z>=28.22f)return Bend(-54.47f,28.22f,4.88f);
+            if(x<=-44.71f && z<=14.10f)return Bend(-44.71f,14.10f,4.88f);
+            if(x<=-54.47f)p.z+=Shift(z-33.1f);
+            else if(x>=-44.71f)p.z+=Shift(z-9.22f);
+            else p.x+=Shift(x+49.59f);
+            return p;
+        }
+        if(x<45.567f)
+        {
+            if(z<9.22f)p.x+=Shift(x+20.25f);
+            p.z+=Shift(z-9.22f);
+            return p;
+        }
+        if(x<=60.83f && z<=-39.89f)return Bend(60.83f,-39.89f,4.88f);
+        if(x>=66.324f && x<80 && z<=14.116f && z>0)return Bend(66.324f,14.116f,4.906f);
+        if(x<=76.136f && z>=41.584f)return Bend(76.136f,41.584f,4.906f);
+        if(x<66.324f && z<=9.21f)p.x+=Shift(x-55.95f);
+        if(x<80 && z>=14.116f && z<=41.584f)p.x+=Shift(x-71.23f);
+        if(z<=-44.77f)p.x+=Shift(x-85.28f)*(1-InverseLerp(88,101,-z));
+        if(z<=46.49f)p.x+=Shift(x-113.49f);
+        if(x<=66.324f)p.z+=Shift(z-9.21f);
+        // Transição progressiva nas extensões cenográficas além das barreiras.
+        if(x>=60.83f)p.z+=Shift(z+44.77f)*(1-InverseLerp(130,150,x));
+        if(x>=76.136f)p.z+=Shift(z-46.49f)*(1-InverseLerp(130,150,x));
+        return p;
+    }
+
+    // No FBX de origem as barras de retenção estão na pista de saída.
+    // Transladar sem espelhar as faces. Cada barra ocupa 2,81 m e tem
+    // recuo de 10,5 cm em relação ao eixo, antes de ampliar a seção.
+    static readonly Vector2[] Junctions={
+        new(55.95f,9.21f), new(85.28f,-44.77f), new(113.49f,-44.77f), new(113.49f,46.49f)
+    };
+    static Vector3 StopLine(Vector3 p)
+    {
+        foreach(var j in Junctions)
+        {
+            float x=p.x-j.x,z=p.z-j.y;
+            if(Abs(Abs(z)-7.31f)<.12f && Abs(x)<3)p.x-=Sign(z)*3.02f;
+            if(Abs(Abs(x)-7.31f)<.12f && Abs(z)<3)p.z+=Sign(x)*3.02f;
+        }
+        return p;
+    }
+
+    // O setor urbano antigo usava uma sequência de FBXs com colisão duplicada
+    // nas curvas. A própria superfície asfaltada define agora a área Path.
+    void CollectAsphalt(List<Vector3> pavement,List<int> indices)
+    {
+        for(int j=0;j<ids.Count;j+=3)
+        {
+            int a=ids[j],b=ids[j+1],c=ids[j+2];
+            var center=(vs[a]+vs[b]+vs[c])/3;
+            if(center.x>135 || center.z>60 || center.z< -93)continue;
+            if(uv[a].x!=0 || uv[b].x!=0 || uv[c].x!=0)continue;
+            if(Abs(vs[a].y-Asphalt)>.001f || Abs(vs[b].y-Asphalt)>.001f || Abs(vs[c].y-Asphalt)>.001f)continue;
+            for(int k=0;k<3;k++)
+            {
+                indices.Add(pavement.Count);
+                pavement.Add(vs[ids[j+k]]+Vector3.up*.02f);
+            }
+        }
+    }
+
     public override void OnImportAsset(AssetImportContext ctx)
     {
         ctx.DependsOnArtifact(Road);
@@ -46,8 +151,9 @@ public sealed class TravessiaSolana : ScriptedImporter
         ctx.SetMainObject(source);
         var roads=AssetDatabase.LoadAllAssetsAtPath(Road).OfType<Mesh>().ToDictionary(m=>m.name);
         var city=AssetDatabase.LoadAssetAtPath<GameObject>(City).GetComponentsInChildren<MeshFilter>(true);
-        foreach(var name in new[]{Bridge,Solid,"Asfalto -1 0","Pista -1 0","Asfalto 0 0","Pista 0 0","Asfalto 1 0",
-                                   "Vias","Asfalto 2 1","Passeio 1 0","Passeio 1 -1","Passeio 2 1","Asfalto 2 -1","Passeio 2 -1"})
+        var pavement=new List<Vector3>();
+        var indices=new List<int>();
+        foreach(var name in Sectors)
         {
             local=name==Bridge || name==Solid;
             collision=IsCollider(name);
@@ -61,6 +167,17 @@ public sealed class TravessiaSolana : ScriptedImporter
                 if(name=="Asfalto 1 0") CityLip();
                 else Junction(name.Contains("-"));
             }
+            for(int i=0;i<vs.Count;i++)
+            {
+                var p=local ? World(vs[i]) : vs[i];
+                // Preservar o vão, pilares e guarda-corpos do viaduto.
+                if(local && (p.y<19.80f || p.y>20.20f))continue;
+                if(!local && !collision && cs[i].Equals(RGB(0xeddfcc)) && Abs(p.y-20.078f)<.001f)
+                    p=StopLine(p);
+                vs[i]=local ? Fbx(Section(p)) : Section(p);
+            }
+            if(!local && !collision && (name=="Vias" || name.StartsWith("Asfalto 1 ") || name.StartsWith("Asfalto 2 ")))
+                CollectAsphalt(pavement,indices);
             var mesh=new Mesh{name=name};
             if(vs.Count>=65535) mesh.indexFormat=IndexFormat.UInt32;
             mesh.SetVertices(vs);
@@ -69,10 +186,16 @@ public sealed class TravessiaSolana : ScriptedImporter
             if(!collision)mesh.UploadMeshData(true);
             ctx.AddObjectToAsset(name,mesh);
         }
+        if(indices.Count==0)throw new InvalidDataException(CityRoad);
+        var path=new Mesh{name=CityRoad};
+        path.SetVertices(pavement);
+        path.SetTriangles(indices,0);
+        ctx.AddObjectToAsset(CityRoad,path);
     }
 
     static bool IsCollider(string name)=>name==Solid || name.StartsWith("Pista") || name.StartsWith("Passeio");
-    static bool AccessOnly(string name)=>name=="Vias" || name=="Asfalto 2 1" || name=="Asfalto 2 -1" || name.StartsWith("Passeio");
+    static bool AccessOnly(string name)=>name!=Bridge && name!=Solid && name!="Asfalto -1 0" && name!="Pista -1 0" &&
+        name!="Asfalto 0 0" && name!="Pista 0 0" && name!="Asfalto 1 0";
 
     // Comprima somente o desnível acima do asfalto. Conservar as saias,
     // as juntas e a ordem das superfícies e usar o mesmo perfil no PhysX.
@@ -394,6 +517,7 @@ public sealed class TravessiaSolana : ScriptedImporter
         foreach(var pair in meshes)
         {
             string name=pair.Key;
+            if(name==CityRoad)continue;
             var m=pair.Value;
             bool solid=IsCollider(name);
             var go=GameObject.Find(name==Bridge || name==Solid ? "Solana/Distrito/"+name :
@@ -412,32 +536,81 @@ public sealed class TravessiaSolana : ScriptedImporter
                 Swap(col,m,()=>{col.sharedMesh=null;col.sharedMesh=m;});
             }
         }
-        if(meshes.Count!=14 || changes.Count!=15)throw new InvalidDataException("Importação incompleta.");
+        if(meshes.Count!=Sectors.Length+1 || changes.Count!=Sectors.Length+1 || !meshes.ContainsKey(CityRoad))
+            throw new InvalidDataException("Importação incompleta.");
         foreach(var change in changes)change();
+        var streets=GameObject.Find("Mapa/ruas").transform;
+        var surface=streets.Find("Vias/"+CityRoad);
+        if(!surface)
+        {
+            surface=new GameObject(CityRoad).transform;
+            Undo.RegisterCreatedObjectUndo(surface.gameObject,"Leito urbano");
+            surface.SetParent(streets.Find("Vias"),false);
+            surface.tag="Path";
+            Undo.AddComponent<MeshCollider>(surface.gameObject);
+        }
+        var path=surface.GetComponent<MeshCollider>();
+        Undo.RecordObject(path,"Aplicar leito urbano");
+        path.sharedMesh=null;
+        path.sharedMesh=meshes[CityRoad];
+        // Conservar as peças de autoria. Retirar só a colisão substituída,
+        // mantendo o trecho de acesso ao viaduto no limite oeste.
+        foreach(Transform part in streets)
+        {
+            if(!part.name.StartsWith("Pista"))continue;
+            foreach(var old in part.GetComponents<MeshCollider>())
+            {
+                if(!old.enabled || !old.sharedMesh)continue;
+                var p=old.bounds.center;
+                if(p.x<45 || p.x>129 || p.z< -90 || p.z>53)continue;
+                Undo.RecordObject(old,"Substituir pista antiga");
+                old.enabled=false;
+                if(PrefabUtility.IsPartOfPrefabInstance(old))PrefabUtility.RecordPrefabInstancePropertyModifications(old);
+            }
+        }
+        Physics.SyncTransforms();
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }
 
 // Durante uma reimportação a Unity pode conservar a referência do MeshCollider
-// e descartar sua forma no PhysX. Verificação única, só para a cena já aberta.
+// e descartar sua forma no PhysX. A troca de domínio também ocorre antes
+// da reconstrução dos objetos da cena. Conferir após estabilizar a importação.
 internal sealed class TravessiaImportada : AssetPostprocessor
 {
     const string Asset="Assets/Mapas/Solana/RiverDrive.solanavia";
     const string Road="Assets/Mapas/Solana/Vias.asset";
+    static double checkAfter;
+    [InitializeOnLoadMethod]
+    static void Schedule()
+    {
+        if(AssetDatabase.IsAssetImportWorkerProcess())return;
+        // A notificação pode preceder a invalidação no PhysX, inclusive
+        // quando Arredores reimporta os reservatórios em sequência.
+        checkAfter=EditorApplication.timeSinceStartup+.35;
+        EditorApplication.update-=Restore;
+        EditorApplication.update+=Restore;
+    }
     static void OnPostprocessAllAssets(string[] imported,string[] deleted,string[] moved,string[] previous,bool didDomainReload)
     {
-        if((!didDomainReload && !imported.Contains(Asset) && !imported.Contains(Road)) || AssetDatabase.IsAssetImportWorkerProcess())return;
-        EditorApplication.delayCall-=Restore;
-        EditorApplication.delayCall+=Restore;
+        if(!didDomainReload && !imported.Contains(Asset) && !imported.Contains(Road) &&
+           !imported.Contains("Assets/Mapas/Solana/Arredores.solanavale") &&
+           !imported.Contains("Assets/Mapas/Solana/Conjuntos.solanagrupos"))return;
+        Schedule();
     }
     static void Restore()
     {
+        if(EditorApplication.isCompiling || EditorApplication.isUpdating ||
+           EditorApplication.timeSinceStartup<checkAfter)return;
+        EditorApplication.update-=Restore;
         if(EditorApplication.isPlayingOrWillChangePlaymode ||
            SceneManager.GetActiveScene().path!="Assets/Cenas/CenaMapaNOVO.unity")return;
         // O rebaixo do Solana Park pertence às vias de origem. O PhysX
         // pode invalidar também os outros setores do mesmo arquivo.
+        Physics.SyncTransforms();
         RestoreAt("Mapa/ruas/Vias");
-        RestoreAt("Solana/Distrito/COL Viaduto");
+        RestoreAt("Solana/Distrito");
+        Physics.SyncTransforms();
     }
     static void RestoreAt(string path)
     {
@@ -449,7 +622,8 @@ internal sealed class TravessiaImportada : AssetPostprocessor
             var mesh=col.sharedMesh;
             if(!mesh)continue;
             var source=AssetDatabase.GetAssetPath(mesh);
-            if(source!=Asset && source!=Road)continue;
+            if(source!=Asset && source!=Road &&
+               !mesh.name.StartsWith("Peça · Colisão do reservatório · ",StringComparison.Ordinal))continue;
             col.sharedMesh=null;
             col.sharedMesh=mesh;
         }

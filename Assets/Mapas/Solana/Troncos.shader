@@ -56,8 +56,8 @@ Shader "ExoBeast/Solana/Troncos"
                 paint+=half3(.09,.056,.025)*smoothstep(.58,.96,ndl);
                 paint+=half3(.22,.15,.072)*edge*edge*light;
                 float facing=saturate(dot(-view,sun.direction));
-                half3 air=lerp(half3(.809,.653,.763),half3(1.115,.632,.444),facing*facing);
-                half fog=1-exp2(-max(0.,dist-12)*(.0054+.0058*smoothstep(.78,.998,facing)));
+                half3 air=ArSolana(dist,facing*facing);
+                half fog=1-exp2(-max(0.,dist-12)*(.0063+.0038*smoothstep(.78,.998,facing)));
                 return half4(lerp(paint,air,fog*(1-aerial)),1);
             }
             ENDHLSL

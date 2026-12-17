@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana · Entardecer e circulação</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151527;color:#f5edf5;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1370px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,.bar,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+small,.count{letter-spacing:.12em;font-weight:650;text-transform:uppercase;font-size:.72rem;color:#ffbfa7}
+h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.045em;font-weight:620;line-height:1.1;margin:8px 0}
+p{color:#c4bfd9;max-width:78ch;margin:6px 0}
+button,select,a{font:inherit;color:inherit;border:1px solid #545071;background:#22223b;padding:.52em .76em;border-radius:9px;cursor:pointer;text-decoration:none}
+button:hover,select:hover,a:hover{background:#393558}
+button:focus-visible,select:focus-visible,a:focus-visible,.stage:focus-within{outline:3px solid #ffbc96;outline-offset:3px}
+select{max-width:min(55vw,315px);font-weight:550}
+nav{display:flex;gap:7px}
+.bar{margin:17px 0 10px;font-size:.88rem}
+.bar strong{font-weight:500;color:#e5d8ff}
+.stage{--cut:40%;position:relative;width:100%;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#25233f;border-radius:13px;box-shadow:0 10px 40px #0003}
+.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{background:white;box-shadow:0 0 3px #181425;position:absolute;top:0;left:var(--cut);bottom:0;width:2px;transform:translateX(-50%)}
+#divider:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#242138;display:grid;place-items:center;border-radius:100%;width:37px;height:37px;font-size:22px;font-weight:650;box-shadow:0 3px 15px #0e0b2055}
+.stage input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.badge{position:absolute;top:12px;left:12px;font-size:.76rem;font-weight:650;border-radius:6px;padding:.4em .85em;background:#16162be8;color:#fff}
+.badge.end{left:auto;right:12px;color:#36273d;background:#ffe0d5}
+footer{margin:17px 0 25px}
+footer nav{font-size:.85rem}
+#caption{margin:0;max-width:72ch}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px}
+#list button{padding:0;overflow:hidden;text-align:left;font-size:.8rem;border:2px solid transparent;color:#dbd8f1}
+#list button[aria-current=true]{border-color:#ffbea5;color:#ffd2bd}
+#list span{display:block;padding:8px}
+#list img{width:100%;display:block;aspect-ratio:16/9}
+.hint{margin-top:21px;font-size:.82rem;color:#b7b3cd}
+@media(max-width:680px){.bar{margin-top:10px}.stage{border-radius:7px}.badge{top:6px;left:6px;font-size:.68rem}.badge.end{right:6px}footer{font-size:14px}#list{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>Exobeasts &nbsp; / &nbsp; Distrito da Ponte</small><h1>Solana ao entardecer</h1></div>
+<nav aria-label="Câmeras"><button id="prev" aria-label="Anterior">←</button><select id="select" aria-label="Enquadramento"></select><button id="next" aria-label="Próximo">→</button></nav>
+</header>
+<div class="bar"><strong id="context"></strong><span class="count" id="count"></span></div>
+<div class="stage" id="stage">
+<img id="now" alt=""><img id="old" alt="">
+<span class="badge" id="left">Antes</span><span class="badge end" id="right">Depois</span>
+<div id="divider"></div><input type="range" id="cut" min="0" max="100" value="40" aria-label="Percentual da imagem anterior">
+</div>
+<footer><p id="caption" aria-live="polite"></p><nav><a id="original" target="_blank" rel="noopener">Abrir antes ↗</a><a id="final" target="_blank" rel="noopener">Abrir depois ↗</a></nav></footer>
+<div id="list" aria-label="Outras vistas"></div>
+<p class="hint">Arraste a divisão ou use as setas com o controle em foco. Cada par mantém a posição, a rotação e o campo de visão da câmera. Capturas da Unity em 1440 × 810. As vistas de inspeção usam câmeras temporárias, a vista de construção usa a câmera principal no Editor e a da Ayame usa a câmera de jogo.</p>
+</main>
+<script>
+const views=[
+ [
+  "jogo",
+  "Câmera da Ayame",
+  "Play Mode · Terminal 06",
+  "Observe a separação entre a personagem, a praça e o céu. A pose e o movimento das nuvens variam entre partidas."
+ ],
+ [
+  "civic",
+  "Civic Dr",
+  "Cinema Aurora · sentido norte",
+  "Cada faixa agora tem 3,62 m. A luz verde e a linha de retenção ficam à direita de quem se aproxima. A caixa de costas atende o fluxo contrário."
+ ],
+ [
+  "ceu",
+  "Viaduto do Sol",
+  "River Drive · vista oeste",
+  "As duas guias se afastam 50 cm do eixo. A serra ganha tons de violeta, enquanto o disco do sol mantém a luz de pêssego."
+ ],
+ [
+  "parque",
+  "West Tunnel",
+  "Parque · acesso da Ponte",
+  "A pintura e as guias acompanham o raio da curva. Os troncos próximos ao acesso têm volumes próprios."
+ ],
+ [
+  "rio",
+  "Canal da Aqua 06",
+  "Sob o viaduto",
+  "A névoa acompanha o reflexo do canal. A passagem inferior permanece na rota do Esgoto."
+ ],
+ [
+  "norte",
+  "Sunset Av",
+  "Cruzamento norte",
+  "O braço do semáforo alcança as duas faixas. Cada caixa atende um sentido e a base continua fora da pista."
+ ],
+ [
+  "mirage",
+  "Canteiro do Mirage",
+  "Estacionamento · vista próxima",
+  "O tronco foi centralizado no canteiro, com o mesmo recuo para as vagas e a passagem lateral."
+ ],
+ [
+  "avenida",
+  "Avenida do cinema",
+  "Travessia · vista leste",
+  "Confira a posição da faixa de pedestres, a linha de retenção, o acesso ao estacionamento e a plataforma da Prefeitura."
+ ],
+ [
+  "aurora",
+  "Quadra do Aurora",
+  "Civic Dr · vista elevada",
+  "As guias e as esquinas se ajustam à pista. As fachadas, a implantação do posto e os lugares de estacionamento permanecem no mesmo lugar."
+ ],
+ [
+  "cidade",
+  "Distrito da Ponte",
+  "Vista aérea oblíqua",
+  "As ruas do bairro encontram a ponte sem mudar a escala dos prédios. Compare a perspectiva atmosférica nas torres ao fundo."
+ ],
+ [
+  "construcao",
+  "Vista de construção",
+  "Câmera aérea · 201 m",
+  "As duas trilhas mantêm seus eixos, o cruzamento em dois níveis e os pontos de construção. A névoa do cenário é atenuada nessa vista."
+ ]
+]
+const el=id=>document.getElementById(id)
+const select=el("select"),cut=el("cut"),list=el("list")
+let index=0
+views.forEach(([id,title],i)=>{
+ select.add(new Option(title,i))
+ const button=document.createElement("button")
+ const img=new Image()
+ img.src="depois-"+id+".jpg"
+ img.alt=""
+ const label=document.createElement("span")
+ label.textContent=title
+ button.append(img,label)
+ button.onclick=()=>show(i)
+ list.append(button)
+})
+function show(i){
+ index=(i+views.length)%views.length
+ const [id,title,context,caption]=views[index]
+ select.selectedIndex=index
+ el("old").src=el("original").href="antes-"+id+".jpg"
+ el("now").src=el("final").href="depois-"+id+".jpg"
+ el("old").alt=title+" antes"
+ el("now").alt=title+" depois"
+ el("context").textContent=context
+ el("caption").textContent=caption
+ el("count").textContent=String(index+1).padStart(2,"0")+" / "+views.length
+ Array.from(list.children).forEach((b,j)=>b.setAttribute("aria-current",String(index===j)))
+ history.replaceState(null,"","#"+id)
+}
+select.onchange=()=>show(select.selectedIndex)
+el("prev").onclick=()=>show(index-1)
+el("next").onclick=()=>show(index+1)
+cut.oninput=()=>{
+ el("stage").style.setProperty("--cut",cut.value+"%")
+ el("left").hidden=cut.value<12
+ el("right").hidden=cut.value>88
+}
+show(Math.max(0,views.findIndex(row=>row[0]===location.hash.slice(1))))
+</script>
+</body>
+</html>
