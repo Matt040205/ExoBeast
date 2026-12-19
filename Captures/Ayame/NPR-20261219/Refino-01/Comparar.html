@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ayame 06p · Contorno e estrelas</title>
+<style>
+*{box-sizing:border-box}body{background:#15131e;color:#f5effb;font:16px/1.5 system-ui;margin:0}main{max-width:1220px;margin:auto;padding:4vh 4vw;display:grid;grid-template-columns:1fr minmax(260px,31%);gap:3vw;align-items:center}small{color:#fab4d2;font-weight:600;letter-spacing:.14em}h1{font-size:clamp(2.2rem,4.5vw,4rem);letter-spacing:-.05em;margin:.08em 0;line-height:1.2}h2{font-size:1rem;margin:1.4em 0 .6em}p{color:#c7c0d7;margin:.65em 0 1em}button,a{font:inherit;text-decoration:none;border-radius:9px;padding:8px 13px;border:1px solid #50465d;background:#262232;color:inherit;cursor:pointer}button:hover,a:hover{background:#42334e}button[aria-pressed=true]{background:#ffb5d4;color:#34172b;border-color:transparent}nav{display:flex;flex-wrap:wrap;gap:7px}#stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:#c2c6d3;--cut:52%;max-height:80vh;margin:auto;cursor:ew-resize;touch-action:pan-y}#stage .frame{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#line{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;box-shadow:0 0 3px #49344a}#line:before{content:"↔";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);padding:3px 8px;background:#fff;color:#382340;border-radius:100%;box-shadow:0 0 6px #3227376e}label{display:flex;justify-content:space-between;font-weight:600;margin:12px 0 0}input{width:100%;accent-color:#ffaccb;margin:10px 0}video{display:block;width:100%;border-radius:14px;max-height:80vh}section{min-width:0}aside{min-width:0}[hidden]{display:none!important}
+@media(max-width:780px){main{grid-template-columns:1fr;padding:18px;gap:8px}#stage{max-height:62vh}h2{margin-top:1em}}
+</style>
+<main>
+<section><div id="pair"><div id="stage"><div class="frame" id="right" role="img"></div><div class="frame" id="left" role="img"></div><div id="line"></div></div>
+<label for="amount"><span id="a"></span><span id="b"></span></label><input aria-label="Posição da divisão" id="amount" type="range" value="52"></div>
+<video id="clip" controls loop muted playsinline hidden preload="metadata" src="Brilhos.mp4"></video></section>
+<aside><small>EXOBEAST　/　REFINO 01</small>
+<h1>Ayame 06p</h1>
+<p id="hint" aria-live="polite"></p><h2>Comparar</h2><nav id="choices"></nav>
+<h2>Movimento</h2><nav><button id="play">Ver brilhos em movimento</button></nav>
+<p>Capturas reais da cena isolada. Arraste a divisória ou use as setas do controle.</p><nav><a href="../Comparar.html">Abrir o piloto original</a></nav>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),root="Player/";
+const shots=[["Rosto","Rosto1","Rosto2","Traço inicial","Traço refinado","Observe a franja, a linha dupla no topo do cabelo e o maxilar. A câmera, a luz e o rosa da pele são iguais.",904,960,540],["Câmera de jogo","Jogo1","Jogo2","Traço inicial","Traço refinado","Recorte ampliado da câmera de jogo a 4,60 m. Compare as pontas da cauda, o laço, as mãos e as botas.",458,937,674],["Corpo inteiro","Corpo1","Corpo2","Traço inicial","Traço refinado","Compare o peso da linha sobre o uniforme, a gola e os braços. As estrelas estão desligadas para isolar o traço.",1080,960,540],["Costas","Costas1","Costas2","Traço inicial","Traço refinado","A tinta das mechas acompanha o índigo. O laço ganha uma borda mais leve nos planos próximos.",1080,960,540],["¾","TresQuartos1","TresQuartos2","Traço inicial","Traço refinado","Confira as linhas sobrepostas no rosto e a silhueta das mangas.",1080,960,540],["Saia e fitas","Brilho012","Brilho060","Repouso","Habilidade","Os pontos acompanham a barra transparente e toda a extensão das fitas. Alterne para o vídeo para ver como cada ponto desaparece.",976,960,540],["Laço traseiro","Brilho156","Brilho192","Repouso","Habilidade","Compare o tecido com o fecho dourado. A emissão fica nas partes de pano.",968,960,540],["Brilho de longe","Distancia","DistanciaPico","Repouso","Habilidade","A compensação de intensidade mantém pequenos brilhos na câmera de jogo. A vista foi ampliada para inspeção.",458,937,674]];
+function choose(i){
+ document.querySelectorAll("button").forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ let film=i===shots.length;$("pair").hidden=film;$("clip").hidden=!film;
+ if(film){$("hint").textContent="Oito segundos a 30 fps. Brilhos na barra da saia, nas fitas e no laço vistos de frente e de costas.";$("clip").play().catch(()=>{});return}
+ $("clip").pause();let [name,l,r,a,b,h,size,cx,cy]=shots[i];
+ for(let [pane,src,label] of [[$('left'),l,a],[$('right'),r,b]]){
+   pane.style.backgroundImage='url("'+root+src+'.png")';
+   pane.style.backgroundSize=192000/size+'% auto';
+   pane.style.backgroundPosition=((cx-size/2)/(1920-size)*100)+'% '+(size===1080?50:(cy-size/2)/(1080-size)*100)+'%';
+   pane.setAttribute('aria-label',name+' • '+label)
+ }
+$("a").textContent=a;$("b").textContent=b;$("hint").textContent=h;
+
+}
+shots.forEach(([name],i)=>{let btn=document.createElement("button");btn.textContent=name;btn.onclick=()=>choose(i);$("choices").append(btn)});
+$("play").onclick=()=>choose(shots.length);
+let stage=$("stage"),input=$("amount");
+input.oninput=()=>stage.style.setProperty("--cut",input.value+"%");
+function move(e){let r=stage.getBoundingClientRect();input.value=100*(e.clientX-r.left)/r.width;input.oninput()}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);move(e)};stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))move(e)};
+choose(0);
+</script></html>

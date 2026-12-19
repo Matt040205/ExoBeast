@@ -1,0 +1,34 @@
+AMD Ryzen 7 7700X 8-Core Processor  | AMD Radeon RX 9070 XT | Direct3D11 | 6000.3.10f1 dev=True
+1920x1080, PC, meuURP, UniversalRenderer, MSAA config=8, scale=1, Gamma, vsync=0, cap=-1
+Target 1920x1080 MSAA=8, enabled=True, submit=45, execute=45
+PASS material instances 9
+PASS shaders
+PASS one pass
+PASS disabled pass
+PASS 6 cycles + one pass, clones=9
+PASS reload 1 clones=9
+PASS reload 2 clones=9
+PASS peak
+PASS interruption
+PASS recovery
+n=1 draws=True setpass=True triangles=True mem=True gc=True
+OK 1 Lit
+OK 1 SemLinha
+OK 1 SemFace
+OK 1 SemReflexo
+OK 1 SemRecorte
+OK 1 SemEstrelas
+OK 1 Pico
+OK 1 Anime
+PASS two actors + independent pulse
+n=5 draws=True setpass=True triangles=True mem=True gc=True
+OK 5 Lit
+OK 5 SemLinha
+OK 5 SemFace
+OK 5 SemReflexo
+OK 5 SemRecorte
+OK 5 SemEstrelas
+OK 5 Pico
+OK 5 Anime
+PASS five actors clones=45
+DONE errors=0
